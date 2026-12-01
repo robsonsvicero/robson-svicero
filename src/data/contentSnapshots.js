@@ -1,5 +1,5 @@
 export const contentSnapshots = {
-  "generatedAt": "2026-11-25T23:47:59.775Z",
+  "generatedAt": "2026-12-01T22:07:49.475Z",
   "blogPosts": [
     {
       "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/raio-x-digital-007-o-negocio-que-atendia-o-bairro-inteiro-mas-nao-aparecia-nas-buscas-do-google/image-2026-11-24T13-29-20-222Z.webp",
@@ -10,7 +10,7 @@ export const contentSnapshots = {
       "excerpt": "Entenda como o SEO local ajuda pequenos negócios a aparecer no Google, alcançar clientes da região e transformar pesquisas em oportunidades comerciais.",
       "category": "Raio X",
       "publishedAt": "2026-11-24T13:34:00+00:00",
-      "viewsCount": 2,
+      "viewsCount": 5,
       "readingTime": "9 minutos"
     },
     {
@@ -22,7 +22,7 @@ export const contentSnapshots = {
       "excerpt": "Entenda as diferenças entre landing page e site profissional e descubra qual estrutura atende melhor às necessidades do seu negócio local.",
       "category": "Experiência Digital",
       "publishedAt": "2026-11-06T15:16:00+00:00",
-      "viewsCount": 12,
+      "viewsCount": 15,
       "readingTime": "6 minutos"
     },
     {
@@ -34,7 +34,7 @@ export const contentSnapshots = {
       "excerpt": "Veja como o redesign do Menu Zona Norte elevou cliques, impressões e visibilidade no Google com UX Design, desenvolvimento web e SEO.",
       "category": "Websites Estratégicos",
       "publishedAt": "2026-11-04T16:05:00+00:00",
-      "viewsCount": 44,
+      "viewsCount": 49,
       "readingTime": "12 minutos"
     },
     {
@@ -46,7 +46,7 @@ export const contentSnapshots = {
       "excerpt": "Descubra como orientar a inteligência artificial para criar interfaces web mais originais, consistentes e alinhadas à identidade da sua marca.",
       "category": "Experiência Digital",
       "publishedAt": "2026-10-13T21:32:00+00:00",
-      "viewsCount": 37,
+      "viewsCount": 42,
       "readingTime": "10 minutos"
     },
     {
@@ -58,7 +58,7 @@ export const contentSnapshots = {
       "excerpt": "Acessibilidade em UX vai além de cumprir requisitos: contraste, teclado, linguagem e estrutura podem melhorar a experiência e ampliar o alcance do produto.",
       "category": "UX Insights",
       "publishedAt": "2026-10-01T23:54:00+00:00",
-      "viewsCount": 11,
+      "viewsCount": 12,
       "readingTime": "7 minutos"
     },
     {
@@ -82,7 +82,7 @@ export const contentSnapshots = {
       "excerpt": "Seu Instagram pode parecer profissional, mas o que acontece quando o cliente pesquisa sua empresa no Google? Entenda o papel de um site próprio.",
       "category": "Raio X",
       "publishedAt": "2026-09-25T11:55:00+00:00",
-      "viewsCount": 12,
+      "viewsCount": 13,
       "readingTime": "7 minutos"
     },
     {
@@ -106,7 +106,7 @@ export const contentSnapshots = {
       "excerpt": "Sua empresa tem boas avaliações no Google, mas não as aproveita no site? Veja como integrar reputação, Google e presença digital para gerar confiança.",
       "category": "Raio X",
       "publishedAt": "2026-09-17T20:56:00+00:00",
-      "viewsCount": 25,
+      "viewsCount": 26,
       "readingTime": "8 minutos"
     },
     {
@@ -166,7 +166,7 @@ export const contentSnapshots = {
       "excerpt": "Um site pode ser bonito e ainda assim perder clientes. Veja neste Raio-X Digital como a falta de comunicação transforma uma boa estética em abandono.",
       "category": "Raio X",
       "publishedAt": "2026-08-13T03:00:00+00:00",
-      "viewsCount": 49,
+      "viewsCount": 50,
       "readingTime": "8 minutos"
     },
     {
@@ -190,7 +190,7 @@ export const contentSnapshots = {
       "excerpt": "Descubra por que transformar o WhatsApp no único vendedor da empresa pode reduzir conversões e sobrecarregar o atendimento. Veja a análise do Raio-X Digital #002.",
       "category": "Raio X",
       "publishedAt": "2026-08-06T20:16:00+00:00",
-      "viewsCount": 32,
+      "viewsCount": 33,
       "readingTime": "7 minutos"
     },
     {
