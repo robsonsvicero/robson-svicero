@@ -1,0 +1,116 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://robsonsvicero.com.br/#website",
+      "url": "https://robsonsvicero.com.br/",
+      "name": "Robson Svicero",
+      "inLanguage": "pt-BR",
+      "publisher": {
+        "@id": "https://robsonsvicero.com.br/#business"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://robsonsvicero.com.br/#business",
+      "name": "Robson Svicero",
+      "url": "https://robsonsvicero.com.br/",
+      "description": "Criação de sites profissionais em São Paulo com foco em SEO, performance, conversão e experiência do usuário.",
+      "image": "https://robsonsvicero.com.br/assets/images/og-image.webp",
+      "logo": "https://robsonsvicero.com.br/assets/images/logo_azul.svg",
+      "email": "ola@robsonsvicero.com.br",
+      "telephone": "+55 11 96493-2007",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Alberto Lohnhoff, 58",
+        "addressLocality": "São Paulo",
+        "addressRegion": "SP",
+        "postalCode": "02443-010",
+        "addressCountry": "BR"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "São Paulo"
+        },
+        {
+          "@type": "Country",
+          "name": "Brasil"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/robson.svicero",
+        "https://www.linkedin.com/in/robsonsvicero/",
+        "https://github.com/robsonsvicero",
+        "https://www.behance.net/robsonsvicero"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Serviços",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Criação de sites profissionais",
+              "serviceType": "Criação de sites profissionais",
+              "url": "https://robsonsvicero.com.br/criacao-de-sites",
+              "areaServed": "São Paulo"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Landing Pages",
+              "serviceType": "Landing Pages",
+              "url": "https://robsonsvicero.com.br/servicos/landing-page",
+              "areaServed": "São Paulo"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "SEO",
+              "serviceType": "SEO",
+              "url": "https://robsonsvicero.com.br/servicos/seo",
+              "areaServed": "São Paulo"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "UX Design",
+              "serviceType": "UX Design",
+              "url": "https://robsonsvicero.com.br/servicos/ux-design",
+              "areaServed": "São Paulo"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Redesign de sites",
+              "serviceType": "Redesign",
+              "url": "https://robsonsvicero.com.br/servicos/redesign",
+              "areaServed": "São Paulo"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Identidade visual",
+              "serviceType": "Identidade visual",
+              "url": "https://robsonsvicero.com.br/servicos/identidade-visual",
+              "areaServed": "São Paulo"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

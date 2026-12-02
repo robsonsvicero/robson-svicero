@@ -66,6 +66,10 @@ function absoluteUrl(value, siteUrl) {
 function createSocialHtml(indexHtml, { title, description, image, url, type = "website" }) {
   let html = indexHtml;
 
+  html = html.replace(
+    /<script\s+id=["']home-structured-data["'][^>]*>[\s\S]*?<\/script>\s*/i,
+    "",
+  );
   html = html.replace(/<title>.*?<\/title>/s, `<title>${title}</title>`);
   html = html.replace(/<meta\s+(?:name|property)=["'](?:description|og:[^"']+|twitter:[^"']+)["'][^>]*>\s*/gi, "");
   html = html.replace(/<link\s+rel=["']canonical["'][^>]*>\s*/gi, "");

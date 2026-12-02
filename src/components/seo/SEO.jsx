@@ -39,20 +39,21 @@ function setCanonical(href) {
 
 function setStructuredData(data) {
   const scriptId = "page-structured-data";
-  let script = document.getElementById(scriptId);
+  let script = document.getElementById(scriptId) || document.getElementById("home-structured-data");
 
   if (!data) {
-    script?.remove();
+    document.getElementById(scriptId)?.remove();
+    document.getElementById("home-structured-data")?.remove();
     return;
   }
 
   if (!script) {
     script = document.createElement("script");
-    script.id = scriptId;
     script.type = "application/ld+json";
     document.head.appendChild(script);
   }
 
+  script.id = scriptId;
   script.textContent = JSON.stringify(data);
 }
 

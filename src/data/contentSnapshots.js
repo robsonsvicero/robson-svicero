@@ -1,5 +1,5 @@
 export const contentSnapshots = {
-  "generatedAt": "2026-12-01T22:07:49.475Z",
+  "generatedAt": "2026-12-02T00:55:55.662Z",
   "blogPosts": [
     {
       "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/raio-x-digital-007-o-negocio-que-atendia-o-bairro-inteiro-mas-nao-aparecia-nas-buscas-do-google/image-2026-11-24T13-29-20-222Z.webp",

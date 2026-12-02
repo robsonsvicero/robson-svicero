@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 const PROJECT_ROOT = process.cwd();
 const DIST_PATH = path.join(PROJECT_ROOT, "dist");
 const INDEX_HTML_PATH = path.join(DIST_PATH, "index.html");
+const HOME_SCHEMA_PATH = path.join(PROJECT_ROOT, "src", "data", "home-schema.jsonld");
 
 const CANONICAL_PATHS = [
   "/",
@@ -80,6 +81,11 @@ function setCanonicalAndOgUrl(html, canonicalUrl) {
   return next;
 }
 
+function setHomeStructuredData(html, structuredData) {
+  const script = `<script id="home-structured-data" type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>`;
+  return html.replace("</head>", `  ${script}\n</head>`);
+}
+
 function setPlansPrerenderMetadata(html) {
   let next = html;
   const title = "Planos de Criação de Sites em São Paulo | Robson Svicero";
@@ -146,6 +152,10 @@ async function loadSnapshotProjectPaths() {
 async function writeRouteHtml(indexHtml, pathname, siteUrl) {
   const canonicalUrl = toAbsoluteUrl(pathname, siteUrl);
   let routeHtml = setCanonicalAndOgUrl(indexHtml, canonicalUrl);
+  if (pathname === "/") {
+    const homeSchema = JSON.parse(await readFile(HOME_SCHEMA_PATH, "utf-8"));
+    routeHtml = setHomeStructuredData(routeHtml, homeSchema);
+  }
   if (pathname === "/planos") routeHtml = setPlansPrerenderMetadata(routeHtml);
   if (pathname === "/servicos/seo") routeHtml = setSeoPrerenderMetadata(routeHtml);
 
