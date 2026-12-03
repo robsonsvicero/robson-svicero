@@ -65,7 +65,7 @@ const plans = [
   //   bullets: [
   //     "Estrutura completa em uma página",
   //     "SEO local técnico",
-  //     "Suporte de 90 dias",
+  //     "Suporte de 60 dias",
   //   ],
   // },
   {
@@ -139,7 +139,7 @@ const plansFaq = [
     answer: "Sim. Podemos avaliar o domínio, migração, conteúdo e estrutura atual. Quando aproveitarmos o que já existe, a proposta deixa claro o que será reutilizado e o que precisa ser desenvolvido.",
   },
   {
-    question: "O que está incluído no suporte de 90 dias?",
+    question: "O que está incluído no suporte de 60 dias?",
     answer: "Pequenas atualizações de conteúdo já existente, troca de imagem fornecida pelo cliente, correção de links e alterações simples em telefone, endereço ou horário. Novas páginas, funcionalidades e mudanças estruturais são orçadas à parte.",
   },
   {
