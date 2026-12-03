@@ -110,7 +110,7 @@ const plans = [
 const maintenancePlans = [
   {
     name: "Essencial",
-    price: "109",
+    price: "139",
     description: "Site no ar, infraestrutura protegida e suporte técnico básico.",
     bullets: ["Hospedagem e certificado de segurança (SSL)", "Até 5 pequenos ajustes por mês (texto, imagem, correção)", "Suporte pelo WhatsApp e por e-mail"],
   },
@@ -132,7 +132,7 @@ const maintenancePlans = [
 const plansFaq = [
   {
     question: "Quanto custa manter o site depois do primeiro ano?",
-    answer: "Após o primeiro ano, o plano Essencial começa em R$ 109 por mês. Hospedagem, domínio padrão e o nível de suporte e alterações variam conforme o plano contratado.",
+    answer: "Após o primeiro ano, o plano Essencial começa em R$ 139 por mês. Hospedagem, domínio padrão e o nível de suporte e alterações variam conforme o plano contratado.",
   },
   {
     question: "Já tenho domínio ou site. Posso aproveitar?",
