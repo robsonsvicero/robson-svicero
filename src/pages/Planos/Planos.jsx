@@ -75,7 +75,7 @@ const plans = [
     idealFor: "Negócios que querem aparecer no Google e atrair mais clientes",
     result: "Ser encontrado por quem busca seu serviço na região.",
     tone: "Estrutura completa para apresentar a empresa, seus serviços e diferenciais com autoridade.",
-    price: "997",
+    price: "790",
     priceNote: "Até 5 páginas; cada página adicional custa R$ 75.",
     ctaLabel: "Quero um site institucional",
     badge: "Mais pedido",
