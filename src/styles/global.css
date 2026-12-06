@@ -15259,7 +15259,7 @@ p.redesign-package-price {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .redesign-investment-section .planos-plan-grid.planos-investment-grid {
+  .redesign-investment-section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -15268,7 +15268,6 @@ p.redesign-package-price {
   }
 
 
-  .planos-investment .planos-plan-grid.planos-investment-grid:not(.planos-maintenance-grid),
   .planos-investment .planos-maintenance-grid.planos-investment-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
