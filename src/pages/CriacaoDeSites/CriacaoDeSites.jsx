@@ -378,7 +378,7 @@ export default function CriacaoDeSites() {
               id="site-value-title"
               align="center"
             />
-            <div className="pillars-trajectory-grid">
+            <div className="pillars-trajectory-grid site-value-grid">
               {[
                 {
                   title: "Apresente melhor seu negócio",
@@ -484,7 +484,7 @@ export default function CriacaoDeSites() {
               id="site-deliverables-title"
               align="center"
             />
-            <div className="pillars-trajectory-grid">
+            <div className="pillars-trajectory-grid site-deliverables-grid">
               {deliverables.map((item) => {
                 const Icon = item.icon;
                 return (
