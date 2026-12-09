@@ -210,7 +210,7 @@ export default function About() {
               possibilidades e transformar necessidades em soluções.
             </p>
           </ScrollReveal>
-          <div className="about-stats-grid">
+          <div className="about-stats-grid" style={{ gridTemplateColumns: "minmax(0, 1fr)" }}>
             <ScrollReveal className="about-stat-reveal about-stat-reveal-featured">
               <article className="about-stat-card about-stat-card-featured">
                 <Music2 aria-hidden="true" />
