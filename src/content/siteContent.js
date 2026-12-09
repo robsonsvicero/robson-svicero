@@ -66,22 +66,20 @@ export const headerContent = {
 };
 
 export const heroContent = {
-  title: "Não começamos pelo site.",
-  subtitle: "Começamos pelo seu negócio.",
-  lead:
-    "Estratégia, UX/UI Design e desenvolvimento de experiências digitais para empresas que precisam comunicar melhor seu valor, gerar oportunidades e facilitar a jornada de seus clientes. Do entendimento do negócio à implementação, cada decisão é pensada para transformar objetivos em experiências digitais mais claras, relevantes e eficientes.",
-  note:
-    "Desenvolvimento de sites profissionais rápidos, sem ruído e 100% responsivos.",
+  title: "Sites profissionais e automações inteligentes",
+  subtitle: "para pequenos negócios.",
+  tagline: "Seu negócio mais bem apresentado. Seu atendimento mais organizado.",
+  lead: "Desenvolvo soluções digitais que ajudam pequenos negócios a transmitir confiança, conquistar oportunidades e atender melhor seus clientes.",
   media: {
     desktop: "/assets/images/hero-robson-consultancy.png",
   },
   primaryCta: {
-    label: "Conversar no WhatsApp",
+    label: "Vamos conversar sobre seu negócio",
     href: contactLinks.whatsapp,
   },
   secondaryCta: {
-    label: "Ver projetos",
-    href: routes.homeProjects,
+    label: "Conheça as soluções",
+    href: "/#solucoes",
   },
 };
 
@@ -167,36 +165,11 @@ export const claroMethodContent = {
 };
 
 export const servicesContent = {
-  eyebrow: "Sites Profissionais",
-  title: "Do entendimento do negócio à experiência digital",
-  items: [
-    {
-      title: "Entendimento do negócio",
-      description:
-        "Antes de definir o que será desenvolvido, entendo seus objetivos, público, oferta e os principais desafios que precisam ser resolvidos.",
-      icon: "list-search",
-    },
-    {
-      title: "Estratégia e experiência",
-      description:
-        "Estruturo a informação, a jornada e os pontos de contato para que sua empresa comunique melhor seu valor e facilite a tomada de decisão.",
-      icon: "workflow",
-    },
-    {
-      title: "UX/UI Design",
-      description:
-        "Transformo essa estratégia em uma experiência visual clara, intuitiva e alinhada à identidade da sua marca.",
-      icon: "pencil-ruler",
-    },
-    {
-      title: "Desenvolvimento",
-      description:
-        "Construo a solução com foco em performance, responsividade, acessibilidade e SEO, garantindo que o que foi planejado também funcione na prática.",
-      icon: "square-terminal",
-    },
-  ],
+  eyebrow: "Soluções",
+  title: "Duas soluções para necessidades reais do seu negócio.",
+  lead: "Sites profissionais e automações inteligentes para pequenos negócios.",
+  items: [],
 };
-
 export const processContent = {
   eyebrow: "Como trabalho",
   title: "Um processo para tirar o site do papel com clareza.",
@@ -238,10 +211,10 @@ export const processContent = {
 
 export const projectsContent = {
   eyebrow: "Projetos em destaque",
-  title: "Projetos que transformaram problemas em experiências digitais",
-  lead: "Cada projeto começa com um contexto diferente: uma empresa que precisava comunicar melhor seu valor, uma organização que precisava facilitar a captação de recursos ou um produto que precisava tornar sua experiência mais simples. Conheça alguns dos projetos em que estratégia, UX/UI Design e desenvolvimento trabalharam juntos para resolver esses desafios.",
+  title: "Projetos que transformam necessidades em soluções digitais.",
+  lead: "Cada projeto tem uma história, um objetivo e um desafio diferente. Conheça alguns trabalhos em que estratégia, design e desenvolvimento se uniram para melhorar experiências e resolver necessidades reais.",
   cta: {
-    label: "Ver todos",
+    label: "Conheça todos os projetos",
     href: "/cases",
   },
 };
@@ -426,19 +399,19 @@ export const contactContent = {
 
 export const pageCtaContent = {
   home: {
-    eyebrow: "Vamos criar seu site",
-    title: "Seu próximo passo digital pode começar hoje.",
+    eyebrow: "Vamos conversar",
+    title: "Seu negócio pode dar o próximo passo.",
     lead:
-      "Se sua empresa precisa melhorar a forma como se apresenta, se comunica e se conecta com seus clientes no digital, posso conduzir o projeto do entendimento do negócio à implementação da solução.",
+      "Seja para criar um site, melhorar uma presença digital existente ou organizar o atendimento com automações, podemos começar entendendo o que sua empresa precisa.",
     bandClass: "cta-home-band",
     primaryAction: {
-      label: "Conversar no WhatsApp",
+      label: "Conversar pelo WhatsApp",
       href: contactLinks.whatsapp,
       newTab: true,
     },
     secondaryAction: {
-      label: "Ver criação de sites",
-      to: routes.siteCreation,
+      label: "Conheça as soluções",
+      to: "/#solucoes",
     },
   },
   cases: {
