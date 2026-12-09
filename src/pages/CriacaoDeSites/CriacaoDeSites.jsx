@@ -317,7 +317,7 @@ export default function CriacaoDeSites() {
                 <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener">
                   Vamos conversar sobre meu projeto
                 </Button>
-                <Button as="a" href="#formatos-de-sites" variant="secondary">
+                <Button href="#formatos-de-sites" variant="secondary">
                   Conheça os formatos de sites
                 </Button>
               </div>
