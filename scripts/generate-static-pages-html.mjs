@@ -11,8 +11,6 @@ const CANONICAL_PATHS = [
   "/",
   "/criacao-de-sites",
   "/criacao-de-sites-sao-paulo",
-  "/planos",
-  "/precos",
   "/servicos/ux-design",
   "/servicos/landing-page",
   "/servicos/seo",
@@ -30,6 +28,11 @@ const CANONICAL_PATHS = [
 ];
 
 const APP_INTERNAL_ROUTES = [
+  {
+    path: "/planos",
+    title: "Planos de Criação de Sites em São Paulo | Robson Svicero",
+    robots: "noindex, nofollow",
+  },
   {
     path: "/admin",
     title: "Painel Administrativo | Robson Svicero",
@@ -86,33 +89,6 @@ function setHomeStructuredData(html, structuredData) {
   return html.replace("</head>", `  ${script}\n</head>`);
 }
 
-function setPlansPrerenderMetadata(html) {
-  let next = html;
-  const title = "Planos de Criação de Sites em São Paulo | Robson Svicero";
-  const description = "Conheça planos de criação de sites profissionais, landing pages e lojas virtuais em São Paulo. Atendimento direto, suporte e manutenção.";
-
-  next = next.replace(/<title>[\s\S]*?<\/title>/i, `<title>${title}</title>`);
-  next = next.replace(/<meta\s+name=["']description["'][^>]*>/i, `<meta name="description" content="${description}" />`);
-  next = next.replace(/<meta\s+property=["']og:title["'][^>]*>/i, `<meta property="og:title" content="${title}" />`);
-  next = next.replace(/<meta\s+property=["']og:description["'][^>]*>/i, `<meta property="og:description" content="${description}" />`);
-
-  const prerenderedContent = `
-  <noscript>
-    <main>
-      <h1>Criação de sites profissionais em São Paulo para gerar contatos.</h1>
-      <p>Conheça os planos Landing Page, Site One Page, Site Institucional e E-commerce, com preço a partir de R$ 490 e prazos definidos.</p>
-      <h2>Planos de criação de sites</h2>
-      <p>Landing Page, Site One Page, Site Institucional e E-commerce com suporte e manutenção disponíveis.</p>
-    </main>
-  </noscript>`;
-
-  if (!next.includes("<noscript>")) {
-    next = next.replace(/<body[^>]*>/i, (match) => `${match}${prerenderedContent}`);
-  }
-
-  return next;
-}
-
 function setSeoPrerenderMetadata(html) {
   let next = html;
   const title = "SEO Mensal em São Paulo: planos de conteúdo e SEO local | Robson Svicero";
@@ -156,7 +132,6 @@ async function writeRouteHtml(indexHtml, pathname, siteUrl) {
     const homeSchema = JSON.parse(await readFile(HOME_SCHEMA_PATH, "utf-8"));
     routeHtml = setHomeStructuredData(routeHtml, homeSchema);
   }
-  if (pathname === "/planos") routeHtml = setPlansPrerenderMetadata(routeHtml);
   if (pathname === "/servicos/seo") routeHtml = setSeoPrerenderMetadata(routeHtml);
 
   if (pathname === "/") {
