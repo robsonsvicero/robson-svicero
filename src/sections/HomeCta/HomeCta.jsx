@@ -14,7 +14,7 @@ export default function HomeCta() {
       </ScrollReveal>
       <ScrollReveal className="home-cta-actions">
         <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener" title="Conversar pelo WhatsApp">Conversar pelo WhatsApp</Button>
-        <Button href={contactLinks.whatsapp} variant="secondary" title="Enviar uma mensagem">Enviar uma mensagem</Button>
+        <Button href="/contato" variant="secondary" title="Enviar uma mensagem">Enviar uma mensagem</Button>
       </ScrollReveal>
     </Section>
   );
