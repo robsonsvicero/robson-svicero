@@ -21,7 +21,7 @@ export const routes = {
   homeContact: "/#contato",
   privacy: "/privacidade",
   exclusao: "/exclusao-dados",
-  claroMethod: "/metodo-claro",
+  claroMethod: "/servicos/redesign#metodo-claro",
 };
 
 export const contactLinks = {
@@ -159,7 +159,7 @@ export const claroMethodContent = {
   },
   diagnosticCta: {
     label: "Solicitar diagnóstico",
-    href: "/diagnostico-claro",
+    href: "/servicos/redesign#diagnostico-claro",
   },
 };
 

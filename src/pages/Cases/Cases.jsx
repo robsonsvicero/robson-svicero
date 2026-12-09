@@ -41,7 +41,7 @@ export default function Cases() {
     <>
       <SEO
         title="Projetos de Criação de Sites em São Paulo"
-        description="Projetos de criação de sites em São Paulo com foco em clareza, performance, conversão e uso complementar de IA no processo."
+        description="Projetos de sites profissionais em São Paulo que mostram como estratégia, experiência e conteúdo ajudam pequenos negócios a apresentar melhor a empresa."
         path="/cases"
       />
       <Layout>
@@ -49,10 +49,10 @@ export default function Cases() {
           <div className="container stack" style={{ gap: "var(--space-12)" }}>
             <div className="stack cases-page-header">
               <p className="eyebrow">Projetos</p>
-              <h1 id="cases-title">Projetos de design e desenvolvimento de sites</h1>
+              <h1 id="cases-title">Projetos que transformam desafios em soluções digitais</h1>
               <p className="lead">
-                Projetos que mostram estratégia, UX/UI Design e implementação front-end
-                trabalhando juntos para tornar sites mais claros, confiáveis e preparados para conversão.
+                Cada projeto parte de um desafio real do negócio e mostra como o site foi
+                pensado para apresentar melhor a empresa e facilitar o contato com o cliente.
               </p>
             </div>
 
