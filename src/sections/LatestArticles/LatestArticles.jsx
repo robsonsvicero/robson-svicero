@@ -81,9 +81,9 @@ export default function LatestArticles({
     >
       <div className="row-between" style={{ alignItems: "flex-end", flexWrap: "wrap", gap: "1.5rem" }}>
         <SectionHeader
-          label="Observatório Digital"
-          title="Conteúdos para quem quer um site que gera resultados."
-          subtitle="Artigos sobre criação de sites, SEO, UX, posicionamento digital e estratégias para transformar visitas em clientes."
+          label="Conteúdo e orientação"
+          title="Ideias e orientações para melhorar sua presença digital."
+          subtitle="Artigos sobre sites, experiência do usuário, presença digital, atendimento, automação e tecnologia aplicada aos negócios."
           id="sec-ultimos-artigos"
           align="left"
           style={{ marginBottom: 0 }}
