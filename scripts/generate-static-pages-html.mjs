@@ -17,7 +17,6 @@ const CANONICAL_PATHS = [
   "/cases",
   "/sobre",
   "/contato",
-  "/agendamentos",
   "/cartao",
   "/privacidade",
   "/faq",
@@ -37,11 +36,6 @@ const APP_INTERNAL_ROUTES = [
   {
     path: "/admin/login",
     title: "Login Administrativo | Robson Svicero",
-    robots: "noindex, nofollow",
-  },
-  {
-    path: "/agendamento",
-    title: "Agendamento | Robson Svicero",
     robots: "noindex, nofollow",
   },
   {
