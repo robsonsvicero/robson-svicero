@@ -578,7 +578,7 @@ export const pageCtaContent = {
     eyebrow: "Criação de sites em São Paulo",
     title: "Seu negócio merece um site profissional para crescer em São Paulo.",
     lead:
-      "Vamos construir uma presença digital clara, rápida e preparada para transformar buscas locais em contatos qualificados.",
+      "Vamos construir uma presença digital clara e preparada para transformar buscas locais em oportunidades.",
     bandClass: "dark-band",
     primaryAction: {
       label: "Criar meu site em São Paulo",

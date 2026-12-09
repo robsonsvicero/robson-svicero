@@ -16,17 +16,17 @@ const localBenefits = [
   {
     title: "Estratégia para São Paulo",
     description:
-      "A página organiza sua oferta para conversar com empresas e clientes que pesquisam soluções na cidade e na região.",
+      "Seu site fala com quem busca na cidade: serviços, bairros e região apresentados com clareza para quem está procurando agora.",
   },
   {
     title: "Presença profissional",
     description:
-      "Uma experiência responsiva, rápida e alinhada à sua marca para transmitir confiança desde o primeiro acesso.",
+      "Um site que funciona bem no celular e no computador e transmite confiança desde o primeiro acesso.",
   },
   {
     title: "Contato sem complicação",
     description:
-      "CTAs claros e integração com WhatsApp para facilitar o próximo passo de quem já está pronto para conversar.",
+      "Caminhos claros até o WhatsApp para facilitar o próximo passo de quem já está pronto para conversar.",
   },
 ];
 
@@ -39,7 +39,7 @@ const localFaqContent = {
     {
       question: "Quanto custa criar um site em São Paulo?",
       answer:
-        "O investimento varia conforme o objetivo, o número de páginas, os recursos de integração e a complexidade do conteúdo. Landing pages possuem escopo mais enxuto, enquanto sites institucionais e lojas virtuais exigem planejamento adicional. A proposta apresenta o investimento total antes do início.",
+        "O investimento varia conforme o objetivo, o número de páginas, os recursos de integração e a complexidade do conteúdo. Landing pages possuem escopo mais enxuto, enquanto sites institucionais exigem planejamento adicional. A proposta apresenta o investimento total antes do início.",
     },
     {
       question: "Quanto tempo leva para publicar um site profissional?",
@@ -49,22 +49,22 @@ const localFaqContent = {
     {
       question: "Você atende empresas de todos os bairros de São Paulo?",
       answer:
-        "Sim. O atendimento pode ser remoto, com reuniões e aprovações online, atendendo empresas de qualquer região da cidade e da grande São Paulo. Também é possível conversar presencialmente conforme a disponibilidade e o escopo.",
+        "Sim. O atendimento pode ser remoto, com reuniões e aprovações online, atendendo empresas de qualquer região da cidade e da grande São Paulo.",
     },
     {
       question: "O site será otimizado para pesquisas locais?",
       answer:
-        "A estrutura inclui base técnica de SEO, títulos claros, conteúdo relevante, metadados, sitemap e dados estruturados. Para aumentar a presença local, o projeto pode considerar páginas de serviço, Google Business Profile e chamadas para contato ligadas à região.",
+        "Sim. O projeto contempla uma estrutura inicial preparada para ser encontrada nos buscadores, com títulos claros, conteúdo organizado e informações da empresa bem apresentadas. O posicionamento depende também da concorrência, da relevância do conteúdo e da evolução do site. Para reforçar a presença local, o projeto pode considerar páginas de serviço e chamadas para contato ligadas à região.",
     },
     {
-      question: "Vocês fornecem domínio, hospedagem e conteúdo?",
+      question: "Você fornece domínio, hospedagem e conteúdo?",
       answer:
-        "Sim! Eu forneço o domínio, mas registrado em nome do cliente, que mantém a propriedade. A hospedagem está inclusa na manutenção. Caso não contrate esse serviço, eu oriento na contratação de uma hospedagem própria. Para o conteúdo, podemos aproveitar textos e fotos existentes. Se não tiver materiais, a produção fica a cargo do cliente, mas podemos orientar e auxiliar mediante contratação prévia.",
+        "O domínio é registrado em nome do cliente, que mantém a propriedade. A hospedagem está inclusa na manutenção opcional; sem ela, oriento na contratação de uma hospedagem própria. Sobre o conteúdo: os textos e materiais são fornecidos pelo cliente, e eu ajudo a organizar e estruturar as informações durante o planejamento.",
     },
     {
       question: "Qual formato de site é mais adequado para minha empresa?",
       answer:
-        "Landing pages são indicadas para campanhas e ofertas específicas. Sites institucionais servem para apresentar a empresa, serviços, diferenciais e canais de contato. A escolha considera seu público, processo comercial, prazo e objetivo de crescimento.",
+        "Landing pages são indicadas para campanhas e ofertas específicas. O Site One Page reúne as principais informações em uma única página. Já o Site Institucional + Blog apresenta a empresa em páginas próprias e inclui a estrutura do blog. A escolha considera seu público, processo comercial, prazo e objetivo.",
     },
   ],
 };
@@ -97,7 +97,7 @@ function createLocalPageSchema() {
         "@id": `${pageUrl}#service`,
         name: "Criação de sites em São Paulo",
         description:
-          "Criação de sites profissionais para empresas de São Paulo, com foco em clareza, performance, SEO e geração de contatos.",
+          "Criação de sites profissionais para empresas de São Paulo, com foco em clareza, apresentação do negócio e geração de oportunidades.",
         serviceType: "Criação de sites profissionais",
         provider: {
           "@id": `${businessUrl}#professional-service`,
@@ -114,7 +114,7 @@ function createLocalPageSchema() {
         url: pageUrl,
         name: "Criação de Sites em São Paulo | Robson Svicero",
         description:
-          "Site profissional para empresas de São Paulo com estratégia, design responsivo, SEO técnico e geração de contatos.",
+          "Site profissional para empresas de São Paulo com estratégia, design e estrutura preparada para ser encontrada nos buscadores e gerar oportunidades.",
         isPartOf: {
           "@id": `${businessUrl}#website`,
         },
@@ -157,8 +157,8 @@ export default function CriacaoDeSitesSaoPaulo() {
   return (
     <>
       <SEO
-        title="Criação de Sites em São Paulo | Orçamento e Projetos"
-        description="Criação de sites profissionais em São Paulo: estratégia, design responsivo, desenvolvimento e SEO técnico para gerar confiança e transformar visitantes em contatos."
+        title="Criação de Sites em São Paulo | Robson Svicero"
+        description="Criação de sites profissionais em São Paulo para pequenos negócios. Sites institucionais com blog, One Page e Landing Pages planejados para apresentar sua empresa e gerar oportunidades."
         path={routes.siteCreationSaoPaulo}
         structuredData={createLocalPageSchema()}
       />
@@ -168,10 +168,10 @@ export default function CriacaoDeSitesSaoPaulo() {
             <div className="stack" style={{ gap: "var(--space-5)" }}>
               <p className="eyebrow">Criação de sites em São Paulo</p>
               <h1 id="sao-paulo-title">
-                Criação de sites em São Paulo com estratégia para gerar confiança e contatos
+                Criação de sites em São Paulo para apresentar bem o seu negócio e gerar oportunidades
               </h1>
               <p className="lead">
-                Eu transformo sua presença digital em uma experiência clara, rápida e orientada a negócios: do posicionamento à publicação, seu site apresenta a empresa certa para o cliente certo.
+                Seu site apresenta a empresa com clareza, funciona bem em qualquer tela e facilita o contato de quem procura por você em São Paulo e na região.
               </p>
               <div className="hero-cta">
                 <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener">
@@ -265,21 +265,21 @@ export default function CriacaoDeSitesSaoPaulo() {
 
             <div className="grid-3 local-benefits-grid">
               <Card className="feature local-benefit-card">
-                <h3>Site institucional</h3>
+                <h3>Landing Page</h3>
                 <p>
-                  Apresenta serviços, diferenciais, experiência e canais de contato. É a estrutura indicada para negócios que precisam construir autoridade e facilitar a avaliação da empresa.
+                  Focada em uma única oferta e uma única ação. Indicada para campanhas e propostas comerciais que precisam captar contatos.
                 </p>
               </Card>
               <Card className="feature local-benefit-card">
-                <h3>Landing page</h3>
+                <h3>Site One Page</h3>
                 <p>
-                  Conduz visitantes de campanhas, anúncios ou propostas comerciais para uma única ação. Funciona bem quando a empresa precisa captar contatos para uma oferta específica.
+                  Reúne as principais informações da empresa em uma única página, ideal para apresentar o negócio de forma direta.
                 </p>
               </Card>
               <Card className="feature local-benefit-card">
-                <h3>Site com busca orgânica</h3>
+                <h3>Site Institucional + Blog</h3>
                 <p>
-                  Reúne páginas de serviços, conteúdo estratégico e base técnica de SEO para responder dúvidas do mercado e ampliar oportunidades de encontro com clientes.
+                  Apresenta a empresa, os serviços e os diferenciais em páginas próprias, com uma estrutura de blog para publicar conteúdos.
                 </p>
               </Card>
             </div>
