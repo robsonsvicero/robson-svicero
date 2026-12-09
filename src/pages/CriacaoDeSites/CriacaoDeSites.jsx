@@ -6,108 +6,100 @@ import CTA from "../../components/CTA/CTA.jsx";
 import { Link } from "react-router-dom";
 import { contactLinks, routes } from "../../content/siteContent.js";
 import { absoluteUrl } from "../../utils/seo.js";
-import Process from "../../sections/Process/Process.jsx";
 import Faq from "../../sections/Faq/Faq.jsx";
 import ScrollReveal from "../../components/ScrollReveal.jsx";
 import SectionHeader from "../../components/ui/SectionHeader/SectionHeader.jsx";
 import HeroParticles from "../../sections/Hero/HeroParticles.jsx";
 import {
   CheckCircle2,
-  ArrowRight,
-  Sparkles,
-  ShieldCheck,
-  Zap,
-  Search,
-  Smartphone,
-  Layers,
+  Compass,
+  FileText,
+  LayoutTemplate,
+  MonitorSmartphone,
+  SearchCheck,
+  MessageCircle,
+  Palette,
   Code2,
-  XCircle,
 } from "lucide-react";
 
-const solutions = [
+const formats = [
   {
-    title: "Site institucional de autoridade",
-    badge: "Mais Procurado",
-    isFeatured: true,
+    title: "Landing Page",
+    badge: "Oferta ou campanha",
     description:
-      "Apresente sua empresa com o mesmo padrão visual e técnico das grandes marcas. Ideal para consultorias, escritórios, clínicas e negócios B2B.",
-    fit: "Para empresas que fecham contratos de maior valor",
+      "Uma página focada em uma oferta ou ação específica. Ideal para campanhas, divulgação de serviços, lançamentos e captação de contatos.",
+    fit: "Uma oferta, uma mensagem e uma ação.",
     features: [
-      "Arquitetura de conteúdo e navegação intuitiva",
-      "Página Sobre com construção sólida de autoridade",
-      "Apresentação clara de serviços e diferenciais",
-      "Integração direta com WhatsApp e canais de contato",
-      "Estrutura otimizada para SEO local e institucional",
+      "Conteúdo organizado em torno de um objetivo",
+      "Apresentação clara da oferta",
+      "Caminho direto para o contato",
+    ],
+    link: routes.landingPageService,
+    linkLabel: "Conhecer o serviço de Landing Page",
+  },
+  {
+    title: "Site One Page",
+    badge: "Apresentação objetiva",
+    description:
+      "Um site de página única que reúne as principais informações da empresa em uma navegação contínua. Ideal para negócios com uma oferta mais objetiva e conteúdo enxuto.",
+    fit: "Apresentar o essencial em uma única página.",
+    features: [
+      "Apresentação da empresa e dos serviços",
+      "Navegação contínua e intuitiva",
+      "Informações de contato em destaque",
     ],
   },
   {
-    title: "Landing page de alta conversão",
-    badge: "Campanhas & Anúncios",
-    isFeatured: false,
+    title: "Site Institucional + Blog",
+    badge: "Solução principal",
+    featured: true,
     description:
-      "Uma página de impacto focada em uma única ação: transformar cliques do Google Ads e Meta Ads em conversas no WhatsApp e propostas comerciais.",
-    fit: "Para campanhas que exigem retorno rápido",
+      "Uma presença digital mais completa, com páginas para apresentar a empresa, seus serviços e diferenciais, além de um espaço para publicar artigos e conteúdos.",
+    fit: "Apresentar, informar e construir presença digital.",
     features: [
-      "Copywriting focado em benefícios e quebra de objeções",
-      "Carregamento instantâneo em menos de 1 segundo",
-      "Formulário leve com validação e rastreamento",
-      "Design responsivo otimizado para o polegar no celular",
-      "Preparado para tags de rastreamento (GA4, Meta Pixel)",
-    ],
-  },
-  {
-    title: "Site com blog & SEO contínuo",
-    badge: "Crescimento Orgânico",
-    isFeatured: false,
-    description:
-      "Uma estrutura editorial completa para educar seu mercado, responder dúvidas frequentes e conquistar posições orgânicas duradouras no Google.",
-    fit: "Para quem deseja atrair clientes organicamente",
-    features: [
-      "Blog integrado com sistema de publicação intuitivo",
-      "Categorias, autores, tags e busca de artigos",
-      "Dados estruturados (Schema Article) para o Google",
-      "Velocidade e indexação técnica de alta performance",
-      "Total autonomia para publicar sem depender de terceiros",
+      "Páginas para empresa, serviços e contato",
+      "Blog estruturado para publicação de artigos",
+      "Base para ampliar a presença orgânica no Google",
     ],
   },
 ];
 
-const pillars = [
+const deliverables = [
   {
-    icon: Sparkles,
-    title: "Design Exclusivo no Figma",
+    icon: Compass,
+    title: "Planejamento e arquitetura da informação",
     description:
-      "Nada de templates genéricos ou temas comprados. Cada tela é desenhada sob medida para refletir a autoridade única da sua empresa.",
+      "Organização das páginas, conteúdos e caminhos de navegação de acordo com as necessidades do negócio.",
+  },
+  {
+    icon: Palette,
+    title: "Design alinhado à sua marca",
+    description:
+      "Uma interface visual coerente com a identidade da empresa, valorizando sua apresentação e facilitando a leitura.",
+  },
+  {
+    icon: MonitorSmartphone,
+    title: "Experiência responsiva",
+    description:
+      "Navegação adaptada a celulares, tablets e computadores, considerando a facilidade de uso em cada tela.",
   },
   {
     icon: Code2,
-    title: "Engenharia Rápida em React",
+    title: "Desenvolvimento e desempenho",
     description:
-      "Desenvolvido com tecnologias modernas (React + Vite). O site abre instantaneamente no celular, evitando que você perca visitantes por lentidão.",
+      "Uma estrutura funcional, organizada e preparada para oferecer uma boa experiência de navegação.",
   },
   {
-    icon: Search,
-    title: "SEO Técnico desde o Início",
+    icon: SearchCheck,
+    title: "SEO inicial",
     description:
-      "Semântica HTML5, sitemap XML, robots.txt e dados estruturados (Schema.org) configurados para o Google entender seu negócio.",
+      "Configuração de títulos, descrições, hierarquia de conteúdo e estrutura técnica para facilitar a compreensão do site pelos mecanismos de busca.",
   },
   {
-    icon: Smartphone,
-    title: "Experiência Mobile Impecável",
+    icon: MessageCircle,
+    title: "Integrações e contato",
     description:
-      "Mais de 80% do tráfego atual vem de celulares. Cada botão, texto e espaçamento é planejado para navegação fluida em qualquer tamanho de tela.",
-  },
-  {
-    icon: Layers,
-    title: "Painel de Conteúdo Autônomo",
-    description:
-      "Você terá liberdade para editar textos, fotos, depoimentos e publicar novos artigos com simplicidade, sem custos recorrentes de manutenção básica.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Segurança & Contato Acessível",
-    description:
-      "Código limpo, hospedagem moderna e botões de contato estrategicamente posicionados para facilitar o caminho até o seu WhatsApp.",
+      "WhatsApp, formulários e outros recursos necessários para aproximar visitantes e empresa.",
   },
 ];
 
@@ -132,69 +124,108 @@ const featuredProjects = [
   },
 ];
 
+const processSteps = [
+  {
+    number: "01",
+    title: "Entendimento do negócio",
+    description:
+      "Conversamos sobre sua empresa, seus serviços, seu público e os objetivos que deseja alcançar.",
+  },
+  {
+    number: "02",
+    title: "Estruturação do projeto",
+    description:
+      "Organizamos as informações, definimos as páginas e planejamos a experiência de navegação.",
+  },
+  {
+    number: "03",
+    title: "Design da interface",
+    description:
+      "Desenvolvemos a proposta visual considerando sua marca, seu público e a forma como as informações serão apresentadas.",
+  },
+  {
+    number: "04",
+    title: "Desenvolvimento",
+    description:
+      "Transformamos o planejamento e o design em um site funcional, responsivo e preparado para publicação.",
+  },
+  {
+    number: "05",
+    title: "Revisão e entrega",
+    description:
+      "Revisamos o funcionamento, realizamos os ajustes previstos e organizamos a publicação e a entrega do projeto.",
+  },
+];
+
 const siteCreationFaqContent = {
-  eyebrow: "Perguntas frequentes",
-  title: "O que alinhar antes de criar seu site",
+  eyebrow: "Dúvidas frequentes",
+  title: "O que você precisa saber antes de criar seu site",
   lead:
-    "Escopo, conteúdo, prazo e investimento são definidos com total clareza antes do início do projeto.",
+    "Entenda como funciona o projeto, o que fica sob sua responsabilidade e quais pontos são definidos na proposta.",
   questions: [
     {
-      question: "Que tipo de site você desenvolve?",
+      question: "Qual é a diferença entre Landing Page, Site One Page e Site Institucional?",
       answer:
-        "O projeto pode ser um site institucional de autoridade, uma landing page focada em conversão ou uma plataforma com blog integrado. A escolha é feita de acordo com o modelo de negócio e o momento da sua empresa.",
+        "A Landing Page é desenvolvida para uma oferta ou ação específica. O Site One Page reúne as principais informações da empresa em uma única página. Já o Site Institucional possui páginas independentes para apresentar a empresa, seus serviços e outras informações, além de um blog para publicação de conteúdos.",
     },
     {
-      question: "O que está incluído no projeto de criação?",
+      question: "Preciso ter textos e imagens prontos?",
       answer:
-        "A proposta detalha as etapas incluídas: alinhamento estratégico, wireframes no Figma, design de interface (UI), desenvolvimento em React com código limpo, SEO técnico, integração com canais de contato e publicação no domínio.",
+        "Sim, os conteúdos e materiais da empresa são fornecidos pelo cliente. Durante o planejamento, ajudo a organizar as informações e definir como elas serão distribuídas nas páginas. Materiais existentes, como logotipo, fotos e apresentações, também ajudam no desenvolvimento.",
     },
     {
-      question: "Quanto custa criar um site profissional?",
+      question: "O site já vem preparado para aparecer no Google?",
       answer:
-        "O investimento depende do tipo de site, quantidade de páginas e recursos especiais. Trabalhamos com escopos sob medida e também oferecemos planos estruturados para facilitar seu planejamento financeiro.",
+        "O projeto contempla uma estrutura inicial de SEO, com organização de títulos, descrições, conteúdo e aspectos técnicos importantes para os mecanismos de busca. O posicionamento depende também da concorrência, relevância do conteúdo, histórico do domínio e evolução do site.",
     },
     {
-      question: "Quanto tempo leva para o site ficar pronto?",
+      question: "O blog está incluído no Site Institucional?",
       answer:
-        "Landing pages costumam levar de 1 a 2 semanas. Sites institucionais completos geralmente ficam prontos entre 2 e 4 semanas, dependendo da disponibilidade dos conteúdos e do tempo de aprovação de cada etapa.",
+        "Sim. O formato Site Institucional + Blog contempla a estrutura do blog preparada para publicação de artigos. A produção dos textos, o cadastro dos artigos e a gestão contínua de conteúdo ficam sob responsabilidade do cliente, podendo ser combinados separadamente.",
     },
     {
-      question: "Quem prepara os textos e as imagens?",
+      question: "Posso atualizar os conteúdos do meu site depois da entrega?",
       answer:
-        "Podemos trabalhar com os materiais que sua empresa já possui ou conduzir a estruturação do conteúdo durante a fase de diagnóstico, garantindo textos claros, persuasivos e orientados para conversão.",
+        "A possibilidade de atualização depende da estrutura definida para o projeto. Quando existe necessidade de publicar artigos ou atualizar conteúdos com frequência, podemos prever um painel administrativo adequado.",
     },
     {
-      question: "Domínio e hospedagem estão incluídos?",
+      question: "O site funciona em celulares?",
       answer:
-        "Orientamos toda a configuração do domínio e utilizamos infraestrutura de alta velocidade (Vercel, Hostinger ou Cloudflare). Tudo fica registrado em nome da sua empresa, garantindo total controle e propriedade sobre seus ativos digitais.",
+        "Sim. Todos os projetos são desenvolvidos considerando diferentes tamanhos de tela, para que as informações, a navegação e os recursos de contato funcionem adequadamente em celulares, tablets e computadores.",
     },
     {
-      question: "O site já vem preparado para o Google (SEO)?",
+      question: "Quanto tempo leva para desenvolver um site?",
       answer:
-        "Sim. Aplicamos as melhores práticas de SEO técnico on-page: tags semânticas HTML5, metadados Open Graph, Schema.org para busca rica, sitemap XML e otimização para atingir notas elevadas nos Core Web Vitals.",
+        "O prazo depende do formato escolhido, da quantidade de páginas, das funcionalidades e da disponibilidade dos materiais necessários. O cronograma é definido e alinhado antes do início do desenvolvimento.",
+    },
+    {
+      question: "Posso ampliar meu site no futuro?",
+      answer:
+        "Sim. O planejamento considera as necessidades atuais e as possibilidades de evolução do negócio. Novas páginas, conteúdos e funcionalidades podem ser adicionados conforme o escopo e a estrutura técnica permitirem.",
     },
     {
       question: "Você atende apenas empresas de São Paulo?",
       answer:
-        "Embora tenha base em São Paulo, atendo empresas em todo o Brasil e no exterior. O processo é 100% colaborativo e conduzido online, com alinhamentos diretos e pontuais.",
+        "Não. O atendimento é realizado online para empresas e profissionais de qualquer região do Brasil.",
+    },
+    {
+      question: "Como funciona a manutenção depois da entrega?",
+      answer:
+        "A manutenção pode ser contratada opcionalmente, de acordo com as necessidades do site. Ela pode envolver atualizações, acompanhamento técnico, correções e outros cuidados para manter a estrutura funcionando adequadamente.",
     },
   ],
 };
 
 const siteCreationCtaContent = {
   eyebrow: "Próximo passo",
-  title: "Vamos conversar sobre o site da sua empresa?",
+  title: "Vamos construir uma presença digital que represente bem seu negócio?",
   lead:
-    "Conte o que seu negócio faz e o que você espera do novo site. Analisarei seu momento e recomendarei a melhor estrutura para gerar resultados reais.",
+    "Conte um pouco sobre sua empresa e o que você precisa. Vamos conversar sobre a estrutura mais adequada para seu momento.",
   bandClass: "cta-home-band",
   primaryAction: {
     label: "Conversar sobre meu projeto",
     href: contactLinks.whatsapp,
     newTab: true,
-  },
-  secondaryAction: {
-    label: "Agendar uma conversa",
-    to: routes.schedule,
   },
 };
 
@@ -224,8 +255,8 @@ function createSiteCreationSchema() {
         "@id": `${pageUrl}#service`,
         name: "Criação de sites profissionais",
         description:
-          "Criação de sites profissionais com foco em clareza, credibilidade, SEO e conversão.",
-        serviceType: "Criação de sites",
+          "Criação de sites profissionais para pequenos negócios, incluindo sites institucionais com blog, sites One Page e Landing Pages.",
+        serviceType: "Criação de sites profissionais",
         provider: {
           "@id": `${absoluteUrl("/")}#professional-service`,
         },
@@ -255,65 +286,57 @@ export default function CriacaoDeSites() {
   return (
     <>
       <SEO
-        title="Criação de Sites em São Paulo para Empresas | Robson Svicero"
-        description="Criação de sites profissionais em São Paulo para empresas e prestadores de serviço. Estratégia, design, desenvolvimento e SEO técnico para gerar confiança e facilitar o contato."
-        path="/criacao-de-sites"
+        title="Criação de Sites Profissionais | Robson Svicero"
+        description="Criação de sites profissionais para pequenos negócios. Sites institucionais com blog, One Page e Landing Pages planejados para apresentar sua empresa."
+        path={routes.siteCreation}
+        keywords="criação de sites profissionais, criação de site para empresas, site institucional, site institucional com blog, desenvolvimento de sites profissionais, criação de site para pequenos negócios"
         structuredData={createSiteCreationSchema()}
       />
+
       <Layout>
-        {/* HERO SECTION — REDESIGN TRAJECTORY */}
-        <section className="section service-creation-hero" aria-labelledby="services-title">
+        <section
+          className="section service-creation-hero"
+          aria-labelledby="site-creation-title"
+        >
           <div className="container service-landing-hero-grid">
             <div className="stack" style={{ gap: "1.25rem" }}>
-              <p className="eyebrow">Criação de Sites Profissionais em São Paulo</p>
-              <h1 id="services-title">
-                Criação de Sites Profissionais que <em>Transformam Visitas em Clientes</em>
+              <p className="eyebrow">Criação de sites profissionais</p>
+              <h1 id="site-creation-title">
+                Seu negócio merece um site que represente o valor do que você oferece.
               </h1>
               <p className="lead">
-                Planejamento estratégico, UX Design exclusivo no Figma e engenharia moderna em React.
-                Construa uma presença digital com autoridade sólida, velocidade extrema e caminho direto para o WhatsApp.
+                Desenvolvo sites profissionais para pequenos negócios que querem apresentar
+                seus serviços com clareza, transmitir confiança e facilitar o contato com
+                novos clientes.
               </p>
-
-              {/* Value chips */}
-              <div className="service-hero-chips">
-                <span className="service-hero-chip">
-                  <Zap size={14} />
-                  <span>Carregamento &lt; 1s (Core Web Vitals)</span>
-                </span>
-                <span className="service-hero-chip">
-                  <Search size={14} />
-                  <span>SEO Técnico &amp; Schema.org</span>
-                </span>
-                <span className="service-hero-chip">
-                  <ShieldCheck size={14} />
-                  <span>Painel Administrativo Autônomo</span>
-                </span>
-              </div>
-
-              {/* Hero CTA buttons */}
+              <p>
+                Cada projeto começa pelo entendimento da sua empresa, do seu público e dos
+                objetivos que o site precisa atender.
+              </p>
               <div className="hero_buttons">
                 <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener">
-                  Conversar sobre meu projeto
+                  Vamos conversar sobre meu projeto
                 </Button>
-                <Button as={Link} variant="secondary" to={routes.prices}>
-                  Conhecer planos &amp; valores
+                <Button as="a" href="#formatos-de-sites" variant="secondary">
+                  Conheça os formatos de sites
                 </Button>
               </div>
             </div>
 
-            {/* SERVICE LANDING WINDOW — IDENTICAL TO REFERENCE IMAGE */}
-            <figure className="service-landing-visual" aria-label="Demonstração visual da interface de um site profissional">
+            <figure
+              className="service-landing-visual"
+              aria-label="Representação visual de um site institucional com páginas e blog"
+            >
               <div className="service-landing-window">
                 <div className="service-landing-window-bar">
                   <span className="service-landing-dot service-landing-dot--red" />
                   <span className="service-landing-dot service-landing-dot--yellow" />
                   <span className="service-landing-dot service-landing-dot--green" />
-                  <span className="service-landing-url">site-profissional.dev</span>
+                  <span className="service-landing-url">site-da-sua-empresa.com.br</span>
                 </div>
-
                 <div className="service-landing-screen">
                   <div className="service-landing-main">
-                    <span className="service-landing-kicker">PÁGINA INICIAL</span>
+                    <span className="service-landing-kicker">SUA EMPRESA</span>
                     <div className="service-landing-line service-landing-line--xl" />
                     <div className="service-landing-line service-landing-line--lg" />
                     <div className="service-landing-actions">
@@ -321,28 +344,23 @@ export default function CriacaoDeSites() {
                       <span className="service-landing-pill service-landing-pill--ghost" />
                     </div>
                     <div className="service-landing-metrics">
-                      <span>SEO base</span>
-                      <span>UX/UI</span>
-                      <span>React</span>
+                      <span>Empresa</span>
+                      <span>Serviços</span>
+                      <span>Conteúdos</span>
                     </div>
                   </div>
-
                   <div className="service-landing-side">
                     <div className="service-landing-card service-landing-card--accent">
-                      <span>Oferta</span>
-                      <strong>
-                        Site<br />profissional
-                      </strong>
+                      <span>Apresentação</span>
+                      <strong>Seu negócio</strong>
                     </div>
                     <div className="service-landing-card">
-                      <span>Contato</span>
-                      <strong>CTA direto</strong>
+                      <span>Serviços</span>
+                      <strong>O que você oferece</strong>
                     </div>
                     <div className="service-landing-card">
-                      <span>Admin</span>
-                      <strong>
-                        Conteúdo<br />editável
-                      </strong>
+                      <span>Conteúdo</span>
+                      <strong>Blog</strong>
                     </div>
                   </div>
                 </div>
@@ -351,58 +369,78 @@ export default function CriacaoDeSites() {
           </div>
         </section>
 
-        {/* PROOF & STATS STRIP */}
-        <section className="service-proof-strip" aria-label="Indicadores de excelência e experiência">
-          <div className="container">
-            <div className="service-proof-grid">
-              <div className="service-proof-item">
-                <span className="service-proof-value">+12 Anos</span>
-                <span className="service-proof-label">Criando experiências digitais desde 2013</span>
-              </div>
-              <div className="service-proof-item">
-                <span className="service-proof-value">100% Exclusivo</span>
-                <span className="service-proof-label">Sem templates prontos ou Elementor pesado</span>
-              </div>
-              <div className="service-proof-item">
-                <span className="service-proof-value">&lt; 1 Segundo</span>
-                <span className="service-proof-label">Velocidade máxima no Google PageSpeed</span>
-              </div>
-              <div className="service-proof-item">
-                <span className="service-proof-value">Autonomia Total</span>
-                <span className="service-proof-label">Painel simples para gerenciar seu conteúdo</span>
-              </div>
+        <section className="section surface-band" aria-labelledby="site-value-title">
+          <div className="container stack" style={{ gap: "2.5rem" }}>
+            <SectionHeader
+              label="Mais que uma presença digital"
+              title="Seu site precisa ajudar as pessoas a entenderem por que escolher sua empresa."
+              subtitle="Quando alguém encontra seu negócio no Google, recebe uma indicação ou acessa um link compartilhado, o site pode ser o primeiro contato mais completo com sua empresa. Por isso, ele precisa apresentar as informações certas, organizar seus serviços e ajudar o visitante a encontrar o que procura."
+              id="site-value-title"
+              align="center"
+            />
+            <div className="pillars-trajectory-grid">
+              {[
+                {
+                  title: "Apresente melhor seu negócio",
+                  description:
+                    "Mostre quem você é, o que oferece e como pode ajudar seus clientes.",
+                },
+                {
+                  title: "Transmita confiança",
+                  description:
+                    "Uma presença digital bem estruturada reforça a credibilidade e o profissionalismo da sua empresa.",
+                },
+                {
+                  title: "Facilite o contato",
+                  description:
+                    "Deixe seus canais de atendimento acessíveis e oriente o visitante sobre como dar o próximo passo.",
+                },
+                {
+                  title: "Construa sua presença no Google",
+                  description:
+                    "Tenha uma estrutura preparada para ser encontrada nos mecanismos de busca e evoluir com novos conteúdos.",
+                },
+              ].map((item) => (
+                <ScrollReveal key={item.title}>
+                  <Card className="feature">
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                  </Card>
+                </ScrollReveal>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* SOLUTIONS SECTION */}
-        <section className="section surface-band" aria-labelledby="solutions-title">
+        <section
+          className="section"
+          id="formatos-de-sites"
+          aria-labelledby="site-formats-title"
+        >
           <div className="container stack" style={{ gap: "2.5rem" }}>
             <SectionHeader
-              label="Formatos &amp; Soluções"
-              title="Um site planejado para o momento exato do seu negócio"
-              subtitle="Nem toda empresa precisa da mesma estrutura. Definimos o formato com base no seu objetivo: transmitir autoridade comercial, acelerar campanhas pagas ou atrair clientes organicamente."
-              id="solutions-title"
+              label="Soluções para diferentes necessidades"
+              title="Qual formato de site faz sentido para seu negócio?"
+              subtitle="Cada empresa tem um momento, uma estrutura e objetivos diferentes. Por isso, o projeto é planejado de acordo com o que você precisa comunicar e alcançar."
+              id="site-formats-title"
               align="center"
             />
-
             <div className="solutions-cards-grid">
-              {solutions.map((item) => (
-                <ScrollReveal key={item.title}>
-                  <div className="solution-trajectory-card">
+              {formats.map((format) => (
+                <ScrollReveal key={format.title}>
+                  <Card
+                    className={format.featured ? "solution-trajectory-card solution-trajectory-card--featured" : "solution-trajectory-card"}
+                  >
                     <span
-                      className={`solution-trajectory-badge ${
-                        item.isFeatured
-                          ? "solution-trajectory-badge--featured"
-                          : "solution-trajectory-badge--standard"
-                      }`}
+                      className={`solution-trajectory-badge ${format.featured ? "solution-trajectory-badge--featured" : "solution-trajectory-badge--standard"}`}
                     >
-                      {item.badge}
+                      {format.badge}
                     </span>
-                    <h3 className="solution-trajectory-title">{item.title}</h3>
-                    <p className="solution-trajectory-desc">{item.description}</p>
+                    <h3 className="solution-trajectory-title">{format.title}</h3>
+                    <p className="solution-trajectory-desc">{format.description}</p>
+                    <p><strong>Foco:</strong> {format.fit}</p>
                     <ul className="solution-trajectory-list">
-                      {item.features.map((feature) => (
+                      {format.features.map((feature) => (
                         <li key={feature}>
                           <CheckCircle2 size={16} />
                           <span>{feature}</span>
@@ -410,163 +448,83 @@ export default function CriacaoDeSites() {
                       ))}
                     </ul>
                     <div className="solution-trajectory-footer">
-                      <Button
-                        href={contactLinks.whatsapp}
-                        target="_blank"
-                        rel="noreferrer noopener"
-                        variant={item.isFeatured ? "primary" : "secondary"}
-                      >
-                        Quero este formato
-                      </Button>
+                      {format.link ? (
+                        <Button as={Link} to={format.link} variant="secondary">
+                          {format.linkLabel}
+                        </Button>
+                      ) : (
+                        <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener" variant={format.featured ? "primary" : "secondary"}>
+                          Conversar sobre este formato
+                        </Button>
+                      )}
                     </div>
-                  </div>
+                  </Card>
                 </ScrollReveal>
               ))}
             </div>
-
-            <div style={{ textAlign: "center", marginTop: "1rem" }}>
-              <p style={{ color: "var(--ink-500)", fontSize: "0.95rem" }}>
-                Quer comparar escopos e valores em detalhes?{" "}
-                <Link to={routes.prices} style={{ color: "var(--accent-600)", fontWeight: 600 }}>
-                  Conheça nossa página de planos &amp; investimentos &rarr;
-                </Link>
-              </p>
+            <p style={{ textAlign: "center", color: "var(--ink-500)" }}>
+              Não sabe qual formato escolher? Conversamos sobre seu negócio e identificamos
+              juntos a estrutura mais adequada, sem incluir recursos que não fazem sentido
+              para sua necessidade.
+            </p>
+            <div style={{ textAlign: "center" }}>
+              <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener">
+                Quero descobrir qual site preciso
+              </Button>
             </div>
           </div>
         </section>
 
-        {/* PILLARS OF EXCELLENCE */}
-        <section className="section" id="o-que-oferecemos" aria-labelledby="offerings-title">
-          <div className="container stack" style={{ gap: "3rem" }}>
+        <section className="section surface-band" aria-labelledby="site-deliverables-title">
+          <div className="container stack" style={{ gap: "2.5rem" }}>
             <SectionHeader
-              label="Engenharia &amp; Design"
-              title="O que faz um site profissional realmente funcionar"
-              subtitle="O visual refinado é apenas o primeiro passo. Cada elemento é desenvolvido para orientar a leitura, carregar rapidamente no celular e tornar o contato natural e sem atritos."
-              id="offerings-title"
+              label="Planejamento, design e funcionalidade"
+              title="Cada detalhe precisa ter um propósito."
+              subtitle="Um site profissional não deve ser apenas bonito. Sua estrutura precisa facilitar a compreensão, organizar as informações e oferecer uma experiência agradável em qualquer dispositivo."
+              id="site-deliverables-title"
               align="center"
             />
-
             <div className="pillars-trajectory-grid">
-              {pillars.map((pillar) => {
-                const Icon = pillar.icon;
+              {deliverables.map((item) => {
+                const Icon = item.icon;
                 return (
-                  <ScrollReveal key={pillar.title}>
-                    <div className="pillar-trajectory-card">
-                      <div className="pillar-icon-box" aria-hidden="true">
+                  <ScrollReveal key={item.title}>
+                    <Card className="feature">
+                      <span className="pillar-icon-box" aria-hidden="true">
                         <Icon size={22} />
-                      </div>
-                      <h3>{pillar.title}</h3>
-                      <p>{pillar.description}</p>
-                    </div>
+                      </span>
+                      <h3>{item.title}</h3>
+                      <p>{item.description}</p>
+                    </Card>
                   </ScrollReveal>
                 );
               })}
             </div>
-          </div>
-        </section>
-
-        {/* MANDATORY TAGLINE REVEAL SECTION (B11) */}
-        <section className="service-tagline-reveal" aria-label="Filosofia de criação de sites">
-          <div className="container">
-            <span className="service-tagline-eyebrow">Propósito &amp; Retorno</span>
-            <blockquote className="service-tagline-quote">
-              &ldquo;Um site profissional não é apenas um endereço digital. É o{" "}
-              <em>principal vendedor da sua empresa</em> trabalhando 24 horas por dia.&rdquo;
-            </blockquote>
-            <p className="service-tagline-author">
-              Clareza na mensagem, velocidade instantânea no clique e confiança imediata desde o primeiro acesso.
+            <p className="page-description">
+              No Site Institucional + Blog, o projeto contempla a estrutura do blog preparada
+              para publicação de artigos. A produção dos textos e o cadastro dos conteúdos
+              ficam sob responsabilidade do cliente, salvo contratação específica.
+            </p>
+            <p className="page-description">
+              Recursos como painel administrativo, integrações adicionais e funcionalidades
+              personalizadas são definidos conforme o escopo de cada projeto.
             </p>
           </div>
         </section>
 
-        {/* COMPARISON: CUSTOM VS GENERIC BUILDERS */}
-        <section className="service-comparison-section" aria-labelledby="comparison-title">
-          <div className="container">
-            <SectionHeader
-              label="Decisão Inteligente"
-              title="Por que investir em um site sob medida?"
-              subtitle="Veja as diferenças práticas entre contratar engenharia personalizada e recorrer a construtores amadores ou plugins pesados."
-              id="comparison-title"
-              align="center"
-            />
-
-            <div className="service-comparison-grid">
-              <div className="comparison-card comparison-card--custom">
-                <h3 className="comparison-card-title">Desenvolvimento Sob Medida com Robson</h3>
-                <p className="comparison-card-desc">Planejado especificamente para o posicionamento e metas do seu negócio.</p>
-                <ul className="comparison-list">
-                  <li className="comparison-item comparison-item--positive">
-                    <CheckCircle2 size={18} />
-                    <span>
-                      <strong>Velocidade &lt; 1 segundo:</strong> código limpo em React que passa com nota máxima no Google.
-                    </span>
-                  </li>
-                  <li className="comparison-item comparison-item--positive">
-                    <CheckCircle2 size={18} />
-                    <span>
-                      <strong>Design Exclusivo em Figma:</strong> alinhado à sua marca, sem parecer um template genérico.
-                    </span>
-                  </li>
-                  <li className="comparison-item comparison-item--positive">
-                    <CheckCircle2 size={18} />
-                    <span>
-                      <strong>Segurança Total:</strong> sem dezenas de plugins vulneráveis que quebram com atualizações.
-                    </span>
-                  </li>
-                  <li className="comparison-item comparison-item--positive">
-                    <CheckCircle2 size={18} />
-                    <span>
-                      <strong>SEO Técnico Estruturado:</strong> dados Schema.org e semântica pura para indexação eficiente.
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="comparison-card">
-                <h3 className="comparison-card-title">Templates Prontos &amp; WordPress Genérico</h3>
-                <p className="comparison-card-desc">Soluções pré-fabricadas que acumulam lentidão e custos inesperados.</p>
-                <ul className="comparison-list">
-                  <li className="comparison-item comparison-item--negative">
-                    <XCircle size={18} />
-                    <span>
-                      <strong>Carregamento Lento (4 a 8s):</strong> perda comprovada de mais de 40% dos visitantes no celular.
-                    </span>
-                  </li>
-                  <li className="comparison-item comparison-item--negative">
-                    <XCircle size={18} />
-                    <span>
-                      <strong>Aparência Igual à dos Concorrentes:</strong> temas populares que não transmitem autoridade real.
-                    </span>
-                  </li>
-                  <li className="comparison-item comparison-item--negative">
-                    <XCircle size={18} />
-                    <span>
-                      <strong>Dependência de Plugins Pagos:</strong> constantes erros de incompatibilidade e risco de invasão.
-                    </span>
-                  </li>
-                  <li className="comparison-item comparison-item--negative">
-                    <XCircle size={18} />
-                    <span>
-                      <strong>SEO Superficial:</strong> código inchado que dificulta a leitura dos robôs de busca.
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* FEATURED PROJECTS */}
-        <section className="section section_testimonial--navy" id="projetos" aria-labelledby="featured-projects-title">
+        <section
+          className="section section_testimonial--navy"
+          id="projetos"
+          aria-labelledby="featured-projects-title"
+        >
           <div className="container stack" style={{ gap: "2.5rem" }}>
             <SectionHeader
-              label="Projetos &amp; Experiência"
-              title="Projetos reais, decisões estratégicas comprovadas"
-              subtitle="Cada trabalho responde a um desafio real de posicionamento e negócio. Conheça alguns dos estudos de caso desenvolvidos."
+              label="Experiência na prática"
+              title="Projetos que transformam necessidades em soluções digitais."
+              subtitle="Cada projeto parte de um contexto diferente. Conheça alguns trabalhos em que planejamento, experiência e desenvolvimento foram utilizados para resolver necessidades reais."
               id="featured-projects-title"
               align="center"
             />
-
             <div className="grid-2">
               {featuredProjects.map((project) => (
                 <ScrollReveal className="featured-project-reveal" key={project.path}>
@@ -584,19 +542,39 @@ export default function CriacaoDeSites() {
                 </ScrollReveal>
               ))}
             </div>
-
             <div style={{ textAlign: "center", marginTop: "1rem" }}>
               <Button as={Link} to={routes.cases} variant="outline">
-                Ver todos os cases realizados &rarr;
+                Conhecer todos os projetos
               </Button>
             </div>
           </div>
         </section>
 
-        {/* WORKFLOW PROCESS */}
-        <Process className="process-section--creation" />
+        <section
+          className="section surface-band process-section--creation"
+          aria-labelledby="site-process-title"
+        >
+          <div className="container grid-1-2">
+            <SectionHeader
+              label="Como funciona"
+              title="Não começamos pelo site. Começamos pelo seu negócio."
+              subtitle="Antes de pensar na aparência ou nas funcionalidades, precisamos entender o que sua empresa oferece, quem deseja alcançar e qual papel o site deve desempenhar."
+              id="site-process-title"
+              align="left"
+              style={{ marginBottom: 0 }}
+            />
+            <ol className="process-list" aria-label="Etapas do desenvolvimento do site">
+              {processSteps.map((step) => (
+                <li className="process-item" key={step.number}>
+                  <span className="num" aria-hidden="true">{step.number}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-        {/* COVERAGE AREA */}
         <section
           className="section surface-band service-area-home-background"
           aria-labelledby="service-area-title"
@@ -604,9 +582,9 @@ export default function CriacaoDeSites() {
           <HeroParticles />
           <div className="container">
             <SectionHeader
-              label="Atendimento em São Paulo e em Todo o Brasil"
-              title="Criação de sites em São Paulo com processo 100% digital"
-              subtitle="Atendo empresas de São Paulo e de qualquer região do país. Todo o processo de reuniões, apresentação de wireframes e alinhamentos é conduzido de forma ágil e próxima pela internet."
+              label="Atendimento em todo o Brasil"
+              title="Seu projeto pode acontecer de onde você estiver."
+              subtitle="Atendo pequenos negócios, profissionais e empresas de São Paulo e de outras regiões do Brasil. Todo o processo pode ser realizado online, desde a primeira conversa até a apresentação, aprovação e entrega do site, com acompanhamento direto durante o desenvolvimento."
               id="service-area-title"
               align="center"
               isDark
@@ -615,11 +593,9 @@ export default function CriacaoDeSites() {
           </div>
         </section>
 
-        {/* FAQ SECTION */}
         <Faq content={siteCreationFaqContent} className="dark-band" />
 
-        {/* FINAL CTA SECTION */}
-        <CTA content={siteCreationCtaContent} titleId="services-cta-title" />
+        <CTA content={siteCreationCtaContent} titleId="site-creation-cta-title" />
       </Layout>
     </>
   );
