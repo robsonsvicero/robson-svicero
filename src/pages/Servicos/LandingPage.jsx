@@ -105,18 +105,6 @@ const deliverables = [
     description:
       "Construção da página para diferentes dispositivos, com os recursos definidos no projeto.",
   },
-  {
-    icon: Globe,
-    title: "Domínio e publicação",
-    description:
-      "Registro do domínio em nome do cliente e preparação da página para publicação.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Duas etapas de revisão",
-    description:
-      "Duas etapas para avaliar o projeto e solicitar ajustes dentro do escopo aprovado.",
-  },
 ];
 
 const stages = [
