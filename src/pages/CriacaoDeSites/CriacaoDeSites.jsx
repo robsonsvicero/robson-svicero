@@ -309,7 +309,7 @@ export default function CriacaoDeSites() {
                 seus serviços com clareza, transmitir confiança e facilitar o contato com
                 novos clientes.
               </p>
-              <p>
+              <p className="page-description">
                 Cada projeto começa pelo entendimento da sua empresa, do seu público e dos
                 objetivos que o site precisa atender.
               </p>
