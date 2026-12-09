@@ -66,8 +66,8 @@ export const headerContent = {
 };
 
 export const heroContent = {
-  title: "Sites profissionais e automações inteligentes",
-  subtitle: "para pequenos negócios.",
+  title: "Sites profissionais e automações",
+  subtitle: "inteligentes para pequenos negócios.",
   tagline: "Seu negócio mais bem apresentado. Seu atendimento mais organizado.",
   lead: "Desenvolvo soluções digitais que ajudam pequenos negócios a transmitir confiança, conquistar oportunidades e atender melhor seus clientes.",
   media: {
