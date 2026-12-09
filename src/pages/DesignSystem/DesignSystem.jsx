@@ -34,7 +34,7 @@ export default function DesignSystem() {
     <>
       <SEO
         title="Trajectory Design System | Robson Svicero"
-        description="Sistema de design completo baseado no Trajectory: tipografia Tosh A, paleta Navy/Royal Accent, botões com chevron e superfícies responsivas."
+        description="Sistema de design completo baseado no Trajectory: tipografia SUSE, paleta Navy/Royal Accent, botões com chevron e superfícies responsivas."
         path="/design-system"
         robots="noindex, follow"
       />
@@ -48,7 +48,7 @@ export default function DesignSystem() {
                 Trajectory <em>Design System</em>
               </h1>
               <p className="services_lede">
-                Guia visual e arquitetura de componentes do projeto. Tipografia autoral <strong>Tosh A</strong>,
+                Guia visual e arquitetura de componentes do projeto. Tipografia autoral <strong>SUSE</strong>,
                 paleta profunda <strong>Navy 900 + Royal Accent 600</strong>, sistema de botões com seta direcional,
                 superfícies limpas e o grid 3D em perspectiva.
               </p>
@@ -56,11 +56,11 @@ export default function DesignSystem() {
 
             {/* ─── CORES & TOKENS ─── */}
             <div style={{ marginBottom: "5rem" }}>
-              <h2 className="services_heading" style={{ fontSize: "2rem", marginBottom: "1.5rem" }}>
+              <h2 className="services_heading" style={{ marginBottom: "1.5rem" }}>
                 1. Cores e Tokens
               </h2>
 
-              <h3 style={{ fontSize: "1.2rem", margin: "2rem 0 1rem", color: "var(--dark-900)" }}>Brand & Accent</h3>
+              <h3 style={{ margin: "2rem 0 1rem", color: "var(--dark-900)" }}>Brand & Accent</h3>
               <div className="services_grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
                 {brandColors.map((c) => (
                   <div key={c.token} className="services_card" style={{ padding: "1.5rem" }}>
@@ -89,7 +89,7 @@ export default function DesignSystem() {
                 ))}
               </div>
 
-              <h3 style={{ fontSize: "1.2rem", margin: "2.5rem 0 1rem", color: "var(--dark-900)" }}>Superfícies & Fundos</h3>
+              <h3 style={{ margin: "2.5rem 0 1rem", color: "var(--dark-900)" }}>Superfícies & Fundos</h3>
               <div className="services_grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
                 {surfaceColors.map((c) => (
                   <div key={c.token} className="services_card" style={{ padding: "1.5rem" }}>
@@ -118,7 +118,7 @@ export default function DesignSystem() {
                 ))}
               </div>
 
-              <h3 style={{ fontSize: "1.2rem", margin: "2.5rem 0 1rem", color: "var(--dark-900)" }}>Tipografia & Inks</h3>
+              <h3 style={{ margin: "2.5rem 0 1rem", color: "var(--dark-900)" }}>Tipografia & Inks</h3>
               <div className="services_grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
                 {textColors.map((c) => (
                   <div key={c.token} className="services_card" style={{ padding: "1.5rem" }}>
@@ -147,7 +147,7 @@ export default function DesignSystem() {
                 ))}
               </div>
 
-              <h3 style={{ fontSize: "1.2rem", margin: "2.5rem 0 1rem", color: "var(--dark-900)" }}>Bordas & Hairlines</h3>
+              <h3 style={{ margin: "2.5rem 0 1rem", color: "var(--dark-900)" }}>Bordas & Hairlines</h3>
               <div className="services_grid" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
                 {borderColors.map((c) => (
                   <div key={c.token} className="services_card" style={{ padding: "1.5rem" }}>
@@ -179,43 +179,43 @@ export default function DesignSystem() {
 
             {/* ─── TIPOGRAFIA ─── */}
             <div style={{ marginBottom: "5rem" }}>
-              <h2 className="services_heading" style={{ fontSize: "2rem", marginBottom: "1.5rem" }}>
-                2. Escala Tipográfica (Tosh A)
+              <h2 className="services_heading" style={{ marginBottom: "1.5rem" }}>
+                2. Escala Tipográfica (SUSE)
               </h2>
 
               <div className="services_card" style={{ gap: "2rem" }}>
                 <div style={{ borderBottom: "1px solid var(--border-subtle)", paddingBottom: "1.5rem" }}>
-                  <span className="eyebrow">Heading 1 · Tosh A 500 / 700</span>
-                  <h1 style={{ fontSize: "var(--text-h1)", margin: "0.75rem 0" }}>
+                  <span className="eyebrow">Heading 1 · SUSE 600</span>
+                  <h1 style={{ margin: "0.75rem 0" }}>
                     Experiências Digitais <em>Excepcionais</em>
                   </h1>
                   <code style={{ color: "var(--accent-600)", fontSize: "0.85rem" }}>
-                    font-size: clamp(2.75rem, 7vw, 5.75rem) / var(--text-h1): 3.75rem
+                    font-size: var(--heading-h1-size) · font-weight: var(--heading-font-weight)
                   </code>
                 </div>
 
                 <div style={{ borderBottom: "1px solid var(--border-subtle)", paddingBottom: "1.5rem" }}>
-                  <span className="eyebrow">Heading 2 · Tosh A 700</span>
-                  <h2 style={{ fontSize: "var(--text-h2)", margin: "0.75rem 0" }}>
+                  <span className="eyebrow">Heading 2 · SUSE 600</span>
+                  <h2 style={{ margin: "0.75rem 0" }}>
                     Estratégia, Design e <em>Tecnologia</em>
                   </h2>
                   <code style={{ color: "var(--accent-600)", fontSize: "0.85rem" }}>
-                    font-size: var(--text-h2) · 3.0rem
+                    font-size: var(--heading-h2-size) · font-weight: var(--heading-font-weight)
                   </code>
                 </div>
 
                 <div style={{ borderBottom: "1px solid var(--border-subtle)", paddingBottom: "1.5rem" }}>
-                  <span className="eyebrow">Heading 3 · Tosh A 600</span>
-                  <h3 style={{ fontSize: "var(--text-h3)", margin: "0.75rem 0" }}>
+                  <span className="eyebrow">Heading 3 · SUSE 600</span>
+                  <h3 style={{ margin: "0.75rem 0" }}>
                     Criação de Sites de Alta Conversão
                   </h3>
                   <code style={{ color: "var(--accent-600)", fontSize: "0.85rem" }}>
-                    font-size: var(--text-h3) · 1.5rem
+                    font-size: var(--heading-h3-size) · font-weight: var(--heading-font-weight)
                   </code>
                 </div>
 
                 <div style={{ borderBottom: "1px solid var(--border-subtle)", paddingBottom: "1.5rem" }}>
-                  <span className="eyebrow">Body & Lead · Tosh A 400</span>
+                  <span className="eyebrow">Body & Lead · Montserrat 400</span>
                   <p className="lead" style={{ margin: "0.75rem 0" }}>
                     Desenvolvimento focado em clareza, velocidade máxima, SEO estruturado e atendimento direto com o especialista.
                   </p>
@@ -238,7 +238,7 @@ export default function DesignSystem() {
 
             {/* ─── BOTÕES & AÇÕES ─── */}
             <div style={{ marginBottom: "5rem" }}>
-              <h2 className="services_heading" style={{ fontSize: "2rem", marginBottom: "1.5rem" }}>
+              <h2 className="services_heading" style={{ marginBottom: "1.5rem" }}>
                 3. Botões e Ações (Componente Universal &lt;Button /&gt;)
               </h2>
               <div
@@ -251,7 +251,7 @@ export default function DesignSystem() {
                 }}
               >
                 <div>
-                  <h3 style={{ fontSize: "1.1rem", marginBottom: "1rem", color: "var(--ink-900)" }}>Variantes de Estilo</h3>
+                  <h3 style={{ marginBottom: "1rem", color: "var(--ink-900)" }}>Variantes de Estilo</h3>
                   <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "1.25rem" }}>
                     <div>
                       <Button variant="primary" href="#ds">
@@ -311,7 +311,7 @@ export default function DesignSystem() {
                     borderRadius: "var(--radius-md)",
                   }}
                 >
-                  <h3 style={{ fontSize: "1.1rem", marginBottom: "1rem", color: "#ffffff" }}>Sobre Superfícies Escuras</h3>
+                  <h3 style={{ marginBottom: "1rem", color: "#ffffff" }}>Sobre Superfícies Escuras</h3>
                   <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "1.25rem" }}>
                     <div>
                       <Button variant="white" href="#ds">
@@ -337,7 +337,7 @@ export default function DesignSystem() {
                 </div>
 
                 <div>
-                  <h3 style={{ fontSize: "1.1rem", marginBottom: "1rem", color: "var(--ink-900)" }}>Tamanhos &amp; Estados</h3>
+                  <h3 style={{ marginBottom: "1rem", color: "var(--ink-900)" }}>Tamanhos &amp; Estados</h3>
                   <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "1.25rem" }}>
                     <div>
                       <Button variant="primary" size="sm" href="#ds">
@@ -387,7 +387,7 @@ export default function DesignSystem() {
 
             {/* ─── SUPERFÍCIES & CARDS ─── */}
             <div>
-              <h2 className="services_heading" style={{ fontSize: "2rem", marginBottom: "1.5rem" }}>
+              <h2 className="services_heading" style={{ marginBottom: "1.5rem" }}>
                 4. Superfícies e Cards
               </h2>
               <div className="services_grid">

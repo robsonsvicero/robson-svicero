@@ -5,7 +5,7 @@ import ScrollReveal from "../../ScrollReveal.jsx";
  * Standard Trajectory Section Header component.
  * Reproduces exactly the layout in the Trajectory Design System ("Content" specimen):
  * - Eyebrow / Section Label (uppercase, letter-spacing, blue accent)
- * - Heading (H2 with Tosh A / Tosh Bold, balanced text)
+ * - Heading (H2 with SUSE, balanced text)
  * - Subtitle / Lede (lead text, muted, balanced reading width)
  *
  * @param {Object} props
