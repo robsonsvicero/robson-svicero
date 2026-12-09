@@ -1,55 +1,32 @@
-import { List, PencilRuler, Search, SquareTerminal, Workflow } from "lucide-react";
-import IconInfoCard from "../../components/IconInfoCard/IconInfoCard.jsx";
+import { ArrowUpRight, Bot, Globe2 } from "lucide-react";
+import { Link } from "react-router-dom";
 import Section from "../../components/ui/Section/Section.jsx";
 import ScrollReveal from "../../components/ScrollReveal.jsx";
 import SectionHeader from "../../components/ui/SectionHeader/SectionHeader.jsx";
-import { servicesContent } from "../../content/siteContent.js";
+import { routes } from "../../content/siteContent.js";
 
-const serviceIcons = {
-  "list-search": ListSearchIcon,
-  workflow: Workflow,
-  "pencil-ruler": PencilRuler,
-  "square-terminal": SquareTerminal,
-};
-
-function ListSearchIcon() {
-  return (
-    <span className="services-list-search">
-      <List />
-      <Search />
-    </span>
-  );
-}
+const solutions = [
+  { icon: Globe2, eyebrow: "Presença digital", title: "Sites profissionais", description: "Uma presença digital que representa bem o seu negócio, explica o que você oferece, transmite confiança e facilita o contato.", items: ["Sites institucionais", "Landing pages", "Redesign de sites"], link: routes.siteCreation, linkLabel: "Conheça a criação de sites" },
+  { icon: Bot, eyebrow: "Atendimento inteligente", title: "Automações inteligentes", description: "Mais agilidade para responder dúvidas, receber novos contatos e organizar as primeiras etapas do atendimento, com encaminhamento para uma pessoa quando necessário.", items: ["Respostas a perguntas frequentes", "Qualificação de contatos", "Encaminhamento para atendimento humano"], link: routes.contact, linkLabel: "Converse sobre automações" },
+];
 
 export default function Services() {
   return (
-    <Section
-      className="section_testimonial--navy"
-      id="servicos"
-      data-od-id="servicos"
-      aria-labelledby="sec-servicos"
-      containerClassName="container services-container"
-    >
-      <SectionHeader
-        label={servicesContent.eyebrow || "O Que Fazemos"}
-        title={servicesContent.title}
-        subtitle="Estratégia, conteúdo, design e desenvolvimento integrados para lançar uma presença digital de alto impacto e resultados duradouros."
-        id="sec-servicos"
-        align="center"
-        isDark={true}
-      />
-      <div className="services-grid">
-        {servicesContent.items.map((service, index) => {
-          const Icon = serviceIcons[service.icon];
-
+    <Section className="home-solutions-section" id="solucoes" aria-labelledby="home-solutions-title" containerClassName="container home-solutions-container">
+      <SectionHeader label="Como posso ajudar" title="Duas soluções para necessidades reais do seu negócio." subtitle="Cada empresa tem seus próprios desafios. Meu trabalho é entender o que precisa melhorar e desenvolver uma solução adequada à sua realidade." id="home-solutions-title" align="center" />
+      <div className="home-solutions-grid">
+        {solutions.map((solution) => {
+          const Icon = solution.icon;
           return (
-            <ScrollReveal className="services-card-reveal" key={service.title}>
-              <IconInfoCard
-                icon={Icon}
-                title={service.title}
-                description={service.description}
-                stage={`ETAPA ${String(index + 1).padStart(2, "0")}`}
-              />
+            <ScrollReveal key={solution.title} className="home-solution-reveal">
+              <article className="home-solution-card">
+                <div className="home-solution-icon" aria-hidden="true"><Icon size={26} /></div>
+                <p className="eyebrow">{solution.eyebrow}</p>
+                <h3>{solution.title}</h3>
+                <p className="home-solution-description">{solution.description}</p>
+                <ul>{solution.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                <Link className="home-solution-link" to={solution.link}>{solution.linkLabel}<ArrowUpRight size={18} aria-hidden="true" /></Link>
+              </article>
             </ScrollReveal>
           );
         })}
