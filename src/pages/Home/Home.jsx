@@ -42,6 +42,7 @@ export default function Home() {
       <Layout mainProps={{ id: "inicio" }}>
         <Hero />
         <Services />
+        <HomeNarrative />
         <Projects />
         <Testimonials />
         <LatestArticles />
