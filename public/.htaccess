@@ -75,10 +75,17 @@ RewriteRule ^index\.html$ / [R=301,L]
 RewriteRule ^agenda\.html$ /agendamentos [R=301,L]
 RewriteRule ^privacidade\.html$ /privacidade [R=301,L]
 RewriteRule ^obrigado\.html$ /obrigado [R=301,L]
-RewriteRule ^servico-ui-design\.html$ /servicos [R=301,L]
-RewriteRule ^servico-front-end\.html$ /servicos [R=301,L]
-RewriteRule ^servico-identidade-visual\.html$ /servicos [R=301,L]
+RewriteRule ^servico-ui-design\.html$ /criacao-de-sites [R=301,L]
+RewriteRule ^servico-front-end\.html$ /criacao-de-sites [R=301,L]
+RewriteRule ^servico-identidade-visual\.html$ /criacao-de-sites [R=301,L]
 RewriteRule ^src/docs/Roberto\ Robson\ Svicero\ -\ Frontend\.pdf$ /sobre [R=301,L,NE]
+
+# Páginas de serviços descontinuados (UX Design, Identidade Visual e SEO
+# passaram a ser diferenciais da criação de sites) → Criação de sites.
+RewriteRule ^servicos/ux-design/?$ /criacao-de-sites [R=301,L]
+RewriteRule ^servicos/identidade-visual/?$ /criacao-de-sites [R=301,L]
+RewriteRule ^servicos/seo/?$ /criacao-de-sites [R=301,L]
+RewriteRule ^servicos/?$ /criacao-de-sites [R=301,L]
 
 # Rotas desconhecidas recebem o documento 404 com status HTTP real.
 # Não aplica regra de 404 para rotas gerenciadas dinamicamente pelo SPA.
