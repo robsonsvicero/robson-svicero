@@ -17,7 +17,9 @@ import {
   CheckCircle2,
   Wrench,
   Hammer,
-  XCircle,
+  Globe,
+  RefreshCw,
+  Puzzle,
 } from "lucide-react";
 import { contactLinks, pageCtaContent, routes } from "../../content/siteContent.js";
 import { absoluteUrl } from "../../utils/seo.js";
@@ -28,29 +30,29 @@ import { absoluteUrl } from "../../utils/seo.js";
 
 const signs = [
   {
-    title: "A oferta não fica clara",
+    title: "Sua empresa mudou",
     description:
-      "O visitante precisa ler demais para entender o que você vende, para quem e por que escolher você.",
+      "Seus serviços, seu posicionamento ou sua forma de trabalhar evoluíram, mas o site continua apresentando uma versão antiga do negócio.",
   },
   {
-    title: "A navegação confunde",
+    title: "As informações estão confusas",
     description:
-      "Menus longos, páginas sem hierarquia e caminhos que não levam ao contato ou à compra.",
+      "O visitante tem dificuldade para entender o que você oferece e encontrar o que procura.",
   },
   {
-    title: "O visual não passa credibilidade",
+    title: "O contato não é simples",
     description:
-      "A aparência ficou para trás do nível real do seu negócio e afasta quem está comparando fornecedores.",
+      "As formas de falar com sua empresa não estão claras ou são difíceis de encontrar.",
   },
   {
-    title: "A experiência no celular é ruim",
+    title: "A experiência está ultrapassada",
     description:
-      "Textos pequenos, botões difíceis de tocar e seções que quebram em telas menores.",
+      "A navegação é pouco intuitiva ou o site não funciona bem em celulares.",
   },
   {
-    title: "Contatos e chamadas para ação se perdem",
+    title: "O site não transmite confiança",
     description:
-      "WhatsApp, formulário e botões estão escondidos ou competem com informação demais.",
+      "A apresentação não corresponde à qualidade e à experiência que sua empresa oferece.",
   },
 ];
 
@@ -59,178 +61,167 @@ const decisions = [
     icon: CheckCircle2,
     title: "Manter",
     description:
-      "O que já funciona e tem valor: conteúdo bom, URLs com histórico, estrutura que atende o objetivo.",
+      "Elementos, conteúdos e estruturas que continuam atendendo aos objetivos do negócio.",
   },
   {
     icon: Wrench,
     title: "Corrigir",
     description:
-      "O que está certo na ideia, mas mal executado: hierarquia, chamadas para ação, clareza e acessibilidade.",
+      "Pontos que geram dúvidas, dificultam a navegação ou prejudicam a experiência do visitante.",
   },
   {
     icon: Hammer,
     title: "Reconstruir",
     description:
-      "O que não sustenta mais o negócio: estrutura de páginas, layout e fluxos que precisam ser refeitos.",
+      "Partes da estrutura que precisam ser reorganizadas para atender às necessidades atuais da empresa.",
   },
 ];
 
-const packages = [
+const claroCriteria = [
   {
-    id: "one-page",
-    name: "Redesign One Page",
-    price: "690",
-    idealFor: "Quem tem uma página única (site de apresentação ou landing page) que não converte como deveria.",
-    scope: [
-      "Análise do site atual",
-      "Reorganização de uma página",
-      "Novo design",
-      "Implementação responsiva",
-      "Revisão de chamadas para ação e contatos",
-      "Testes e publicação",
-    ],
+    title: "Clareza",
+    description:
+      "O visitante entende o que sua empresa oferece, para quem e quais benefícios pode encontrar?",
   },
   {
-    id: "institucional",
-    name: "Redesign Institucional",
-    price: "1.290",
-    idealFor: "Empresas com site de várias páginas cuja estrutura, navegação e apresentação já não acompanham o negócio.",
-    featured: true,
-    scope: [
-      "Diagnóstico completo",
-      "Reorganização de até 5 páginas",
-      "Novo design",
-      "Melhoria de hierarquia e navegação",
-      "Implementação responsiva",
-      "Metadados essenciais",
-      "Testes e publicação",
-    ],
+    title: "Legitimidade",
+    description:
+      "As informações e evidências apresentadas ajudam a transmitir confiança e credibilidade?",
   },
   {
-    id: "ecommerce",
-    name: "Redesign de E-commerce",
-    price: "2.497",
-    idealFor: "Lojas virtuais que recebem visitas, mas perdem clientes no catálogo, na página de produto ou no carrinho.",
-    scope: [
-      "Análise da jornada de compra",
-      "Melhoria de catálogo, produto, carrinho e navegação",
-      "Atualização visual das páginas acordadas",
-      "Testes do fluxo principal",
-    ],
-    note: "Migração e integrações são avaliadas à parte.",
+    title: "Acessibilidade",
+    description:
+      "As pessoas conseguem compreender, navegar e utilizar o site com autonomia?",
+  },
+  {
+    title: "Relevância",
+    description:
+      "O conteúdo responde às dúvidas e necessidades de quem visita sua página?",
+  },
+  {
+    title: "Orientação",
+    description:
+      "O site conduz o visitante de maneira clara até o próximo passo?",
   },
 ];
 
 const deliverables = [
   {
     icon: SearchCheck,
-    title: "Avaliação do site atual",
+    title: "Análise da experiência atual",
     description:
-      "Clareza da oferta, credibilidade, navegação, acessibilidade, conteúdo e chamadas para ação.",
+      "Avaliação da estrutura, da navegação, das informações e dos pontos de contato do site.",
   },
   {
     icon: Route,
-    title: "Recomendação priorizada",
-    description: "O que manter, corrigir ou reconstruir, em ordem de impacto.",
+    title: "Planejamento das melhorias",
+    description:
+      "Definição do que deve ser mantido, corrigido ou reconstruído, com prioridades claras.",
   },
   {
     icon: LayoutTemplate,
-    title: "Arquitetura da informação",
-    description: "Hierarquia de conteúdo e estrutura de páginas conforme o escopo contratado.",
+    title: "Organização das páginas",
+    description:
+      "Arquitetura da informação e hierarquia de conteúdo conforme as necessidades do projeto.",
   },
   {
     icon: Smartphone,
-    title: "Nova direção visual",
-    description: "Interface responsiva, pensada para celular e desktop.",
+    title: "Atualização da interface",
+    description:
+      "Uma experiência responsiva, pensada para facilitar a navegação em celulares e computadores.",
   },
   {
     icon: ShieldCheck,
-    title: "SEO técnico essencial",
-    description: "Revisão dos elementos básicos e preservação de URLs quando aplicável.",
+    title: "Cuidados com SEO",
+    description:
+      "Atenção à estrutura das páginas, aos metadados e à preservação de URLs quando aplicável.",
   },
   {
     icon: Rocket,
-    title: "Publicação e orientação",
-    description: "Implementação e testes das páginas acordadas, com explicação do que foi entregue.",
+    title: "Implementação e publicação",
+    description:
+      "Desenvolvimento, testes das páginas acordadas e publicação do site atualizado.",
   },
 ];
 
 const stages = [
   {
     number: "01",
-    title: "Análise do site atual",
+    title: "Entendimento",
     description:
-      "Avaliação de oferta, navegação, conteúdo, acessibilidade e chamadas para ação, com base nos objetivos do negócio.",
+      "Conversamos sobre sua empresa, o momento atual do negócio e o que você espera melhorar com o site.",
   },
   {
     number: "02",
-    title: "Recomendação priorizada",
+    title: "Diagnóstico",
     description:
-      "Definição do que manter, corrigir ou reconstruir, para que o investimento vá para o que muda o resultado.",
+      "Analisamos a presença digital existente com base nos princípios do método C.L.A.R.O.",
   },
   {
     number: "03",
-    title: "Estrutura e direção visual",
+    title: "Planejamento",
     description:
-      "Nova hierarquia de conteúdo e interface responsiva, validadas antes da implementação.",
+      "Definimos o que será mantido, corrigido ou reconstruído e organizamos as prioridades do projeto.",
   },
   {
     number: "04",
-    title: "Implementação e testes",
+    title: "Design e desenvolvimento",
     description:
-      "Desenvolvimento das páginas acordadas, com testes em diferentes telas e do fluxo principal.",
+      "As melhorias planejadas são transformadas em uma nova experiência, com interface responsiva e implementação.",
   },
   {
     number: "05",
-    title: "Publicação e orientação",
+    title: "Publicação",
     description:
-      "Site no ar e orientação sobre a solução entregue, para você saber o que mudou e como usar.",
+      "Após a aprovação, o novo site é publicado e passa a representar a evolução da sua presença digital.",
   },
-];
-
-const outOfScope = [
-  "Reescrita completa de todo o conteúdo, fotografia ou identidade visual completa",
-  "Migração complexa de conteúdo ou catálogo extenso",
-  "Novas funcionalidades, integrações pagas ou reconstrução de sistemas de terceiros",
-  "SEO contínuo e campanhas de mídia",
-  "Hospedagem, domínio e licenças, exceto quando especificados na proposta",
 ];
 
 const faqs = [
   {
-    question: "Como sei se preciso de um redesign ou de um site novo?",
+    question: "Quando devo considerar um redesign?",
     answer:
-      "A análise inicial responde a isso. Ela separa o que pode ser mantido, o que precisa de correção e o que deve ser reconstruído. Se a base não sustenta mais o negócio, a recomendação pode ser um projeto novo, e isso fica claro antes de você investir.",
+      "Quando o site deixa de representar a empresa, apresenta informações desatualizadas, dificulta a navegação ou não oferece uma experiência adequada aos visitantes.",
   },
   {
-    question: "Vou perder o posicionamento que meu site já tem no Google?",
+    question: "Preciso reconstruir meu site inteiro?",
     answer:
-      "O trabalho inclui a revisão de elementos essenciais de SEO técnico e a preservação de URLs quando aplicável, justamente para reduzir esse risco. Não há garantia de aumento de tráfego ou de posição. O acompanhamento contínuo de SEO é outro serviço.",
+      "Não necessariamente. A análise inicial ajuda a identificar o que pode ser mantido, o que precisa de ajustes e quais partes precisam ser reconstruídas.",
   },
   {
-    question: "Preciso escrever todo o conteúdo de novo?",
+    question: "O redesign ajuda no SEO?",
     answer:
-      "Não. O redesign reorganiza e melhora a apresentação do conteúdo existente. A reescrita completa de todos os textos não faz parte do escopo-base e pode ser orçada à parte.",
+      "O projeto considera a organização das páginas, a estrutura do conteúdo e aspectos essenciais de SEO. Essas melhorias contribuem para uma presença mais organizada nos mecanismos de busca, mas não garantem posições específicas.",
   },
   {
-    question: "Hospedagem e domínio estão incluídos?",
+    question: "Meu domínio será mantido?",
     answer:
-      "Não, exceto quando estiverem especificados na proposta. O mesmo vale para licenças de ferramentas e plugins.",
+      "Sempre que possível, o domínio existente será preservado. O registro fica em nome do cliente, que permanece responsável pelas renovações.",
   },
   {
-    question: "Posso pedir novas funcionalidades durante o redesign?",
+    question: "A hospedagem está incluída?",
     answer:
-      "Novas funcionalidades, integrações pagas e reconstrução de sistemas de terceiros ficam fora do escopo-base, mas podem ser avaliadas e orçadas separadamente.",
+      "A hospedagem faz parte do serviço opcional de manutenção, que pode ser contratado separadamente.",
   },
   {
-    question: "E se minha loja tiver muitos produtos ou integrações?",
+    question: "Quantas revisões estão incluídas?",
     answer:
-      "O pacote de e-commerce cobre a jornada de compra e as páginas acordadas. Migração de catálogo extenso e integrações são avaliadas à parte, conforme a complexidade.",
+      "O projeto contempla duas rodadas de revisão, conforme o escopo aprovado.",
   },
   {
-    question: "Qual o prazo?",
+    question: "As integrações estão incluídas?",
     answer:
-      "O prazo depende do pacote, do número de páginas e da agilidade na aprovação de cada etapa. Ele é definido na proposta, depois da análise do site atual.",
+      "As integrações necessárias são identificadas durante o planejamento e apresentadas na proposta com seus respectivos custos.",
+  },
+  {
+    question: "Quanto custa um redesign?",
+    answer:
+      "O investimento depende das condições do site atual, das melhorias necessárias e do escopo definido. Após entender o projeto, apresento uma proposta com os serviços e custos envolvidos.",
+  },
+  {
+    question: "Qual é o prazo para concluir o projeto?",
+    answer:
+      "O prazo depende da quantidade de páginas, das melhorias previstas e da agilidade nas aprovações. Ele é definido na proposta, depois da análise do site atual.",
   },
 ];
 
@@ -259,37 +250,20 @@ function createRedesignSchema() {
         "@type": "Service",
         "@id": `${pageUrl}#service`,
         name: "Redesign de sites",
-        serviceType: "Redesign de sites institucionais, landing pages e e-commerce",
+        serviceType: "Redesign de sites institucionais e landing pages",
+        description:
+          "Análise, planejamento e atualização de sites existentes para melhorar a apresentação do negócio e a experiência dos visitantes.",
         provider: { "@id": providerId },
         areaServed: ["São Paulo", "Brasil"],
         url: pageUrl,
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Pacotes de redesign de sites",
-          itemListElement: packages.map((pkg) => ({
-            "@type": "Offer",
-            name: pkg.name,
-            priceCurrency: "BRL",
-            priceSpecification: {
-              "@type": "PriceSpecification",
-              priceCurrency: "BRL",
-              minPrice: Number(pkg.price.replace(".", "")),
-            },
-            itemOffered: {
-              "@type": "Service",
-              name: pkg.name,
-              description: pkg.scope.join("; "),
-            },
-          })),
-        },
       },
       {
         "@type": "WebPage",
         "@id": `${pageUrl}#webpage`,
         url: pageUrl,
-        name: "Redesign de Sites em São Paulo | Robson Svicero",
+        name: "Redesign de Sites | Robson Svicero",
         description:
-          "Redesign de sites institucionais, one pages e e-commerce: análise do que manter, corrigir ou reconstruir, novo design responsivo e publicação.",
+          "Redesign de sites para empresas que precisam atualizar sua presença digital, melhorar a experiência dos visitantes e facilitar o contato.",
       },
       {
         "@type": "FAQPage",
@@ -312,8 +286,9 @@ export default function RedesignService() {
   return (
     <>
       <SEO
-        title="Redesign de Sites em São Paulo | Do diagnóstico à publicação"
-        description="Seu site existe, mas não acompanha mais o negócio? Redesign de one page, site institucional e e-commerce, com análise do que manter, corrigir ou reconstruir. A partir de R$ 690."
+        title="Redesign de Sites Profissionais | Robson Svicero"
+        description="Redesign de sites para empresas que precisam atualizar sua presença digital, melhorar a experiência dos visitantes e facilitar o contato."
+        keywords="redesign de sites, reformulação de sites, atualização de sites, redesign de site empresarial"
         path={routes.redesignService}
         structuredData={createRedesignSchema()}
       />
@@ -324,28 +299,28 @@ export default function RedesignService() {
           <div className="container service-landing-hero-grid">
             <div className="stack" style={{ gap: "var(--space-5)" }}>
               <p className="eyebrow">Serviços • Redesign</p>
-              <h1 id="redesign-title">
-                Redesign de sites para quem já tem site, mas ele não acompanha mais o negócio.
-              </h1>
+              <h1 id="redesign-title">Seu site ainda representa o valor do seu negócio?</h1>
               <p className="lead">
-                Avalio o que deve ser mantido, reorganizado ou reconstruído e entrego um site mais
-                claro, mais confiável e mais fácil de navegar, no celular e no desktop.
+                Seu negócio evoluiu, mas seu site continua apresentando uma imagem antiga? Um site
+                que não acompanha essa evolução pode transmitir uma percepção diferente daquela
+                que você deseja construir.
+              </p>
+              <p>
+                O redesign começa entendendo o que precisa melhorar para que sua presença digital
+                represente melhor sua empresa e facilite o contato com seus clientes.
               </p>
               <div className="hero-cta">
-                <Button href="#pacotes">Ver pacotes e valores</Button>
                 <Button
                   href={whatsappLink("Olá! Quero conversar sobre o redesign do meu site.")}
                   target="_blank"
                   rel="noreferrer noopener"
-                  variant="secondary"
                 >
-                  Falar sobre meu site
+                  Vamos conversar sobre meu site
+                </Button>
+                <Button as={Link} to={routes.claroMethod} variant="secondary">
+                  Entenda como funciona
                 </Button>
               </div>
-              <p className="page-description">
-                Pacotes a partir de R$ 690, com escopo definido e sem promessa de resultado que
-                dependa de fatores fora do site.
-              </p>
             </div>
 
             <figure className="service-landing-visual" aria-hidden="true">
@@ -356,7 +331,6 @@ export default function RedesignService() {
                   <span className="service-landing-dot service-landing-dot--green" />
                   <span className="service-landing-url">seusite.com.br</span>
                 </div>
-
                 <div className="service-landing-screen">
                   <div className="service-landing-main">
                     <span className="service-landing-kicker">Redesign</span>
@@ -368,11 +342,10 @@ export default function RedesignService() {
                     </div>
                     <div className="service-landing-metrics">
                       <span>Clareza</span>
-                      <span>Navegação</span>
-                      <span>Responsivo</span>
+                      <span>Experiência</span>
+                      <span>Orientação</span>
                     </div>
                   </div>
-
                   <div className="service-landing-side">
                     <div className="service-landing-card service-landing-card--accent">
                       <span>Manter</span>
@@ -380,11 +353,11 @@ export default function RedesignService() {
                     </div>
                     <div className="service-landing-card">
                       <span>Corrigir</span>
-                      <strong>O que está fraco</strong>
+                      <strong>O que precisa melhorar</strong>
                     </div>
                     <div className="service-landing-card">
                       <span>Reconstruir</span>
-                      <strong>O que não sustenta</strong>
+                      <strong>O que precisa evoluir</strong>
                     </div>
                   </div>
                 </div>
@@ -398,13 +371,12 @@ export default function RedesignService() {
           <div className="container stack landing-includes-container" style={{ gap: "var(--space-8)" }}>
             <SectionHeader
               label="Quando faz sentido"
-              title="Sinais de que seu site precisa de redesign"
-              subtitle="O redesign é indicado quando o site existe, mas estrutura, visual, conteúdo ou navegação já não acompanham os objetivos do negócio."
+              title="Seu site pode estar precisando de mais do que uma mudança visual"
+              subtitle="Alguns sinais mostram que chegou a hora de rever sua presença digital."
               id="redesign-signs-title"
               align="center"
               className="landing-includes-header"
             />
-
             <ul className="grid-3 landing-includes-grid" role="list" style={{ listStyle: "none", padding: 0 }}>
               {signs.map((sign) => (
                 <li key={sign.title}>
@@ -415,22 +387,51 @@ export default function RedesignService() {
                 </li>
               ))}
             </ul>
+            <p className="page-description" style={{ textAlign: "center" }}>
+              Nem sempre é necessário começar do zero. O primeiro passo é entender o que realmente
+              precisa mudar.
+            </p>
           </div>
         </ScrollReveal>
 
-        {/* 3. Manter, corrigir ou reconstruir */}
+        {/* 3. Método C.L.A.R.O. */}
+        <ScrollReveal as="section" className="section landing-deliverables-section" aria-labelledby="redesign-claro-title">
+          <div className="container stack" style={{ gap: "var(--space-8)" }}>
+            <SectionHeader
+              label="Diagnóstico estratégico"
+              title="Antes de reconstruir, precisamos entender o que melhorar"
+              subtitle="O redesign começa com uma análise da experiência atual. Utilizo o método C.L.A.R.O. para avaliar cinco aspectos fundamentais da presença digital."
+              id="redesign-claro-title"
+              align="center"
+            />
+            <div className="grid-3 landing-includes-grid" role="list">
+              {claroCriteria.map((item) => (
+                <Card className="feature landing-includes-card" key={item.title} role="listitem">
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </Card>
+              ))}
+            </div>
+            <p className="page-description" style={{ textAlign: "center" }}>
+              Essa análise ajuda a identificar oportunidades e definir prioridades para a evolução
+              do site.{" "}
+              <Link to={routes.claroMethod}>Conheça o método C.L.A.R.O.</Link>
+            </p>
+          </div>
+        </ScrollReveal>
+
+        {/* 4. Manter, corrigir ou reconstruir */}
         <ScrollReveal as="section" className="section landing-deliverables-section" aria-labelledby="redesign-decisions-title">
           <div className="container landing-deliverables-layout">
             <SectionHeader
-              label="Como eu decido"
-              title="Nem tudo precisa ser refeito"
-              subtitle="Antes de desenhar qualquer tela, avalio o site atual e separo o que vale manter do que precisa de ajuste ou de reconstrução. Assim você investe onde há ganho real."
+              label="Plano de evolução"
+              title="O que deve ser mantido, corrigido ou reconstruído?"
+              subtitle="Um redesign bem planejado não significa mudar tudo. Significa entender o que funciona, reconhecer o que está prejudicando a experiência e direcionar os esforços para as melhorias necessárias."
               id="redesign-decisions-title"
               align="left"
               className="landing-deliverables-header"
               style={{ marginBottom: 0 }}
             />
-
             <div className="landing-deliverables-grid" role="list" aria-label="Critérios de decisão do redesign">
               {decisions.map((item) => {
                 const Icon = item.icon;
@@ -450,76 +451,17 @@ export default function RedesignService() {
           </div>
         </ScrollReveal>
 
-        {/* 4. Pacotes */}
-        <ScrollReveal as="section" className="section surface-band redesign-investment-section" id="pacotes" aria-labelledby="redesign-packages-title">
-          <div className="container stack redesign-investment-container">
-            <SectionHeader
-              label="Investimento"
-              title="Pacotes de redesign"
-              subtitle="Valores de lançamento da oferta, com escopo-base claro. O valor final é confirmado na proposta, depois da análise do seu site."
-              id="redesign-packages-title"
-              align="center"
-            />
-
-            <div className="redesign-packages-grid" role="list">
-              {packages.map((pkg) => (
-                <Card
-                  key={pkg.id}
-                  className={`stack redesign-package-card${pkg.featured ? " redesign-package-card--featured" : ""}`}
-                  role="listitem"
-                >
-                  <div className="redesign-package-copy">
-                    <h3 className="redesign-package-name">{pkg.name}</h3>
-                    <p className="redesign-package-tone">{pkg.idealFor}</p>
-                  </div>
-
-                  <p className="redesign-package-price">
-                    <span>a partir de</span> 
-                    R$ {pkg.price}
-                  </p>
-
-                  <ul className="redesign-package-list">
-                    {pkg.scope.map((item) => (
-                      <li key={item}>
-                        <span className="redesign-package-dot" aria-hidden="true" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {pkg.note && <p className="meta">{pkg.note}</p>}
-
-                  <Button
-                    href={whatsappLink(`Olá! Tenho interesse no pacote ${pkg.name}.`)}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    variant={pkg.featured ? "primary" : "secondary"}
-                  >
-                    Quero o {pkg.name}
-                  </Button>
-                </Card>
-              ))}
-            </div>
-
-            <p className="planos-investment-note">
-              Seu caso não se encaixa em nenhum pacote?{" "}
-              <Link to={routes.contact}>Peça uma proposta sob medida.</Link>
-            </p>
-          </div>
-        </ScrollReveal>
-
         {/* 5. Entregáveis */}
         <ScrollReveal as="section" className="section landing-includes-section" aria-labelledby="redesign-deliverables-title">
           <div className="container stack landing-includes-container" style={{ gap: "var(--space-8)" }}>
             <SectionHeader
-              label="O que inclui"
-              title="O que você pode receber no projeto"
-              subtitle="Os entregáveis variam conforme o pacote e o escopo acordado na proposta."
+              label="O que pode fazer parte"
+              title="Um projeto direcionado às necessidades do seu negócio"
+              subtitle="O escopo é definido conforme a análise do site e os objetivos do negócio. Entre as melhorias que podem ser contempladas estão:"
               id="redesign-deliverables-title"
               align="center"
               className="landing-includes-header"
             />
-
             <div className="grid-3 landing-includes-grid" role="list">
               {deliverables.map((item) => {
                 const Icon = item.icon;
@@ -537,24 +479,21 @@ export default function RedesignService() {
           </div>
         </ScrollReveal>
 
-        {/* 6. Como funciona */}
+        {/* 6. Processo */}
         <ScrollReveal as="section" className="section process-section--creation landing-how-it-works-section" aria-labelledby="redesign-stages-title">
           <div className="container grid-1-2">
             <SectionHeader
               label="Como funciona"
-              title="Etapas do redesign"
-              subtitle="Do diagnóstico à publicação, com decisões claras a cada etapa."
+              title="Um processo organizado, do diagnóstico à publicação."
+              subtitle="Cada etapa é alinhada com você para transformar a análise em melhorias concretas para seu site."
               id="redesign-stages-title"
               align="left"
               style={{ marginBottom: 0 }}
             />
-
             <ol className="process-list" aria-label="Etapas do redesign de sites">
               {stages.map((stage) => (
                 <li className="process-item" key={stage.number}>
-                  <span className="num" aria-hidden="true">
-                    {stage.number}
-                  </span>
+                  <span className="num" aria-hidden="true">{stage.number}</span>
                   <h3>{stage.title}</h3>
                   <p>{stage.description}</p>
                 </li>
@@ -563,63 +502,53 @@ export default function RedesignService() {
           </div>
         </ScrollReveal>
 
-        {/* 7. Escopo e transparência */}
-        <ScrollReveal as="section" className="section landing-deliverables-section redesign-transparency-section" aria-labelledby="redesign-scope-title">
-          <div className="container stack redesign-transparency-container">
+        {/* 7. Condições e transparência */}
+        <ScrollReveal as="section" className="section landing-deliverables-section redesign-transparency-section" aria-labelledby="redesign-conditions-title">
+          <div className="container stack landing-transparency-container" style={{ gap: "var(--space-8)" }}>
             <SectionHeader
               label="Transparência"
-              title="O que está fora do escopo-base"
-              subtitle="Deixar isso claro desde o início evita surpresas. Qualquer item abaixo pode ser avaliado e orçado separadamente."
-              id="redesign-scope-title"
+              title="Condições claras desde o início"
+              subtitle="O escopo e as condições são apresentados antes do início do trabalho, para que você saiba o que está previsto no projeto."
+              id="redesign-conditions-title"
               align="center"
             />
-
-            <div className="service-comparison-grid redesign-transparency-grid">
-              <article className="comparison-card comparison-card--custom redesign-transparency-card">
-                <h3 className="comparison-card-title">Não faz parte do escopo-base</h3>
-                <p className="comparison-card-desc">Itens que exigem orçamento ou contratação à parte.</p>
-                <ul className="comparison-list">
-                  {outOfScope.map((item) => (
-                    <li className="comparison-item comparison-item--negative" key={item}>
-                      <XCircle size={18} aria-hidden="true" />
-                      <span><strong>{item}</strong></span>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-
-              <article className="comparison-card redesign-transparency-card">
-                <h3 className="comparison-card-title">O que eu não prometo</h3>
-                <p className="comparison-card-desc">
-                  Resultados que dependem de fatores além da entrega do redesign.
+            <div className="grid-3 landing-includes-grid" role="list">
+              <Card className="feature landing-includes-card" role="listitem">
+                <Globe size={24} strokeWidth={1.8} aria-hidden="true" />
+                <h3>Domínio em seu nome</h3>
+                <p>
+                  O domínio é registrado em nome do cliente, que permanece como titular e
+                  responsável pelas renovações.
                 </p>
-                <ul className="comparison-list">
-                  {[
-                    "Aumento garantido de tráfego ou posição no Google",
-                    "Aumento garantido de conversões",
-                    "Resultados independentes de concorrência, demanda, mídia e conteúdo",
-                  ].map((item) => (
-                    <li className="comparison-item comparison-item--negative" key={item}>
-                      <XCircle size={18} aria-hidden="true" />
-                      <span><strong>{item}</strong></span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="redesign-transparency-note">
-                  Entrego um site mais claro, confiável e bem estruturado para receber esses resultados.
+              </Card>
+              <Card className="feature landing-includes-card" role="listitem">
+                <RefreshCw size={24} strokeWidth={1.8} aria-hidden="true" />
+                <h3>Duas rodadas de revisão</h3>
+                <p>O projeto contempla duas rodadas de revisão, conforme o escopo aprovado.</p>
+              </Card>
+              <Card className="feature landing-includes-card" role="listitem">
+                <Puzzle size={24} strokeWidth={1.8} aria-hidden="true" />
+                <h3>Integrações sob orçamento</h3>
+                <p>
+                  As integrações necessárias são identificadas e apresentadas na proposta com
+                  seus respectivos custos.
                 </p>
-              </article>
+              </Card>
             </div>
+            <p className="page-description" style={{ textAlign: "center" }}>
+              A hospedagem faz parte do serviço opcional de manutenção, que pode ser contratado
+              separadamente.
+            </p>
           </div>
         </ScrollReveal>
 
-        {/* 8. FAQ */}
+        {/* 8. Perguntas frequentes: mantém o componente e o padrão visual do projeto */}
         <ScrollReveal id="redesign-faq">
           <Faq
             content={{
               eyebrow: "Dúvidas frequentes",
               title: "Perguntas sobre o redesign",
-              lead: "Respostas diretas sobre escopo, preservação do site atual, prazo e entregáveis.",
+              lead: "Informações importantes sobre diagnóstico, escopo, domínio, hospedagem e funcionamento do projeto.",
               questions: faqs,
             }}
             id="redesign-faq"
