@@ -43,10 +43,7 @@ const Privacy = lazy(() => import("../pages/Privacy/Privacy.jsx"));
 const ThankYou = lazy(() => import("../pages/ThankYou/ThankYou.jsx"));
 const ShortLinkRedirect = lazy(() => import("../pages/ShortLink/ShortLinkRedirect.jsx"));
 const Agendamento = lazy(() => import("../pages/Agendamento/Agendamento.jsx"));
-const UXDesign = lazy(() => import("../pages/Servicos/UXDesign.jsx"));
 const LandingPage = lazy(() => import("../pages/Servicos/LandingPage.jsx"));
-const IdentidadeVisual = lazy(() => import("../pages/Servicos/IdentidadeVisual.jsx"));
-const SeoService = lazy(() => import("../pages/Servicos/SeoService.jsx"));
 const RedesignService = lazy(() => import("../pages/Servicos/RedesignService.jsx"));
 const AutomationService = lazy(() => import("../pages/Servicos/AutomationService.jsx"));
 const ExclusaoDados = lazy(() => import("../pages/ExclusaoDados/ExclusaoDados.jsx"));
@@ -115,11 +112,11 @@ export default function AppRoutes() {
           <Route path="/criacao-de-sites" element={<CriacaoDeSites />} />
           <Route path="/criacao-de-sites-sao-paulo" element={<CriacaoDeSitesSaoPaulo />} />
           <Route path="/planos" element={<Planos />} />
-          <Route path="/servicos" element={<Navigate to="/servicos/ux-design" replace />} />
-          <Route path="/servicos/ux-design" element={<UXDesign />} />
+          <Route path="/servicos" element={<Navigate to="/criacao-de-sites" replace />} />
+          <Route path="/servicos/ux-design" element={<Navigate to="/criacao-de-sites" replace />} />
           <Route path="/servicos/landing-page" element={<LandingPage />} />
-          <Route path="/servicos/identidade-visual" element={<IdentidadeVisual />} />
-          <Route path="/servicos/seo" element={<SeoService />} />
+          <Route path="/servicos/identidade-visual" element={<Navigate to="/criacao-de-sites" replace />} />
+          <Route path="/servicos/seo" element={<Navigate to="/criacao-de-sites" replace />} />
           <Route path="/servicos/redesign" element={<RedesignService />} />
           <Route path="/servicos/automacao-ia" element={<AutomationService />} />
           <Route path="/cases" element={<Cases />} />

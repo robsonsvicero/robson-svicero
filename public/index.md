@@ -1,20 +1,18 @@
 # Criação de Sites Profissionais em São Paulo
 
-Robson Svicero cria sites profissionais para empresas, profissionais e marcas que precisam comunicar valor, gerar confiança e conquistar contatos.
+Robson Svicero cria sites profissionais e automações inteligentes para pequenos negócios que precisam apresentar melhor a empresa e organizar o atendimento.
 
 ## Serviços
 
 - [Criação de sites](/criacao-de-sites)
-- [UX Design](/servicos/ux-design)
+- [Criação de sites em São Paulo](/criacao-de-sites-sao-paulo)
 - [Landing Page](/servicos/landing-page)
-- [SEO](/servicos/seo)
 - [Redesign](/servicos/redesign)
-- [Identidade visual](/servicos/identidade-visual)
+- [Automação com IA](/servicos/automacao-ia)
 
 ## Conheça
 
 - [Sobre Robson Svicero](/sobre)
-- [Planos](/planos)
 - [Projetos](/cases)
 - [Contato](/contato)
 - [Blog](/blog)
