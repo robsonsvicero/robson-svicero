@@ -129,10 +129,17 @@ export const adminResources = {
     label: "Projetos",
     singular: "projeto",
     description: "Gerencie os cases e projetos exibidos no site.",
-    orderBy: "published_at",
+    orderBy: "display_order",
+    ascending: true,
     fields: [
       { name: "title", label: "Título", type: "text", required: true },
       { name: "slug", label: "Slug", type: "text", required: true },
+      {
+        name: "display_order",
+        label: "Ordem de exibição",
+        type: "number",
+        help: "Menor número aparece primeiro em /cases. Deixe em branco para um novo projeto ir para o final. Também é possível reordenar arrastando na lista ao lado.",
+      },
       { name: "badge", label: "Badges", type: "text", placeholder: "Ex: Site institucional, SEO", help: "Separe cada badge por vírgula." },
       { name: "client_name", label: "Cliente", type: "text", placeholder: "Nome da empresa ou marca" },
       { name: "project_year", label: "Ano do projeto", type: "text", placeholder: "Ex: 2025" },

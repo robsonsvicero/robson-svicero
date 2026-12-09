@@ -19,8 +19,9 @@ export default function Cases() {
     table: "projects",
     fallback: contentSnapshots.projects,
     mapper: mapProject,
-    orderBy: "published_at",
-    select: "slug,title,badge,niche,client_name,published_at,description,meta_description,seo_title,seo_description,image,thumbnail,alt,external_url",
+    orderBy: "display_order",
+    ascending: true,
+    select: "slug,title,badge,niche,client_name,published_at,display_order,description,meta_description,seo_title,seo_description,image,thumbnail,alt,external_url",
     limit: 12,
     cache: false,
   });

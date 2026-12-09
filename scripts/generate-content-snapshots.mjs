@@ -104,7 +104,8 @@ async function fetchBlogSnapshots(supabase) {
 async function fetchProjectSnapshots(supabase) {
   const { data, error } = await supabase
     .from("projects")
-    .select("slug,title,published_at,image,thumbnail,alt,badge,niche,client_name,meta_description")
+    .select("slug,title,published_at,display_order,image,thumbnail,alt,badge,niche,client_name,meta_description")
+    .order("display_order", { ascending: true, nullsFirst: false })
     .order("published_at", { ascending: false })
     .limit(6);
 
@@ -121,6 +122,7 @@ async function fetchProjectSnapshots(supabase) {
     clientName: row.client_name || null,
     metaDescription: row.meta_description || null,
     publishedAt: row.published_at,
+    displayOrder: row.display_order ?? null,
     description: `Projeto ${row.title} com foco em posicionamento digital e conversao.`,
     metaDescription: `Case ${row.title}: estrategia, design e desenvolvimento orientados a resultado.`,
     alt: row.alt,
