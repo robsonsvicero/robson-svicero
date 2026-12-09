@@ -500,15 +500,18 @@ export default function CriacaoDeSites() {
                 );
               })}
             </div>
-            <p className="page-description">
-              No Site Institucional + Blog, o projeto contempla a estrutura do blog preparada
-              para publicação de artigos. A produção dos textos e o cadastro dos conteúdos
-              ficam sob responsabilidade do cliente, salvo contratação específica.
-            </p>
-            <p className="page-description">
-              Recursos como painel administrativo, integrações adicionais e funcionalidades
-              personalizadas são definidos conforme o escopo de cada projeto.
-            </p>
+            <div>
+              <p className="page-description">
+                No Site Institucional + Blog, o projeto contempla a estrutura do blog preparada
+                para publicação de artigos. A produção dos textos e o cadastro dos conteúdos
+                ficam sob responsabilidade do cliente, salvo contratação específica.
+              </p>
+              <p className="page-description">
+                Recursos como painel administrativo, integrações adicionais e funcionalidades
+                personalizadas são definidos conforme o escopo de cada projeto.
+              </p>
+            </div>
+
           </div>
         </section>
 

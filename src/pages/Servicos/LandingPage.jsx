@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { contactLinks, routes } from "../../content/siteContent.js";
 import { absoluteUrl } from "../../utils/seo.js";
+import Faq from "../../sections/Faq/Faq.jsx";
 
 const useCases = [
   {
@@ -187,6 +188,13 @@ const faqs = [
       "Não existe garantia de resultados. O desempenho depende de fatores como qualidade da oferta, público, preço, divulgação e condições do mercado. O papel da página é apresentar a proposta com clareza e oferecer uma experiência que facilite a ação desejada.",
   },
 ];
+
+const landingFaqContent = {
+  eyebrow: "Perguntas frequentes",
+  title: "O que você precisa saber antes de começar.",
+  lead: "Informações importantes sobre conteúdo, divulgação, domínio, hospedagem e funcionamento da página.",
+  questions: faqs,
+};
 
 function createLandingPageSchema() {
   const pageUrl = absoluteUrl(routes.landingPageService);
@@ -386,7 +394,7 @@ export default function LandingPage() {
                 );
               })}
             </div>
-            <div className="grid-3">
+            <div className="grid-3 landing-deliverables-extras">
               <Card className="feature">
                 <Globe size={22} aria-hidden="true" />
                 <h3>Domínio em seu nome</h3>
@@ -403,7 +411,7 @@ export default function LandingPage() {
                 <p>As integrações necessárias são avaliadas e seus respectivos custos são apresentados na proposta.</p>
               </Card>
             </div>
-            <p className="page-description">
+            <p className="page-description landing-deliverables-note">
               A hospedagem faz parte do serviço de manutenção, que é opcional e contratado
               separadamente. A gestão de campanhas e o investimento em anúncios também não fazem
               parte do desenvolvimento da página.
@@ -433,25 +441,12 @@ export default function LandingPage() {
           </div>
         </ScrollReveal>
 
-        <ScrollReveal as="section" className="section surface-band" aria-labelledby="landing-faq-title">
-          <div className="container stack" style={{ gap: "var(--space-8)" }}>
-            <SectionHeader
-              label="Perguntas frequentes"
-              title="O que você precisa saber antes de começar."
-              subtitle="Informações importantes sobre conteúdo, divulgação, domínio, hospedagem e funcionamento da página."
-              id="landing-faq-title"
-              align="center"
-            />
-            <div className="grid-2" role="list">
-              {faqs.map((item) => (
-                <Card className="feature" key={item.question} role="listitem">
-                  <h3>{item.question}</h3>
-                  <p>{item.answer}</p>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </ScrollReveal>
+        <Faq
+          content={landingFaqContent}
+          id="landing-faq"
+          titleId="landing-faq-title"
+          className="dark-band"
+        />
 
         <ScrollReveal as="section" className="section landing-page-cta-light" aria-labelledby="landing-page-cta-title">
           <div className="container stack" style={{ alignItems: "center", textAlign: "center" }}>
