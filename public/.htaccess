@@ -87,6 +87,10 @@ RewriteRule ^servicos/identidade-visual/?$ /criacao-de-sites [R=301,L]
 RewriteRule ^servicos/seo/?$ /criacao-de-sites [R=301,L]
 RewriteRule ^servicos/?$ /criacao-de-sites [R=301,L]
 
+# Método C.L.A.R.O. e Diagnóstico fundidos à página de Redesign.
+RewriteRule ^metodo-claro/?$ /servicos/redesign#metodo-claro [R=301,L]
+RewriteRule ^diagnostico-claro/?$ /servicos/redesign#diagnostico-claro [R=301,L]
+
 # Rotas desconhecidas recebem o documento 404 com status HTTP real.
 # Não aplica regra de 404 para rotas gerenciadas dinamicamente pelo SPA.
 RewriteCond %{REQUEST_URI} !^/admin

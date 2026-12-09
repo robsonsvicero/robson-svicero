@@ -2,6 +2,7 @@ import ScrollReveal from "../../components/ScrollReveal.jsx";
 import SectionHeader from "../../components/ui/SectionHeader/SectionHeader.jsx";
 import { Link } from "react-router-dom";
 import CTA from "../../components/CTA/CTA.jsx";
+import ClaroDiagnosticForm from "../../sections/ClaroDiagnosticForm/ClaroDiagnosticForm.jsx";
 import Layout from "../../components/layout/Layout/Layout.jsx";
 import SEO from "../../components/seo/SEO.jsx";
 import Button from "../../components/ui/Button/Button.jsx";
@@ -317,7 +318,7 @@ export default function RedesignService() {
                 >
                   Vamos conversar sobre meu site
                 </Button>
-                <Button as={Link} to={routes.claroMethod} variant="secondary">
+                <Button as={Link} to="#metodo-claro" variant="secondary">
                   Entenda como funciona
                 </Button>
               </div>
@@ -395,7 +396,7 @@ export default function RedesignService() {
         </ScrollReveal>
 
         {/* 3. Método C.L.A.R.O. */}
-        <ScrollReveal as="section" className="section landing-deliverables-section" aria-labelledby="redesign-claro-title">
+        <ScrollReveal as="section" id="metodo-claro" className="section landing-deliverables-section" aria-labelledby="redesign-claro-title">
           <div className="container stack" style={{ gap: "var(--space-8)" }}>
             <SectionHeader
               label="Diagnóstico estratégico"
@@ -413,9 +414,10 @@ export default function RedesignService() {
               ))}
             </div>
             <p className="page-description" style={{ textAlign: "center" }}>
-              Essa análise ajuda a identificar oportunidades e definir prioridades para a evolução
-              do site.{" "}
-              <Link to={routes.claroMethod}>Conheça o método C.L.A.R.O.</Link>
+              A confiança aumenta na mesma proporção em que as dúvidas diminuem. Essa
+              análise ajuda a identificar oportunidades e definir prioridades para a
+              evolução do site.{" "}
+              <Link to="#diagnostico-claro">Solicite o diagnóstico C.L.A.R.O.</Link>
             </p>
           </div>
         </ScrollReveal>
@@ -554,6 +556,11 @@ export default function RedesignService() {
             id="redesign-faq"
             titleId="redesign-faq-title"
           />
+        </ScrollReveal>
+
+        {/* 9. Diagnóstico C.L.A.R.O. */}
+        <ScrollReveal>
+          <ClaroDiagnosticForm />
         </ScrollReveal>
 
         <ScrollReveal>

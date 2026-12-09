@@ -17,8 +17,6 @@ const CANONICAL_PATHS = [
   "/cases",
   "/sobre",
   "/contato",
-  "/diagnostico-claro",
-  "/metodo-claro",
   "/agendamentos",
   "/cartao",
   "/privacidade",

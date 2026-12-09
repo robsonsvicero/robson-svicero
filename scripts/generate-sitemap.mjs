@@ -16,8 +16,6 @@ const STATIC_PAGES = [
   { path: "/cases", changefreq: "monthly", priority: "0.9" },
   { path: "/sobre", changefreq: "monthly", priority: "0.7" },
   { path: "/contato", changefreq: "monthly", priority: "0.7" },
-  { path: "/diagnostico-claro", changefreq: "monthly", priority: "0.8" },
-  { path: "/metodo-claro", changefreq: "monthly", priority: "0.8" },
   { path: "/agendamentos", changefreq: "monthly", priority: "0.8" },
   { path: "/cartao", changefreq: "monthly", priority: "0.7" },
   { path: "/privacidade", changefreq: "yearly", priority: "0.3" },

@@ -29,8 +29,6 @@ const BlogPost = lazy(() => import("../pages/Blog/BlogPost.jsx"));
 const CaseDetail = lazy(() => import("../pages/Cases/CaseDetail.jsx"));
 const Cases = lazy(() => import("../pages/Cases/Cases.jsx"));
 const Contact = lazy(() => import("../pages/Contact/Contact.jsx"));
-const ClaroDiagnostic = lazy(() => import("../pages/ClaroDiagnostic/ClaroDiagnostic.jsx"));
-const ClaroMethodPage = lazy(() => import("../pages/ClaroMethod/ClaroMethod.jsx"));
 const DesignSystem = lazy(() => import("../pages/DesignSystem/DesignSystem.jsx"));
 const NotFound = lazy(() => import("../pages/NotFound/NotFound.jsx"));
 const Schedule = lazy(() => import("../pages/Schedule/Schedule.jsx"));
@@ -125,8 +123,8 @@ export default function AppRoutes() {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/sobre" element={<About />} />
           <Route path="/contato" element={<Contact />} />
-          <Route path="/diagnostico-claro" element={<ClaroDiagnostic />} />
-          <Route path="/metodo-claro" element={<ClaroMethodPage />} />
+          <Route path="/diagnostico-claro" element={<Navigate to="/servicos/redesign#diagnostico-claro" replace />} />
+          <Route path="/metodo-claro" element={<Navigate to="/servicos/redesign#metodo-claro" replace />} />
           <Route path="/agendamentos" element={<Schedule />} />
           <Route path="/agendamento" element={<Agendamento />} />
           <Route path="/obrigado" element={<ThankYou />} />
