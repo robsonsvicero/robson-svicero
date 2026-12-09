@@ -59,7 +59,7 @@ const localFaqContent = {
     {
       question: "Vocês fornecem domínio, hospedagem e conteúdo?",
       answer:
-        "Posso orientar ou realizar a configuração de domínio e hospedagem. Textos, fotos e materiais existentes podem ser aproveitados; quando necessário, organizamos o conteúdo junto com você para preservar a identidade da empresa e comunicar a proposta com clareza.",
+        "Sim! Eu forneço o domínio, mas registrado em nome do cliente, que mantém a propriedade. A hospedagem está inclusa na manutenção. Caso não contrate esse serviço, eu oriento na contratação de uma hospedagem própria. Para o conteúdo, podemos aproveitar textos e fotos existentes. Se não tiver materiais, a produção fica a cargo do cliente, mas podemos orientar e auxiliar mediante contratação prévia.",
     },
     {
       question: "Qual formato de site é mais adequado para minha empresa?",
