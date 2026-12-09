@@ -12,6 +12,7 @@ const STATIC_PAGES = [
   { path: "/criacao-de-sites-sao-paulo", changefreq: "monthly", priority: "0.8" },
   { path: "/servicos/landing-page", changefreq: "monthly", priority: "0.8" },
   { path: "/servicos/redesign", changefreq: "monthly", priority: "0.8" },
+  { path: "/servicos/automacao-ia", changefreq: "monthly", priority: "0.8" },
   { path: "/cases", changefreq: "monthly", priority: "0.9" },
   { path: "/sobre", changefreq: "monthly", priority: "0.7" },
   { path: "/contato", changefreq: "monthly", priority: "0.7" },

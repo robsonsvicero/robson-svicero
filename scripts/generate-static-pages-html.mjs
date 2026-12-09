@@ -13,6 +13,7 @@ const CANONICAL_PATHS = [
   "/criacao-de-sites-sao-paulo",
   "/servicos/landing-page",
   "/servicos/redesign",
+  "/servicos/automacao-ia",
   "/cases",
   "/sobre",
   "/contato",
