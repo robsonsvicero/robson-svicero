@@ -288,6 +288,7 @@ export default function Planos() {
         title="Planos de Criação de Sites em São Paulo | Robson Svicero"
         description="Conheça planos de criação de sites profissionais, landing pages e lojas virtuais em São Paulo. Atendimento direto, suporte e manutenção. Solicite seu orçamento."
         path={routes.prices}
+        robots="noindex, nofollow"
         structuredData={createPlansSchema()}
       />
       <Layout>
