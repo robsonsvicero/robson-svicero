@@ -15,7 +15,6 @@ export const routes = {
   cases: "/cases",
   blog: "/blog",
   contact: "/contato",
-  schedule: "/agendamentos",
   faq: "/faq",
   homeProjects: "/#projetos",
   homeContact: "/#contato",
@@ -425,8 +424,8 @@ export const pageCtaContent = {
       newTab: true,
     },
     secondaryAction: {
-      label: "Agendar uma conversa por vídeo",
-      to: routes.schedule,
+      label: "Falar sobre o projeto",
+      to: routes.contact,
     },
   },
   caseDetail: {
@@ -457,8 +456,8 @@ export const pageCtaContent = {
       newTab: true,
     },
     secondaryAction: {
-      label: "Agendar conversa",
-      to: routes.schedule,
+      label: "Falar sobre o projeto",
+      to: routes.contact,
     },
   },
   planosSiteCreation: {
@@ -569,8 +568,8 @@ export const pageCtaContent = {
       newTab: true,
     },
     secondaryAction: {
-      label: "Agendar conversa",
-      to: routes.schedule,
+      label: "Falar sobre o projeto",
+      to: routes.contact,
     },
   },
   siteCreationSaoPaulo: {
@@ -647,7 +646,6 @@ export const footerContent = {
     label: "SUPORTE",
     links: [
       { label: "Contato", href: routes.contact },
-      { label: "Agendamentos", href: routes.schedule },
       { label: "FAQ", href: routes.faq },
     ],
   },

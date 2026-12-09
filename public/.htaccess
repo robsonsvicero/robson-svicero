@@ -52,9 +52,6 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\.robsonsvicero\.com\.br$ [NC]
 RewriteRule ^ https://robsonsvicero.com.br%{REQUEST_URI} [R=301,L]
 
-# Rota do agendamento: evita que o servidor a associe a arquivos HTML legados.
-RewriteRule ^agendamento(?:/.*)?$ /index.html [L]
-
 # O painel administrativo usa rotas do React Router.
 # Encaminha qualquer rota iniciada por /admin diretamente para o app.
 RewriteRule ^admin(?:/.*)?$ /index.html [L]
@@ -72,7 +69,7 @@ RewriteCond %{THE_REQUEST} \s/index\.html[\s?]
 RewriteRule ^index\.html$ / [R=301,L]
 
 # Redirecionamentos legados (site estático → rotas SPA)
-RewriteRule ^agenda\.html$ /agendamentos [R=301,L]
+RewriteRule ^agenda\.html$ /contato [R=301,L]
 RewriteRule ^privacidade\.html$ /privacidade [R=301,L]
 RewriteRule ^obrigado\.html$ /obrigado [R=301,L]
 RewriteRule ^servico-ui-design\.html$ /criacao-de-sites [R=301,L]
@@ -91,10 +88,12 @@ RewriteRule ^servicos/?$ /criacao-de-sites [R=301,L]
 RewriteRule ^metodo-claro/?$ /servicos/redesign#metodo-claro [R=301,L]
 RewriteRule ^diagnostico-claro/?$ /servicos/redesign#diagnostico-claro [R=301,L]
 
+# URL antiga da Landing Page → URL atual.
+RewriteRule ^criacao-de-sites/landing-page/?$ /servicos/landing-page [R=301,L]
+
 # Rotas desconhecidas recebem o documento 404 com status HTTP real.
 # Não aplica regra de 404 para rotas gerenciadas dinamicamente pelo SPA.
 RewriteCond %{REQUEST_URI} !^/admin
-RewriteCond %{REQUEST_URI} !^/agendamento
 RewriteCond %{REQUEST_URI} !^/r/
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

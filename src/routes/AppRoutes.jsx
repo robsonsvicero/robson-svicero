@@ -31,7 +31,6 @@ const Cases = lazy(() => import("../pages/Cases/Cases.jsx"));
 const Contact = lazy(() => import("../pages/Contact/Contact.jsx"));
 const DesignSystem = lazy(() => import("../pages/DesignSystem/DesignSystem.jsx"));
 const NotFound = lazy(() => import("../pages/NotFound/NotFound.jsx"));
-const Schedule = lazy(() => import("../pages/Schedule/Schedule.jsx"));
 const DigitalCard = lazy(() => import("../pages/DigitalCard/DigitalCard.jsx"));
 const FaqPage = lazy(() => import("../pages/Faq/FaqPage.jsx"));
 const CriacaoDeSites = lazy(() => import("../pages/CriacaoDeSites/CriacaoDeSites.jsx"));
@@ -40,7 +39,6 @@ const Planos = lazy(() => import("../pages/Planos/Planos.jsx"));
 const Privacy = lazy(() => import("../pages/Privacy/Privacy.jsx"));
 const ThankYou = lazy(() => import("../pages/ThankYou/ThankYou.jsx"));
 const ShortLinkRedirect = lazy(() => import("../pages/ShortLink/ShortLinkRedirect.jsx"));
-const Agendamento = lazy(() => import("../pages/Agendamento/Agendamento.jsx"));
 const LandingPage = lazy(() => import("../pages/Servicos/LandingPage.jsx"));
 const RedesignService = lazy(() => import("../pages/Servicos/RedesignService.jsx"));
 const AutomationService = lazy(() => import("../pages/Servicos/AutomationService.jsx"));
@@ -113,6 +111,7 @@ export default function AppRoutes() {
           <Route path="/servicos" element={<Navigate to="/criacao-de-sites" replace />} />
           <Route path="/servicos/ux-design" element={<Navigate to="/criacao-de-sites" replace />} />
           <Route path="/servicos/landing-page" element={<LandingPage />} />
+          <Route path="/criacao-de-sites/landing-page" element={<Navigate to="/servicos/landing-page" replace />} />
           <Route path="/servicos/identidade-visual" element={<Navigate to="/criacao-de-sites" replace />} />
           <Route path="/servicos/seo" element={<Navigate to="/criacao-de-sites" replace />} />
           <Route path="/servicos/redesign" element={<RedesignService />} />
@@ -125,8 +124,6 @@ export default function AppRoutes() {
           <Route path="/contato" element={<Contact />} />
           <Route path="/diagnostico-claro" element={<Navigate to="/servicos/redesign#diagnostico-claro" replace />} />
           <Route path="/metodo-claro" element={<Navigate to="/servicos/redesign#metodo-claro" replace />} />
-          <Route path="/agendamentos" element={<Schedule />} />
-          <Route path="/agendamento" element={<Agendamento />} />
           <Route path="/obrigado" element={<ThankYou />} />
           <Route path="/privacidade" element={<Privacy />} />
           <Route path="/faq" element={<FaqPage />} />
