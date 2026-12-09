@@ -7,7 +7,7 @@ import { routes } from "../../content/siteContent.js";
 
 const solutions = [
   { icon: Globe2, eyebrow: "Presença digital", title: "Sites profissionais", description: "Uma presença digital que representa bem o seu negócio, explica o que você oferece, transmite confiança e facilita o contato.", items: ["Sites institucionais", "Landing pages", "Redesign de sites"], link: routes.siteCreation, linkLabel: "Conheça a criação de sites" },
-  { icon: Bot, eyebrow: "Atendimento inteligente", title: "Automações inteligentes", description: "Mais agilidade para responder dúvidas, receber novos contatos e organizar as primeiras etapas do atendimento, com encaminhamento para uma pessoa quando necessário.", items: ["Respostas a perguntas frequentes", "Qualificação de contatos", "Encaminhamento para atendimento humano"], link: routes.contact, linkLabel: "Converse sobre automações" },
+  { icon: Bot, eyebrow: "Atendimento inteligente", title: "Automações inteligentes", description: "Mais agilidade para responder dúvidas, receber novos contatos e organizar as primeiras etapas do atendimento, com encaminhamento para uma pessoa quando necessário.", items: ["Respostas a perguntas frequentes", "Qualificação de contatos", "Encaminhamento para atendimento humano"], link: routes.automationService, linkLabel: "Conheça a automação com IA" },
 ];
 
 export default function Services() {

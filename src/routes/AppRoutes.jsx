@@ -48,6 +48,7 @@ const LandingPage = lazy(() => import("../pages/Servicos/LandingPage.jsx"));
 const IdentidadeVisual = lazy(() => import("../pages/Servicos/IdentidadeVisual.jsx"));
 const SeoService = lazy(() => import("../pages/Servicos/SeoService.jsx"));
 const RedesignService = lazy(() => import("../pages/Servicos/RedesignService.jsx"));
+const AutomationService = lazy(() => import("../pages/Servicos/AutomationService.jsx"));
 const ExclusaoDados = lazy(() => import("../pages/ExclusaoDados/ExclusaoDados.jsx"));
 
 function ScrollToTop() {
@@ -120,6 +121,7 @@ export default function AppRoutes() {
           <Route path="/servicos/identidade-visual" element={<IdentidadeVisual />} />
           <Route path="/servicos/seo" element={<SeoService />} />
           <Route path="/servicos/redesign" element={<RedesignService />} />
+          <Route path="/servicos/automacao-ia" element={<AutomationService />} />
           <Route path="/cases" element={<Cases />} />
           <Route path="/cases/:slug" element={<CaseDetail />} />
           <Route path="/blog" element={<Blog />} />
