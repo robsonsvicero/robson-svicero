@@ -42,19 +42,17 @@ export const headerContent = {
     { label: "Home", to: routes.home },
     { label: "Sobre", to: routes.about },
     {
-      label: "Criação de sites",
-      to: routes.siteCreation,
+      label: "Serviços",
+      to: routes.services,
       items: [
-        { label: "Método C.L.A.R.O.", to: routes.claroMethod },
+        { label: "Criação de sites", to: routes.siteCreation },
         { label: "Criação de sites em SP", to: routes.siteCreationSaoPaulo },
         { label: "Landing Page", to: routes.landingPageService },
-        { label: "SEO", to: routes.seoService },
         { label: "Redesign", to: routes.redesignService },
-        { label: "UX Design", to: routes.uxDesignService },
-        { label: "Identidade Visual", to: routes.visualIdentityService },
+        { label: "Automação com IA", to: routes.automationService },
+        { label: "Método C.L.A.R.O.", to: routes.claroMethod },
       ],
     },
-    { label: "Automações com IA", to: routes.automationService },
     { label: "Planos", to: routes.prices },
     { label: "Projetos", to: routes.cases },
     { label: "Contato", to: routes.contact },
@@ -246,7 +244,7 @@ export const testimonialsContent = {
 };
 
 export const faqContent = {
-  eyebrow: "Perguntas frequentes",
+  eyebrow: "Dúvidas frequentes",
   title: "Dúvidas comuns antes de tirar um projeto do papel.",
   lead: "Alguns pontos importantes para entender escopo, tecnologia, SEO, IA como apoio e formato de atendimento.",
   questions: [
@@ -295,7 +293,7 @@ export const faqContent = {
 };
 
 export const seoFaqContent = {
-  eyebrow: "Perguntas frequentes",
+  eyebrow: "Dúvidas frequentes",
   title: "Principais dúvidas antes de contratar SEO",
   lead: "Respostas diretas sobre prazo, entregas, cancelamento, resultados e responsabilidade técnica.",
   questions: [
@@ -335,7 +333,7 @@ export const seoFaqContent = {
 };
 
 export const homeFaqContent = {
-  eyebrow: "Perguntas frequentes",
+  eyebrow: "Dúvidas frequentes",
   title: "O que você precisa saber antes de criar seu site.",
   lead:
     "Respostas diretas para algumas das dúvidas mais comuns de quem está planejando uma presença profissional online.",
@@ -631,19 +629,17 @@ export const footerContent = {
       { label: "Home", href: routes.home },
       { label: "Sobre", href: routes.about },
       {
-        label: "Criação de sites",
-        href: routes.siteCreation,
+        label: "Serviços",
+        href: routes.services,
         items: [
-          { label: "Método C.L.A.R.O.", to: routes.claroMethod },
-          { label: "Criação de sites em São Paulo", to: routes.siteCreationSaoPaulo },
+          { label: "Criação de sites", to: routes.siteCreation },
+          { label: "Criação de sites em SP", to: routes.siteCreationSaoPaulo },
           { label: "Landing Page", to: routes.landingPageService },
-          { label: "SEO", to: routes.seoService },
           { label: "Redesign", to: routes.redesignService },
-          { label: "UX Design", to: routes.uxDesignService },
-          { label: "Identidade Visual", to: routes.visualIdentityService },
+          { label: "Automação com IA", to: routes.automationService },
+          { label: "Método C.L.A.R.O.", to: routes.claroMethod },
         ],
       },
-      { label: "Automações com IA", href: routes.automationService },
       { label: "Planos", href: routes.prices },
       { label: "Projetos", href: routes.cases },
       { label: "Blog", href: routes.blog },

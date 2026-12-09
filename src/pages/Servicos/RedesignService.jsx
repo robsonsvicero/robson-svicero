@@ -542,7 +542,7 @@ export default function RedesignService() {
           </div>
         </ScrollReveal>
 
-        {/* 8. Perguntas frequentes: mantém o componente e o padrão visual do projeto */}
+        {/* 8. Dúvidas frequentes: mantém o componente e o padrão visual do projeto */}
         <ScrollReveal id="redesign-faq">
           <Faq
             content={{

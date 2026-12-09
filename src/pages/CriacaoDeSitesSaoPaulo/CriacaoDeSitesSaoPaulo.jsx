@@ -31,7 +31,7 @@ const localBenefits = [
 ];
 
 const localFaqContent = {
-  eyebrow: "Perguntas frequentes",
+  eyebrow: "Dúvidas frequentes",
   title: "Dúvidas sobre criação de sites em São Paulo",
   lead:
     "Entenda o processo, os prazos e o que considerar antes de contratar um site para sua empresa.",

@@ -25,7 +25,7 @@ export default function FaqPage() {
   return (
     <>
       <SEO
-        title="Perguntas Frequentes sobre Criação de Sites"
+        title="Dúvidas frequentes sobre Criação de Sites"
         description="Tire suas dúvidas sobre valores, prazos, processo, SEO, responsividade, painel administrativo e criação de sites profissionais."
         path={routes.faq}
         structuredData={createFaqSchema()}

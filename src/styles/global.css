@@ -707,6 +707,12 @@ h4 em {
   gap: 0.35rem;
 }
 
+.navbar_link--dropdown {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .navbar_link:hover {
   color: var(--accent-600);
 }
@@ -1038,6 +1044,10 @@ h4 em {
 }
 
 .navbar_overlay-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   font-family: var(--font-heading);
   font-size: clamp(1.5rem, 5vw, 2.25rem);
   font-weight: 500;
@@ -1050,22 +1060,68 @@ h4 em {
   color: var(--accent-300);
 }
 
+.navbar_overlay-link:focus-visible {
+  outline: 2px solid var(--accent-300);
+  outline-offset: 4px;
+}
+
+.navbar_overlay-link--toggle {
+  width: 100%;
+  gap: 0.65rem;
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.navbar_overlay-caret {
+  flex: none;
+  transition: transform 0.2s ease;
+}
+
+.navbar_overlay-caret.is-open {
+  transform: rotate(180deg);
+}
+
 .navbar_overlay-subitems {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1rem;
-  margin-top: 0.35rem;
+  flex-direction: column;
+  width: 100%;
+  max-width: 26rem;
+  gap: 0.25rem;
+  margin: 0.5rem auto 0;
+}
+
+.navbar_overlay-subitems[hidden] {
+  display: none;
 }
 
 .navbar_overlay-sublink {
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.86);
   text-decoration: none;
+  text-align: center;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.navbar_overlay-sublink:hover {
+.navbar_overlay-sublink:hover,
+.navbar_overlay-sublink:focus-visible,
+.navbar_overlay-sublink:active {
   color: var(--white);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar_overlay-sublink:focus-visible {
+  outline: 2px solid var(--accent-300);
+  outline-offset: 2px;
 }
 
 .navbar_overlay-cta {
@@ -1775,6 +1831,20 @@ h4 em {
 
 .footer_link:hover {
   color: var(--accent-300);
+}
+
+.footer_link--submenu {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.footer_link--submenu:focus-visible {
+  outline: 2px solid var(--accent-300);
+  outline-offset: 3px;
 }
 
 .footer_newsletter-desc {
@@ -13228,6 +13298,20 @@ h6,
 
 
 @media (max-width: 1199px) {
+  .navbar_overlay {
+    justify-content: flex-start;
+    padding-top: calc(5rem + env(safe-area-inset-top));
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+  }
+
+  .navbar_overlay-inner {
+    gap: 2rem;
+  }
+
+  .navbar_overlay-menu {
+    gap: 0.75rem;
+  }
+
   .navbar_inner {
     grid-template-columns: 1fr auto;
   }

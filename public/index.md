@@ -18,7 +18,7 @@ Robson Svicero cria sites profissionais para empresas, profissionais e marcas qu
 - [Projetos](/cases)
 - [Contato](/contato)
 - [Blog](/blog)
-- [Perguntas frequentes](/faq)
+- [Dúvidas frequentes](/faq)
 
 ## Contato
 

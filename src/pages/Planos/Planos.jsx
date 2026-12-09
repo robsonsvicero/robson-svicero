@@ -641,7 +641,7 @@ export default function Planos() {
             <ScrollReveal>
               <Faq
                 content={{
-                  eyebrow: "Perguntas frequentes",
+                  eyebrow: "Dúvidas frequentes",
                   title: "Tudo o que você precisa saber antes de contratar",
                   lead: "Respostas diretas sobre investimento, prazo, propriedade do site, suporte e próximos passos.",
                   questions: plansFaq,

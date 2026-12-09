@@ -190,7 +190,7 @@ const faqs = [
 ];
 
 const landingFaqContent = {
-  eyebrow: "Perguntas frequentes",
+  eyebrow: "Dúvidas frequentes",
   title: "O que você precisa saber antes de começar.",
   lead: "Informações importantes sobre conteúdo, divulgação, domínio, hospedagem e funcionamento da página.",
   questions: faqs,

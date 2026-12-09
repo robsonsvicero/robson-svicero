@@ -162,21 +162,24 @@ export default function Footer() {
               {footerContent.navEstudio.links.map((link) => (
                 <li key={link.label}>
                   <div className="footer_link-row">
-                    <Link to={link.href} className="footer_link">{link.label}</Link>
                     {link.items?.length > 0 && (
                       <button
                         type="button"
-                        className="footer_submenu-toggle"
-                        aria-label={`Abrir opções de ${link.label}`}
+                        className="footer_link footer_link--submenu"
+                        aria-label={`${openFooterSubmenu === link.href ? "Fechar" : "Abrir"} opções de ${link.label}`}
                         aria-expanded={openFooterSubmenu === link.href}
                         aria-controls={`footer-submenu-${link.href.replace(/\W+/g, "-")}`}
                         onClick={() => setOpenFooterSubmenu((current) => current === link.href ? null : link.href)}
                       >
+                        {link.label}
                         <ChevronDown
                           aria-hidden="true"
                           className={`footer_link-chevron ${openFooterSubmenu === link.href ? "is-open" : ""}`}
                         />
                       </button>
+                    )}
+                    {!link.items?.length && (
+                      <Link to={link.href} className="footer_link">{link.label}</Link>
                     )}
                   </div>
                   {link.items?.length > 0 && (

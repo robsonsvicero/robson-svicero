@@ -766,7 +766,7 @@ function FaqSection() {
       <div className="pp-container">
         <div className="pp-section-header">
           <span className="pp-section-label">FAQ</span>
-          <h2 id="pp-faq-h2" className="pp-h2">Perguntas frequentes</h2>
+          <h2 id="pp-faq-h2" className="pp-h2">Dúvidas frequentes</h2>
         </div>
         <div className="pp-faq-wrap">
           {FAQ.map((item, i) => <FaqItem key={i} q={item.q} a={item.a} index={i} />)}

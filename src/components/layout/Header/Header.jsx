@@ -28,6 +28,7 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isContactPopoverOpen, setIsContactPopoverOpen] = useState(false);
   const contactPopoverRef = useRef(null);
+  const navbarMenuRef = useRef(null);
 
   const isHomePage = location.pathname === "/";
   const isOverDark = isHomePage && !isScrolled;
@@ -62,6 +63,11 @@ export default function Header() {
     const handleClickOutside = (event) => {
       if (contactPopoverRef.current && !contactPopoverRef.current.contains(event.target)) {
         setIsContactPopoverOpen(false);
+      }
+      const isInsideDesktopMenu = navbarMenuRef.current?.contains(event.target);
+      const isInsideMobileMenu = event.target instanceof Element && event.target.closest(".navbar_overlay-menu");
+      if (!isInsideDesktopMenu && !isInsideMobileMenu) {
+        setOpenSubmenu(null);
       }
     };
 
@@ -111,22 +117,22 @@ export default function Header() {
           </NavLink>
 
           {/* Desktop Nav Menu */}
-          <nav className="navbar_menu" aria-label="Menu principal">
+          <nav className="navbar_menu" aria-label="Menu principal" ref={navbarMenuRef}>
             {navItems.map((item) => {
               if (item.items?.length) {
                 const isSubmenuOpen = openSubmenu === item.label;
+                const submenuId = `navbar-submenu-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 
                 return (
-                  <div
-                    className="navbar_item navbar_item--has-dropdown"
-                    key={`${item.label}-${item.to}`}
-                    onMouseEnter={() => setOpenSubmenu(item.label)}
-                    onMouseLeave={() => setOpenSubmenu(null)}
-                  >
-                    <NavLink
-                      className="navbar_link"
-                      to={item.to}
-                      title={item.label}
+                  <div className="navbar_item navbar_item--has-dropdown" key={`${item.label}-${item.to}`}>
+                    <button
+                      id={`${submenuId}-trigger`}
+                      className="navbar_link navbar_link--dropdown"
+                      type="button"
+                      aria-haspopup="menu"
+                      aria-expanded={isSubmenuOpen}
+                      aria-controls={submenuId}
+                      onClick={() => setOpenSubmenu((current) => current === item.label ? null : item.label)}
                     >
                       {item.label}
                       <svg
@@ -145,10 +151,10 @@ export default function Header() {
                           strokeLinejoin="round"
                         />
                       </svg>
-                    </NavLink>
+                    </button>
 
                     {isSubmenuOpen && (
-                      <div className="navbar_dropdown" role="menu">
+                      <div className="navbar_dropdown" id={submenuId} role="menu" aria-labelledby={`${submenuId}-trigger`}>
                         {item.items.map((subItem) => (
                           <NavLink
                             key={`${item.label}-${subItem.label}-${subItem.to}`}
@@ -263,31 +269,64 @@ export default function Header() {
       >
         <div className="navbar_overlay-inner">
           <nav className="navbar_overlay-menu" aria-label="Navegação mobile">
-            {navItems.map((item) => (
-              <div key={`mobile-${item.label}-${item.to}`} className="navbar_overlay-group">
-                <NavLink
-                  className="navbar_overlay-link"
-                  to={item.to}
-                  onClick={() => setIsOpen(false)}
-                >
-                  {item.label}
-                </NavLink>
-                {item.items && (
-                  <div className="navbar_overlay-subitems">
-                    {item.items.map((sub) => (
-                      <NavLink
-                        key={`mob-sub-${sub.to}`}
-                        to={sub.to}
-                        className="navbar_overlay-sublink"
-                        onClick={() => setIsOpen(false)}
+            {navItems.map((item) => {
+              const isSubmenuOpen = openSubmenu === item.label;
+              const submenuId = `navbar-overlay-submenu-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+              return (
+                <div key={`mobile-${item.label}-${item.to}`} className="navbar_overlay-group">
+                  {item.items?.length ? (
+                    <button
+                      className="navbar_overlay-link navbar_overlay-link--toggle"
+                      type="button"
+                      aria-expanded={isSubmenuOpen}
+                      aria-controls={submenuId}
+                      onClick={() => setOpenSubmenu((current) => current === item.label ? null : item.label)}
+                    >
+                      {item.label}
+                      <svg
+                        className={`navbar_overlay-caret ${isSubmenuOpen ? "is-open" : ""}`}
+                        width="14"
+                        height="9"
+                        viewBox="0 0 10 6"
+                        fill="none"
+                        aria-hidden="true"
                       >
-                        {sub.label}
-                      </NavLink>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
+                        <path
+                          d="M1 1L5 5L9 1"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </button>
+                  ) : (
+                    <NavLink
+                      className="navbar_overlay-link"
+                      to={item.to}
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {item.label}
+                    </NavLink>
+                  )}
+                  {item.items?.length > 0 && (
+                    <div className="navbar_overlay-subitems" id={submenuId} hidden={!isSubmenuOpen}>
+                      {item.items.map((sub) => (
+                        <NavLink
+                          key={`mob-sub-${sub.to}`}
+                          to={sub.to}
+                          className="navbar_overlay-sublink"
+                          onClick={() => setIsOpen(false)}
+                        >
+                          {sub.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </nav>
 
           <div className="navbar_overlay-foot">

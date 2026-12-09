@@ -196,7 +196,7 @@ export default function AutomationService() {
                 Seus clientes têm dúvidas, procuram informações e precisam de orientação. Nem sempre você ou sua equipe consegue responder na hora.
               </p>
               <p>
-                Uma automação inteligente no WhatsApp pode responder perguntas frequentes, identificar oportunidades e organizar os primeiros passos do atendimento.
+                Uma automação inteligente no WhatsApp pode responder Dúvidas frequentes, identificar oportunidades e organizar os primeiros passos do atendimento.
               </p>
               <div className="hero-cta">
                 <Button href={whatsappLink("Olá! Quero conversar sobre automação com IA para o WhatsApp da minha empresa.")} target="_blank" rel="noreferrer noopener">
@@ -358,24 +358,22 @@ export default function AutomationService() {
           </div>
         </ScrollReveal>
 
-        <ScrollReveal as="section" className="section landing-includes-section" aria-labelledby="automation-setup-title">
-          <div className="container stack landing-includes-container" style={{ gap: "var(--space-8)" }}>
+        <ScrollReveal as="section" className="section process-section--creation landing-how-it-works-section" aria-labelledby="automation-setup-title">
+          <div className="container grid-1-2">
             <SectionHeader
               label="Implantação e acompanhamento"
               title="A automação começa entendendo como sua empresa atende"
               subtitle="Cada implantação considera a realidade do negócio, as informações disponíveis e o tipo de conversa que precisa ser organizado."
               id="automation-setup-title"
-              align="center"
-              className="landing-includes-header"
+              align="left"
+              style={{ marginBottom: 0 }}
             />
-            <ol className="process-steps" aria-label="Etapas da implantação">
+            <ol className="process-list" aria-label="Etapas da implantação">
               {stages.map((stage) => (
-                <li className="process-step" key={stage.number}>
-                  <span className="process-step-number">{stage.number}</span>
-                  <div>
-                    <h3>{stage.title}</h3>
-                    <p>{stage.description}</p>
-                  </div>
+                <li className="process-item" key={stage.number}>
+                  <span className="num" aria-hidden="true">{stage.number}</span>
+                  <h3>{stage.title}</h3>
+                  <p>{stage.description}</p>
                 </li>
               ))}
             </ol>
@@ -411,18 +409,17 @@ export default function AutomationService() {
           </div>
         </ScrollReveal>
 
-        <ScrollReveal as="section" className="section landing-includes-section" aria-labelledby="automation-faq-title">
-          <div className="container stack landing-includes-container" style={{ gap: "var(--space-8)" }}>
-            <Faq
-              content={{
-                eyebrow: "Perguntas frequentes",
-                title: "O que você precisa saber sobre automação com IA.",
-                lead: "Respostas diretas sobre WhatsApp, funcionamento, acompanhamento e capacidade de atendimento.",
-                questions: faqs,
-              }}
-              id="automation-faq"
-            />
-          </div>
+        <ScrollReveal>
+          <Faq
+            content={{
+              eyebrow: "Dúvidas frequentes",
+              title: "O que você precisa saber sobre automação com IA.",
+              lead: "Respostas diretas sobre WhatsApp, funcionamento, acompanhamento e capacidade de atendimento.",
+              questions: faqs,
+            }}
+            id="automation-faq"
+            titleId="automation-faq-title"
+          />
         </ScrollReveal>
 
         <CTA content={{
