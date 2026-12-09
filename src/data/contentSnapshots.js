@@ -1,6 +1,18 @@
 export const contentSnapshots = {
-  "generatedAt": "2026-12-02T00:55:55.662Z",
+  "generatedAt": "2026-12-09T21:09:46.055Z",
   "blogPosts": [
+    {
+      "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/seo-para-pequenas-empresas-por-onde-comecar-guia-pratico/image-2026-12-01T23-58-49-960Z.webp",
+      "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/seo-para-pequenas-empresas-por-onde-comecar-guia-pratico/thumbnail-2026-12-01T23-58-44-924Z.webp",
+      "slug": "seo-para-pequenas-empresas-por-onde-comecar-guia-pratico",
+      "path": "/blog/seo-para-pequenas-empresas-por-onde-comecar-guia-pratico",
+      "title": "SEO para pequenas empresas: por onde começar? Guia prático",
+      "excerpt": "Aprenda SEO para pequenas empresas com um passo a passo simples. Veja o que fazer sozinho e quando contratar um profissional.",
+      "category": "SEO",
+      "publishedAt": "2026-12-02T11:00:00+00:00",
+      "viewsCount": 6,
+      "readingTime": "9 minutos"
+    },
     {
       "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/raio-x-digital-007-o-negocio-que-atendia-o-bairro-inteiro-mas-nao-aparecia-nas-buscas-do-google/image-2026-11-24T13-29-20-222Z.webp",
       "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/raio-x-digital-007-o-negocio-que-atendia-o-bairro-inteiro-mas-nao-aparecia-nas-buscas-do-google/thumbnail-2026-11-24T13-29-15-645Z.webp",
@@ -22,7 +34,7 @@ export const contentSnapshots = {
       "excerpt": "Entenda as diferenças entre landing page e site profissional e descubra qual estrutura atende melhor às necessidades do seu negócio local.",
       "category": "Experiência Digital",
       "publishedAt": "2026-11-06T15:16:00+00:00",
-      "viewsCount": 15,
+      "viewsCount": 17,
       "readingTime": "6 minutos"
     },
     {
@@ -34,7 +46,7 @@ export const contentSnapshots = {
       "excerpt": "Veja como o redesign do Menu Zona Norte elevou cliques, impressões e visibilidade no Google com UX Design, desenvolvimento web e SEO.",
       "category": "Websites Estratégicos",
       "publishedAt": "2026-11-04T16:05:00+00:00",
-      "viewsCount": 49,
+      "viewsCount": 60,
       "readingTime": "12 minutos"
     },
     {
@@ -70,7 +82,7 @@ export const contentSnapshots = {
       "excerpt": "Entenda por que um site pensado primeiro para o celular melhora a navegação, transmite confiança e facilita o contato e as conversões.",
       "category": "Experiência Digital",
       "publishedAt": "2026-09-29T20:24:00+00:00",
-      "viewsCount": 24,
+      "viewsCount": 25,
       "readingTime": "11 minutos"
     },
     {
@@ -118,7 +130,7 @@ export const contentSnapshots = {
       "excerpt": "Entenda como um site pode ajudar negócios locais a serem encontrados e como integrar site, Instagram e Google em uma estratégia digital.",
       "category": "Experiência Digital",
       "publishedAt": "2026-09-09T10:21:00+00:00",
-      "viewsCount": 12,
+      "viewsCount": 13,
       "readingTime": "10 minutos"
     },
     {
@@ -142,7 +154,7 @@ export const contentSnapshots = {
       "excerpt": "Aparecer no Google não basta. Veja como uma clínica conquistava visibilidade, mas perdia confiança e oportunidades depois do clique.",
       "category": "Raio X",
       "publishedAt": "2026-08-21T00:16:00+00:00",
-      "viewsCount": 16,
+      "viewsCount": 17,
       "readingTime": "8 minutos"
     },
     {
@@ -178,7 +190,7 @@ export const contentSnapshots = {
       "excerpt": "Descubra quanto custa criar um site profissional em 2026, quais fatores influenciam o preço e como escolher a melhor solução para sua empresa.",
       "category": "Websites Estratégicos",
       "publishedAt": "2026-08-11T15:41:00+00:00",
-      "viewsCount": 25,
+      "viewsCount": 26,
       "readingTime": "7 minutos"
     },
     {
@@ -214,7 +226,7 @@ export const contentSnapshots = {
       "excerpt": "Uma análise real mostra como um site escondia seus principais diferenciais. Descubra como isso afeta a confiança, a conversão e as vendas.",
       "category": "Raio X",
       "publishedAt": "2026-07-29T03:00:00+00:00",
-      "viewsCount": 21,
+      "viewsCount": 22,
       "readingTime": "8 minutos"
     },
     {
@@ -226,36 +238,25 @@ export const contentSnapshots = {
       "excerpt": "Entenda como a percepção de valor influencia a decisão de compra e descubra como comunicar melhor os benefícios da sua empresa para se destacar da concorrência.",
       "category": "Branding & Identidade Visual",
       "publishedAt": "2026-07-28T12:00:00+00:00",
-      "viewsCount": 19,
+      "viewsCount": 20,
       "readingTime": "7 minutos"
-    },
-    {
-      "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/seu-site-esta-respondendo-as-perguntas-que-impedem-um-cliente-de-comprar/image-2026-07-23T01-53-59-480Z.webp",
-      "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/seu-site-esta-respondendo-as-perguntas-que-impedem-um-cliente-de-comprar/thumbnail-2026-07-23T01-53-53-426Z.webp",
-      "slug": "seu-site-esta-respondendo-as-perguntas-que-impedem-um-cliente-de-comprar",
-      "path": "/blog/seu-site-esta-respondendo-as-perguntas-que-impedem-um-cliente-de-comprar",
-      "title": "Seu site está respondendo às perguntas que impedem um cliente de comprar?",
-      "excerpt": "Seu site responde às dúvidas que impedem um cliente de comprar? Entenda como clareza, confiança e orientação reduzem abandonos e facilitam a decisão.",
-      "category": "Websites Estratégicos",
-      "publishedAt": "2026-07-23T03:05:00+00:00",
-      "viewsCount": 21,
-      "readingTime": "6 minutos"
     }
   ],
   "projects": [
     {
-      "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/maeztro-gestao-app/image-2026-09-22T18-16-52-193Z.webp",
-      "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/maeztro-gestao-app/thumbnail-2026-09-22T18-16-44-577Z.webp",
-      "slug": "maeztro-gestao-app",
-      "path": "/cases/maeztro-gestao-app",
-      "title": "MAEZTRO Gestão - App",
-      "badge": "Landing Page",
-      "niche": "App de gestão",
-      "clientName": "GestFros Soluções Digitais",
-      "metaDescription": "Case MAEZTRO Gestão - App: estrategia, design e desenvolvimento orientados a resultado.",
-      "publishedAt": "2026-09-14T00:00:00+00:00",
-      "description": "Projeto MAEZTRO Gestão - App com foco em posicionamento digital e conversao.",
-      "alt": "Maeztro Gestão"
+      "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/redesign-universal-music-store/image-2026-08-04T02-13-06-364Z.webp",
+      "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/redesign-universal-music-store/thumbnail-2026-08-04T02-12-57-768Z.webp",
+      "slug": "universal-music-store",
+      "path": "/cases/universal-music-store",
+      "title": "Universal Music Store",
+      "badge": "E-commerce, UI/UX Design, Redesign",
+      "niche": "E-Commerce",
+      "clientName": "Universal Music",
+      "metaDescription": "Case Universal Music Store: estrategia, design e desenvolvimento orientados a resultado.",
+      "publishedAt": "2023-06-30T00:00:00+00:00",
+      "displayOrder": 1,
+      "description": "Projeto Universal Music Store com foco em posicionamento digital e conversao.",
+      "alt": "Universal Music Store"
     },
     {
       "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/menu-zona-norte-redesign/image-2026-09-23T17-33-13-383Z.webp",
@@ -263,11 +264,12 @@ export const contentSnapshots = {
       "slug": "menu-zona-norte",
       "path": "/cases/menu-zona-norte",
       "title": "Menu Zona Norte",
-      "badge": "Site Institucional, SEO",
+      "badge": "Redesign, Site, SEO",
       "niche": "Guia Gastronômico",
       "clientName": "Menu Zona Norte",
       "metaDescription": "Case Menu Zona Norte: estrategia, design e desenvolvimento orientados a resultado.",
       "publishedAt": "2026-07-19T00:00:00+00:00",
+      "displayOrder": 2,
       "description": "Projeto Menu Zona Norte com foco em posicionamento digital e conversao.",
       "alt": "Redesign Menu Zona Norte"
     },
@@ -276,42 +278,45 @@ export const contentSnapshots = {
       "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/projeto-de-captacao-digital-para-ong/thumbnail-2026-08-04T01-10-32-331Z.webp",
       "slug": "instituto-sublim",
       "path": "/cases/instituto-sublim",
-      "title": "Instituto Sublim - Site",
-      "badge": "Site Institucional, SEO",
+      "title": "Instituto Sublim",
+      "badge": "Site Institucional",
       "niche": "ONG",
       "clientName": "Instituto Sublim",
-      "metaDescription": "Case Instituto Sublim - Site: estrategia, design e desenvolvimento orientados a resultado.",
+      "metaDescription": "Case Instituto Sublim: estrategia, design e desenvolvimento orientados a resultado.",
       "publishedAt": "2026-06-19T00:00:00+00:00",
-      "description": "Projeto Instituto Sublim - Site com foco em posicionamento digital e conversao.",
+      "displayOrder": 3,
+      "description": "Projeto Instituto Sublim com foco em posicionamento digital e conversao.",
       "alt": "Site Instituto Sublim"
+    },
+    {
+      "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/maeztro-gestao-app/image-2026-09-22T18-16-52-193Z.webp",
+      "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/maeztro-gestao-app/thumbnail-2026-09-22T18-16-44-577Z.webp",
+      "slug": "maeztro-gestao",
+      "path": "/cases/maeztro-gestao",
+      "title": "MAEZTRO Gestão",
+      "badge": "Aplicativo, Produto Digital",
+      "niche": "Gestão para professores de música",
+      "clientName": "GestFros Soluções Digitais",
+      "metaDescription": "Case MAEZTRO Gestão: estrategia, design e desenvolvimento orientados a resultado.",
+      "publishedAt": "2026-09-14T00:00:00+00:00",
+      "displayOrder": 4,
+      "description": "Projeto MAEZTRO Gestão com foco em posicionamento digital e conversao.",
+      "alt": "Maeztro Gestão"
     },
     {
       "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/landing-page-estudio-de-estrategia-e-marca/image-2026-07-03T17-41-03-110Z.webp",
       "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/landing-page-estudio-de-estrategia-e-marca/thumbnail-2026-08-04T02-10-12-232Z.webp",
-      "slug": "landing-page-estudio-de-estrategia-e-marca",
-      "path": "/cases/landing-page-estudio-de-estrategia-e-marca",
-      "title": "Landing Page Estúdio de Estratégia e Marca",
-      "badge": "Landing Page",
+      "slug": "svicero-studio",
+      "path": "/cases/svicero-studio",
+      "title": "Svicero Studio",
+      "badge": "Branding, Landing Page",
       "niche": "Estúdio digital",
       "clientName": "Svicero Studio",
-      "metaDescription": "Case Landing Page Estúdio de Estratégia e Marca: estrategia, design e desenvolvimento orientados a resultado.",
+      "metaDescription": "Case Svicero Studio: estrategia, design e desenvolvimento orientados a resultado.",
       "publishedAt": "2026-06-02T00:00:00+00:00",
-      "description": "Projeto Landing Page Estúdio de Estratégia e Marca com foco em posicionamento digital e conversao.",
+      "displayOrder": 5,
+      "description": "Projeto Svicero Studio com foco em posicionamento digital e conversao.",
       "alt": "Svicero Studio"
-    },
-    {
-      "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/como-reposicionar-uma-clinica-para-ser-percebida-como-referencia-nao-apenas-mais-uma-opcao/image-2026-07-16T23-41-28-342Z.jpg",
-      "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/como-reposicionar-uma-clinica-para-ser-percebida-como-referencia-nao-apenas-mais-uma-opcao/thumbnail-2026-08-04T02-10-41-375Z.webp",
-      "slug": "case-reposicionar-clinica-odontologica",
-      "path": "/cases/case-reposicionar-clinica-odontologica",
-      "title": "Case - Clínica Odontológica",
-      "badge": "Estratégia",
-      "niche": "Clínica odontológica",
-      "clientName": "Sigilo",
-      "metaDescription": "Case Case - Clínica Odontológica: estrategia, design e desenvolvimento orientados a resultado.",
-      "publishedAt": "2026-05-12T00:00:00+00:00",
-      "description": "Projeto Case - Clínica Odontológica com foco em posicionamento digital e conversao.",
-      "alt": "Identidade digital premium"
     },
     {
       "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/plataforma-digital-para-consultor-imobiliario/image-2026-08-04T02-11-16-709Z.webp",
@@ -319,11 +324,12 @@ export const contentSnapshots = {
       "slug": "andre-barbosa",
       "path": "/cases/andre-barbosa",
       "title": "Andre Barbosa",
-      "badge": "Plataforma, Estratégia",
-      "niche": "Imobiliário",
+      "badge": "Site Institucional, Vitrine Imobiliária",
+      "niche": "Consultoria imobiliária",
       "clientName": "André Barbosa Consultor Imobiliário",
       "metaDescription": "Case Andre Barbosa: estrategia, design e desenvolvimento orientados a resultado.",
       "publishedAt": "2026-04-30T00:00:00+00:00",
+      "displayOrder": 6,
       "description": "Projeto Andre Barbosa com foco em posicionamento digital e conversao.",
       "alt": "André Barbosa Consultor Imobiliário"
     }
