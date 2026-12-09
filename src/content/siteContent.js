@@ -5,13 +5,9 @@ export const routes = {
   siteCreationSaoPaulo: "/criacao-de-sites-sao-paulo",
   prices: "/planos",
   services: "/servicos",
-  uxDesignService: "/servicos/ux-design",
   landingPageService: "/servicos/landing-page",
-  visualIdentityService: "/servicos/identidade-visual",
-  seoService: "/servicos/seo",
   redesignService: "/servicos/redesign",
   automationService: "/servicos/automacao-ia",
-  gmnService: "/servicos/gestao-gmn",
   cases: "/cases",
   blog: "/blog",
   contact: "/contato",
@@ -290,45 +286,6 @@ export const faqContent = {
   ],
 };
 
-export const seoFaqContent = {
-  eyebrow: "Dúvidas frequentes",
-  title: "Principais dúvidas antes de contratar SEO",
-  lead: "Respostas diretas sobre prazo, entregas, cancelamento, resultados e responsabilidade técnica.",
-  questions: [
-    {
-      question: "Em quanto tempo vejo resultado?",
-      answer: "SEO costuma levar alguns meses. O prazo depende do histórico do domínio, da concorrência, do estado técnico do site e da frequência de execução. O relatório mostra evolução sem criar expectativas imediatas.",
-    },
-    {
-      question: "Existe contrato mínimo?",
-      answer: "Recomendamos de 3 a 6 meses para permitir diagnóstico, execução e análise. A renovação e o cancelamento seguem o que estiver formalizado na proposta.",
-    },
-    {
-      question: "Preciso aprovar os textos?",
-      answer: "Sim. Os textos e materiais passam por aprovação antes da publicação, dentro dos prazos combinados para evitar atrasos.",
-    },
-    {
-      question: "O que acontece se eu cancelar?",
-      answer: "As entregas até a data de encerramento permanecem válidas. Não há exclusão automática de conteúdo já publicado sem uma orientação de migração ou remoção acordada.",
-    },
-    {
-      question: "Vocês compram links?",
-      answer: "Não. Trabalhamos com conteúdo útil, relevância técnica e presença digital sustentável, dentro das diretrizes dos buscadores.",
-    },
-    {
-      question: "Qual a diferença entre o SEO do plano Site e o SEO mensal?",
-      answer: "O plano de site inclui a configuração técnica inicial de SEO local. O SEO mensal cuida da evolução recorrente: pesquisa, conteúdo, otimizações, estratégia local e relatórios.",
-    },
-    {
-      question: "Preciso ter o site feito por você?",
-      answer: "Não necessariamente. Antes de contratar, avaliamos a estrutura atual para confirmar o que pode ser aproveitado e o que exigirá ajustes.",
-    },
-    {
-      question: "Quem escreve os artigos e como é garantida a precisão técnica do meu nicho?",
-      answer: "Os textos são escritos com base em orientação, fontes aprovadas e validação do cliente. Informações reguladas ou altamente técnicas precisam ser confirmadas por um responsável da área.",
-    },
-  ],
-};
 
 export const homeFaqContent = {
   eyebrow: "Dúvidas frequentes",
@@ -474,54 +431,6 @@ export const pageCtaContent = {
     secondaryAction: {
       label: "Ir para contato",
       to: routes.contact,
-    },
-  },
-  uxDesignService: {
-    eyebrow: "Próximo passo",
-    title: "Vamos organizar a experiência do seu site com mais clareza e objetivo.",
-    lead:
-      "Se sua página não está convertendo como deveria, posso mapear fricções e desenhar uma jornada mais objetiva para o seu público.",
-    bandClass: "landing-page-cta-light",
-    primaryAction: {
-      label: "Falar sobre UX Design",
-      href: contactLinks.whatsapp,
-      newTab: true,
-    },
-    secondaryAction: {
-      label: "Ver serviços",
-      to: routes.services,
-    },
-  },
-  visualIdentityService: {
-    eyebrow: "Próximo passo",
-    title: "Vamos alinhar sua identidade visual ao posicionamento da sua marca.",
-    lead:
-      "Posso estruturar uma direção visual consistente para fortalecer percepção, confiança e reconhecimento.",
-    bandClass: "landing-page-cta-light",
-    primaryAction: {
-      label: "Falar sobre identidade visual",
-      href: contactLinks.whatsapp,
-      newTab: true,
-    },
-    secondaryAction: {
-      label: "Ver serviços",
-      to: routes.services,
-    },
-  },
-  seoService: {
-    eyebrow: "Próximo passo",
-    title: "Vamos melhorar sua visibilidade orgânica com SEO técnico e conteúdo.",
-    lead:
-      "Posso diagnosticar gargalos, priorizar ajustes e estruturar uma base de SEO mais consistente para atrair tráfego qualificado.",
-    bandClass: "landing-page-cta-light",
-    primaryAction: {
-      label: "Falar sobre SEO",
-      href: contactLinks.whatsapp,
-      newTab: true,
-    },
-    secondaryAction: {
-      label: "Ver serviços",
-      to: routes.services,
     },
   },
   redesignService: {

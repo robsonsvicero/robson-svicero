@@ -5272,30 +5272,6 @@ body:has(.hero-editorial) .whatsapp-float-wrapper {
   color: #2861dd;
 }
 
-/* â”€â”€â”€ Schedule â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-
-.schedule-shell {
-  width: 100%;
-  max-width: 960px;
-  margin-inline: auto;
-}
-
-.schedule-card {
-  margin-top: var(--space-8);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  border: 1px solid var(--border-soft);
-  background: var(--bg);
-  box-shadow: var(--elev-raised);
-}
-
-.schedule-iframe {
-  display: block;
-  width: 100%;
-  min-height: 600px;
-  border: 0;
-}
-
 /* â”€â”€â”€ About â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
 .home-about-layout {
@@ -7351,41 +7327,6 @@ body:has(.hero-editorial) .whatsapp-float-wrapper {
   line-height: 1.65;
 }
 
-/* Diagnostico C.L.A.R.O. */
-
-.claro-diagnostic-hero {
-  height: clamp(360px, 56.25vw, 760px);
-  background-color: var(--surface-warm);
-  background-image: url("/assets/images/metodo_claro_binho.webp");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  border-bottom: 1px solid var(--border-soft);
-}
-
-.claro-diagnostic-hero-content {
-  display: flex;
-  height: 100%;
-  align-items: flex-start;
-  padding-top: clamp(var(--space-8), 7vw, 96px);
-}
-
-.claro-diagnostic-copy {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-5);
-  max-width: 760px;
-}
-
-.claro-diagnostic-copy h1 {
-  max-width: 13ch;
-}
-
-.claro-diagnostic-copy .lead {
-  max-width: 50ch;
-  margin: 0;
-}
-
 .claro-diagnostic-form-section {
   scroll-margin-top: 76px;
 }
@@ -7531,49 +7472,6 @@ body:has(.hero-editorial) .whatsapp-float-wrapper {
 
 .utility-page-success {
   color: var(--success);
-}
-
-.design-system-header {
-  display: grid;
-  gap: var(--space-5);
-  max-width: 780px;
-}
-
-.design-system-section {
-  display: grid;
-  gap: var(--space-5);
-  padding-block: var(--space-8);
-  border-top: 1px solid var(--border-soft);
-}
-
-.design-system-type {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.design-system-type p {
-  margin: 0;
-}
-
-.design-system-swatches {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5);
-}
-
-.design-system-swatch {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-sm);
-  margin-bottom: var(--space-4);
-}
-
-.design-system-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
 }
 
 /* Cartao digital */
@@ -14112,14 +14010,6 @@ p.redesign-package-price {
     height: 100%;
   }
 
-  .schedule-card {
-    margin-top: var(--space-6);
-  }
-
-  .schedule-iframe {
-    min-height: 650px;
-  }
-
   .admin-shell {
     grid-template-columns: 1fr;
   }
@@ -14866,23 +14756,6 @@ p.redesign-package-price {
     transform: rotate(90deg);
   }
 
-  .claro-diagnostic-hero {
-    height: min(177.78vw, 860px);
-    background-image: url("/assets/images/metodo_claro_binho_mobile.webp");
-  }
-
-  .claro-diagnostic-hero-content {
-    padding-top: var(--space-8);
-  }
-
-  .claro-diagnostic-hero .claro-diagnostic-copy {
-    max-width: 92%;
-  }
-
-  .claro-diagnostic-copy {
-    gap: var(--space-4);
-  }
-
   .claro-diagnostic-form {
     padding: 20px;
     border-radius: var(--radius-md);
@@ -15223,18 +15096,6 @@ p.redesign-package-price {
     width: 100%;
   }
 
-  .design-system-swatches {
-    grid-template-columns: 1fr;
-  }
-
-  .design-system-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .design-system-actions .btn {
-    width: 100%;
-  }
 
   .digital-card {
     min-width: 100%;
@@ -15518,10 +15379,6 @@ p.redesign-package-price {
 
   .claro-diagnostic-form-layout {
     grid-template-columns: 1fr;
-  }
-
-  .claro-diagnostic-copy h1 {
-    max-width: 16ch;
   }
 
   .claro-diagnostic-form-copy {

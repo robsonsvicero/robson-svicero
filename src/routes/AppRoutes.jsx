@@ -29,7 +29,6 @@ const BlogPost = lazy(() => import("../pages/Blog/BlogPost.jsx"));
 const CaseDetail = lazy(() => import("../pages/Cases/CaseDetail.jsx"));
 const Cases = lazy(() => import("../pages/Cases/Cases.jsx"));
 const Contact = lazy(() => import("../pages/Contact/Contact.jsx"));
-const DesignSystem = lazy(() => import("../pages/DesignSystem/DesignSystem.jsx"));
 const NotFound = lazy(() => import("../pages/NotFound/NotFound.jsx"));
 const DigitalCard = lazy(() => import("../pages/DigitalCard/DigitalCard.jsx"));
 const FaqPage = lazy(() => import("../pages/Faq/FaqPage.jsx"));
