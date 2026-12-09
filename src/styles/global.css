@@ -15617,6 +15617,12 @@ p.redesign-package-price {
   .home-process-layout > .section-header { grid-row: auto; }
   .home-context-layout, .home-connection-layout, .home-about-layout { gap: 2rem; }
   .home-about-image img { max-height: 420px; }
+  .home-connection-cta {
+    width: 100%;
+    min-height: 44px;
+    white-space: normal;
+    line-height: 1.35;
+  }
 }
 @media (max-width: 600px) {
   .home-testimonials-section .testimonials-proof-grid { grid-template-columns: 1fr; }
