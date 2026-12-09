@@ -1,4 +1,4 @@
-import { Building2, Compass, Lightbulb, Music2, Search, ShieldCheck, Sparkles, Target, Users, Workflow } from "lucide-react";
+import { Compass, Lightbulb, Music2, Search, ShieldCheck, Target, Users, Workflow } from "lucide-react";
 import Layout from "../../components/layout/Layout/Layout.jsx";
 import SEO from "../../components/seo/SEO.jsx";
 import Button from "../../components/ui/Button/Button.jsx";
