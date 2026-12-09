@@ -250,6 +250,25 @@ alter table public.projects add column if not exists context text;
 alter table public.projects add column if not exists challenge text;
 alter table public.projects add column if not exists solution text;
 alter table public.projects add column if not exists results text;
+alter table public.projects add column if not exists display_order integer;
+
+-- Ordem de exibicao dos cases. Preserva a ordem atual (published_at desc)
+-- para os projetos ja cadastrados; projetos sem valor ficam no final.
+update public.projects
+set display_order = ranked.new_order
+from (
+  select
+    id,
+    row_number() over (
+      order by published_at desc nulls last, created_at desc, slug asc
+    ) as new_order
+  from public.projects
+) as ranked
+where public.projects.id = ranked.id
+  and public.projects.display_order is null;
+
+create index if not exists projects_display_order_idx
+on public.projects (display_order asc nulls last, published_at desc);
 
 create index if not exists projects_created_at_idx
 on public.projects (created_at desc);

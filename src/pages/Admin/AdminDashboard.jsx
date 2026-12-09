@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpDown,
+  ChevronDown,
+  ChevronUp,
   Download,
   ExternalLink,
   FileText,
   FolderKanban,
+  GripVertical,
   LayoutDashboard,
   Link as LinkIcon,
   Mail,
@@ -160,10 +163,14 @@ export default function AdminDashboard() {
   const [relationOptions, setRelationOptions] = useState({});
   const [postScreen, setPostScreen] = useState("list");
   const [postSort, setPostSort] = useState({ key: "published_at", ascending: false });
+  const [dragProjectId, setDragProjectId] = useState(null);
+  const [dropProjectId, setDropProjectId] = useState(null);
+  const [isReordering, setIsReordering] = useState(false);
   const [isExportingSubscribers, setIsExportingSubscribers] = useState(false);
 
   const selectedItem = items.find((item) => item.id === selectedId);
   const isPostsResource = activeResource === "posts";
+  const isProjectsResource = activeResource === "projects";
   const isLinksResource = activeResource === "links";
   const isSubscribersResource = activeResource === "subscribers";
   const isNewsletterCampaigns = activeResource === "campaigns";
@@ -567,6 +574,20 @@ export default function AdminDashboard() {
       }
       if (activeResource === "projects") {
         payload = { ...payload, ...createProjectSeoPayload(formValues) };
+        const rawOrder = String(formValues.display_order ?? "").trim();
+        if (rawOrder === "") {
+          // Novo projeto sem ordem informada vai para o final da lista.
+          // Na edição, mantém a ordem atual.
+          payload.display_order = selectedId
+            ? (selectedItem?.display_order ?? null)
+            : items.reduce((max, item) => Math.max(max, Number(item.display_order) || 0), 0) + 1;
+        } else {
+          const parsedOrder = Number.parseInt(rawOrder, 10);
+          if (Number.isNaN(parsedOrder) || parsedOrder < 1) {
+            throw new Error("Informe uma ordem de exibição válida (número a partir de 1).");
+          }
+          payload.display_order = parsedOrder;
+        }
       }
       if (activeResource === "posts") {
         const selectedAuthor = relationOptions.author_id?.find(
@@ -645,6 +666,62 @@ export default function AdminDashboard() {
       startCreate();
     }
     await loadItems();
+  }
+
+  async function saveProjectOrder(orderedItems) {
+    if (!isProjectsResource || !isSupabaseConfigured || isReordering) return;
+
+    const previousItems = items;
+    const nextItems = orderedItems.map((item, index) => ({
+      ...item,
+      display_order: index + 1,
+    }));
+
+    setItems(nextItems);
+    setIsReordering(true);
+    setStatus("Salvando nova ordem dos projetos...");
+
+    try {
+      const results = await Promise.all(
+        nextItems.map((item) =>
+          supabase
+            .from(resource.table)
+            .update({ display_order: item.display_order })
+            .eq("id", item.id),
+        ),
+      );
+      const failed = results.find((result) => result.error);
+      if (failed?.error) throw failed.error;
+      setStatus("Ordem dos projetos atualizada.");
+    } catch {
+      setItems(previousItems);
+      setStatus("Não foi possível salvar a nova ordem. Tente novamente.");
+    } finally {
+      setIsReordering(false);
+    }
+  }
+
+  async function moveProject(item, direction) {
+    const currentIndex = items.findIndex((entry) => entry.id === item.id);
+    const targetIndex = currentIndex + direction;
+    if (currentIndex < 0 || targetIndex < 0 || targetIndex >= items.length) return;
+
+    const nextItems = [...items];
+    const [moved] = nextItems.splice(currentIndex, 1);
+    nextItems.splice(targetIndex, 0, moved);
+    await saveProjectOrder(nextItems);
+  }
+
+  async function reorderProjects(draggedId, targetId) {
+    if (!draggedId || draggedId === targetId) return;
+    const fromIndex = items.findIndex((entry) => entry.id === draggedId);
+    const toIndex = items.findIndex((entry) => entry.id === targetId);
+    if (fromIndex < 0 || toIndex < 0) return;
+
+    const nextItems = [...items];
+    const [moved] = nextItems.splice(fromIndex, 1);
+    nextItems.splice(toIndex, 0, moved);
+    await saveProjectOrder(nextItems);
   }
 
   async function handleLogout() {
@@ -824,28 +901,92 @@ export default function AdminDashboard() {
             >
             {!isPostsResource && (
               <div className="admin-list" aria-label={`Lista de ${resource.label}`}>
+                {isProjectsResource && (
+                  <p className="meta">Arraste pela alça ao lado do título para reorganizar. A ordem é salva automaticamente e vale para /cases e para a home.</p>
+                )}
                 {isLoading && <p className="meta">Carregando...</p>}
                 {!isLoading && items.length === 0 && (
                   <p className="meta">Nenhum registro encontrado.</p>
                 )}
-                {items.map((item) => (
-                  <article
-                    className={`admin-list-item ${item.id === selectedId ? "is-active" : ""}`.trim()}
-                    key={item.id}
-                  >
-                    <button type="button" onClick={() => startEdit(item)}>
-                      <strong>{item[resource.titleField || "title"] || "Sem título"}</strong>
-                      <span>{item[resource.subtitleField || "slug"]}</span>
-                    </button>
-                    <button
-                      className="admin-delete"
-                      type="button"
-                      onClick={() => handleDelete(item)}
+                {items.map((item, index) => {
+                  const isDragTarget = dropProjectId === item.id && dragProjectId !== item.id;
+                  return (
+                    <article
+                      className={`admin-list-item ${item.id === selectedId ? "is-active" : ""} ${isProjectsResource ? "admin-list-item--sortable" : ""} ${dragProjectId === item.id ? "is-dragging" : ""} ${isDragTarget ? "is-drop-target" : ""}`.trim()}
+                      key={item.id}
+                      onDragOver={
+                        isProjectsResource
+                          ? (event) => {
+                            event.preventDefault();
+                            if (dragProjectId && dragProjectId !== item.id) setDropProjectId(item.id);
+                          }
+                          : undefined
+                      }
+                      onDrop={
+                        isProjectsResource
+                          ? (event) => {
+                            event.preventDefault();
+                            const draggedId = dragProjectId;
+                            setDragProjectId(null);
+                            setDropProjectId(null);
+                            reorderProjects(draggedId, item.id);
+                          }
+                          : undefined
+                      }
                     >
-                      Excluir
-                    </button>
-                  </article>
-                ))}
+                      {isProjectsResource && (
+                        <span
+                          className="admin-drag-handle"
+                          draggable
+                          title="Arraste para reorganizar"
+                          onDragStart={(event) => {
+                            event.dataTransfer.effectAllowed = "move";
+                            event.dataTransfer.setData("text/plain", item.id);
+                            setDragProjectId(item.id);
+                          }}
+                          onDragEnd={() => {
+                            setDragProjectId(null);
+                            setDropProjectId(null);
+                          }}
+                        >
+                          <GripVertical aria-hidden="true" />
+                          <span className="admin-order-number">{String(index + 1).padStart(2, "0")}</span>
+                        </span>
+                      )}
+                      <button type="button" onClick={() => startEdit(item)}>
+                        <strong>{item[resource.titleField || "title"] || "Sem título"}</strong>
+                        <span>{item[resource.subtitleField || "slug"]}</span>
+                      </button>
+                      {isProjectsResource && (
+                        <span className="admin-order-controls">
+                          <button
+                            type="button"
+                            aria-label="Mover projeto para cima"
+                            disabled={index === 0 || isReordering}
+                            onClick={() => moveProject(item, -1)}
+                          >
+                            <ChevronUp aria-hidden="true" />
+                          </button>
+                          <button
+                            type="button"
+                            aria-label="Mover projeto para baixo"
+                            disabled={index === items.length - 1 || isReordering}
+                            onClick={() => moveProject(item, 1)}
+                          >
+                            <ChevronDown aria-hidden="true" />
+                          </button>
+                        </span>
+                      )}
+                      <button
+                        className="admin-delete"
+                        type="button"
+                        onClick={() => handleDelete(item)}
+                      >
+                        Excluir
+                      </button>
+                    </article>
+                  );
+                })}
               </div>
             )}
 

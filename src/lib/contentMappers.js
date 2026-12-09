@@ -37,6 +37,7 @@ export function mapProject(row) {
     niche: row.niche || row.site_niche || row.segment || "",
     createdSystem: row.created_system,
     publishedAt: row.published_at,
+    displayOrder: row.display_order ?? null,
     description: row.description,
     context: row.context,
     challenge: row.challenge,

@@ -6022,6 +6022,70 @@ body:has(.hero-editorial) .whatsapp-float-wrapper {
   font-size: var(--text-xs);
 }
 
+.admin-list-item--sortable {
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+}
+
+.admin-drag-handle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  cursor: grab;
+  touch-action: none;
+}
+
+.admin-drag-handle:active {
+  cursor: grabbing;
+}
+
+.admin-drag-handle svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.admin-order-number {
+  margin-top: 0;
+  color: var(--muted);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-order-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-order-controls button {
+  width: auto;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.admin-order-controls button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.admin-order-controls svg {
+  width: 16px;
+  height: 16px;
+}
+
+.admin-list-item.is-dragging {
+  opacity: 0.5;
+}
+
+.admin-list-item.is-drop-target {
+  border-color: var(--accent);
+}
+
 .admin-delete {
   color: var(--danger) !important;
   font-size: var(--text-xs);
