@@ -16,7 +16,7 @@
       "@id": "https://robsonsvicero.com.br/#business",
       "name": "Robson Svicero",
       "url": "https://robsonsvicero.com.br/",
-      "description": "Criação de sites profissionais em São Paulo com foco em SEO, performance, conversão e experiência do usuário.",
+      "description": "Criação de sites profissionais e automações inteligentes para pequenos negócios, com soluções digitais pensadas para melhorar a presença e o atendimento.",
       "image": "https://robsonsvicero.com.br/assets/images/og-image.webp",
       "logo": "https://robsonsvicero.com.br/assets/images/logo_azul.svg",
       "email": "ola@robsonsvicero.com.br",
@@ -56,37 +56,17 @@
               "name": "Criação de sites profissionais",
               "serviceType": "Criação de sites profissionais",
               "url": "https://robsonsvicero.com.br/criacao-de-sites",
-              "areaServed": "São Paulo"
+              "areaServed": "Brasil"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Landing Pages",
-              "serviceType": "Landing Pages",
+              "name": "Landing pages",
+              "serviceType": "Landing pages",
               "url": "https://robsonsvicero.com.br/servicos/landing-page",
-              "areaServed": "São Paulo"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "SEO",
-              "serviceType": "SEO",
-              "url": "https://robsonsvicero.com.br/servicos/seo",
-              "areaServed": "São Paulo"
-            }
-          },
-          {
-            "@type": "Offer",
-            "itemOffered": {
-              "@type": "Service",
-              "name": "UX Design",
-              "serviceType": "UX Design",
-              "url": "https://robsonsvicero.com.br/servicos/ux-design",
-              "areaServed": "São Paulo"
+              "areaServed": "Brasil"
             }
           },
           {
@@ -94,19 +74,18 @@
             "itemOffered": {
               "@type": "Service",
               "name": "Redesign de sites",
-              "serviceType": "Redesign",
+              "serviceType": "Redesign de sites",
               "url": "https://robsonsvicero.com.br/servicos/redesign",
-              "areaServed": "São Paulo"
+              "areaServed": "Brasil"
             }
           },
           {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Identidade visual",
-              "serviceType": "Identidade visual",
-              "url": "https://robsonsvicero.com.br/servicos/identidade-visual",
-              "areaServed": "São Paulo"
+              "name": "Automações inteligentes para atendimento",
+              "serviceType": "Automação de atendimento",
+              "areaServed": "Brasil"
             }
           }
         ]
