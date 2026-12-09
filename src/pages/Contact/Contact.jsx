@@ -24,8 +24,8 @@ export default function Contact() {
   return (
     <>
       <SEO
-        title="Contato | Criação de Sites em São Paulo"
-        description="Entre em contato para conversar sobre criação de sites profissionais em São Paulo, com IA como apoio complementar no processo."
+        title="Contato | Robson Svicero"
+        description="Fale com Robson Svicero sobre sites profissionais e automações inteligentes para o seu negócio. Atendimento direto pelo WhatsApp ou pelo formulário."
         path="/contato"
       />
       <Layout>
@@ -128,8 +128,9 @@ export default function Contact() {
                     Selecione uma opção
                   </option>
                   <option>Criação de site profissional</option>
+                  <option>Automação de atendimento com IA</option>
+                  <option>Site + automação (solução integrada)</option>
                   <option>Reformulação de site existente</option>
-                  <option>Conteúdo e estrutura da página</option>
                 </select>
               </div>
 
@@ -140,7 +141,7 @@ export default function Contact() {
                   id="contact-project"
                   name="project"
                   required
-                  placeholder="Conte em poucas linhas o que você precisa construir."
+                  placeholder="Conte em poucas linhas o que você precisa resolver."
                 />
               </div>
 

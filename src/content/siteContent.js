@@ -384,11 +384,11 @@ export const faqPageContent = {
 };
 
 export const contactContent = {
-  eyebrow: "Conversão",
+  eyebrow: "Vamos conversar",
   title: "Vamos entender o que seu negócio precisa resolver",
-  lead: "Se você precisa criar uma nova experiência digital ou repensar uma solução que já existe, conte um pouco sobre seu negócio, seus objetivos e o desafio que precisa enfrentar. A partir dessas informações, avaliamos o projeto e definimos o melhor caminho para desenvolver a solução.",
+  lead: "Se você precisa apresentar melhor o seu negócio na internet, melhorar o site que já tem ou organizar o atendimento aos seus clientes, conte um pouco sobre o seu negócio e o desafio que precisa resolver. A partir dessas informações, avaliamos o projeto e definimos o melhor caminho.",
   links: [
-    // { label: "Conversar no Telegram", href: "https://t.me/robsonsvicero", variant: "btn-telegram" },
+    { label: "Conversar no Telegram", href: "https://t.me/robsonsvicero", variant: "btn-telegram" },
     { label: "Conversar no WhatsApp", href: "https://wa.me/5511964932007", variant: "btn-whatsapp" },
     { label: "Enviar e-mail", href: "mailto:ola@robsonsvicero.com.br", variant: "outline" },
   ],
