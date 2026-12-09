@@ -51,8 +51,8 @@ export default function Blog() {
   return (
     <>
       <SEO
-        title="Blog sobre Criação de Sites em São Paulo, UX, SEO e IA"
-        description="Artigos sobre criação de sites em São Paulo, UX design, SEO técnico, interfaces digitais, estratégia para presença digital e uso de IA como apoio no processo."
+        title="Blog sobre sites profissionais e automações | Robson Svicero"
+        description="Artigos sobre sites profissionais, automações inteligentes e presença digital para pequenos negócios em São Paulo e no Brasil."
         path="/blog"
       />
       <Layout>
@@ -60,10 +60,10 @@ export default function Blog() {
           <div className="container stack blog-page-stack">
             <div className="stack blog-page-header">
               <p className="eyebrow">Conteúdo</p>
-              <h1 id="blog-title">Observatório Digital</h1>
-              <p className="lead">Onde estratégia, experiência e tecnologia se encontram.</p>
+              <h1 id="blog-title">Blog</h1>
+              <p className="lead">Artigos para ajudar pequenos negócios a apresentar melhor a empresa e organizar o atendimento.</p>
               <p className="lead page-description">
-                Artigos, análises e reflexões sobre websites, branding, experiência digital, IA aplicada ao processo e estratégias para empresas que desejam fortalecer sua presença online em São Paulo e no Brasil.
+                Artigos sobre sites profissionais, automações inteligentes e presença digital — escritos a partir da prática, para quem administra um pequeno negócio em São Paulo e no Brasil.
               </p>
             </div>
 
