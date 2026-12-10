@@ -1,5 +1,6 @@
 import express from "express";
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import { exec } from "node:child_process";
 import { promisify } from "node:util";
@@ -44,10 +45,10 @@ const knownRoutes = new Set([
   "/admin",
 ]);
 
-async function loadDotEnvFiles() {
+function loadDotEnvFiles() {
   for (const fileName of [".env", ".env.local"]) {
     try {
-      const content = await readFile(path.join(__dirname, fileName), "utf-8");
+      const content = readFileSync(path.join(__dirname, fileName), "utf-8");
 
       for (const rawLine of content.split(/\r?\n/)) {
         const line = rawLine.trim();
@@ -75,7 +76,7 @@ async function loadDotEnvFiles() {
   }
 }
 
-await loadDotEnvFiles();
+loadDotEnvFiles();
 
 const supabaseUrl = process.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY;
