@@ -185,10 +185,10 @@ export default function About() {
           <div className="about-client-grid">
             {principles.map(({ icon: Icon, title, description }) => (
               <ScrollReveal className="about-client-reveal" key={title}>
-                <article className="about-client-card">
-                  <span className="about-card-icon" aria-hidden="true"><Icon /></span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+                <article className="services_card">
+                  <span className="services_card-icon" aria-hidden="true"><Icon /></span>
+                  <h3 className="services_card-title">{title}</h3>
+                  <p className="services_card-summary">{description}</p>
                 </article>
               </ScrollReveal>
             ))}
