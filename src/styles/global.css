@@ -1977,10 +1977,12 @@ h4 em {
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body);
@@ -5465,6 +5467,15 @@ body:has(.hero-editorial) .whatsapp-float-wrapper {
   line-height: 1.68;
 }
 
+/* Sobre: mesmo espaçamento da seção "Quem está por trás do trabalho"
+   (.about-story-text): entrelinhas 1.68 e gap var(--space-5) entre parágrafos. */
+.about-approach-list > p,
+.about-section-heading > p,
+.about-final-cta-layout .lead,
+.about-approach-detail {
+  line-height: 1.68;
+}
+
 .about-story-container {
   width: 100%;
 }
@@ -5549,6 +5560,13 @@ body:has(.hero-editorial) .whatsapp-float-wrapper {
   align-items: flex-start;
 }
 
+/* "Minha forma de trabalhar" usa o card do design system (.services_card):
+   o card preenche a altura da linha para os 4 princípios ficarem alinhados. */
+.about-client-reveal,
+.about-client-grid .services_card {
+  height: 100%;
+}
+
 .about-approach-item h3 {
   font-size: var(--heading-3-compact-size);
 }
@@ -5585,7 +5603,7 @@ body:has(.hero-editorial) .whatsapp-float-wrapper {
 
 .about-approach-list {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
 .about-approach-item {
@@ -7367,6 +7385,7 @@ body:has(.hero-editorial) .whatsapp-float-wrapper {
 
 .claro-diagnostic-form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   gap: var(--space-5);
   padding: clamp(32px, 4vw, 48px);
@@ -7379,7 +7398,25 @@ body:has(.hero-editorial) .whatsapp-float-wrapper {
   min-height: 120px;
 }
 
-.claro-diagnostic-form .btn {
+/* C.L.A.R.O.: mesma borda do formulário de Contato (fundo claro) — a .input
+   genérica foi desenhada para superfície escura e ficava quase invisível aqui. */
+.claro-diagnostic-form .input,
+.claro-diagnostic-form .textarea {
+  border: 1px solid var(--light-200);
+  border-radius: 0.625rem;
+  background: var(--light-50);
+  color: var(--ink-900);
+  color-scheme: light;
+}
+
+.claro-diagnostic-form .input:focus,
+.claro-diagnostic-form .textarea:focus {
+  border-color: var(--accent-500);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(0, 82, 204, 0.12);
+}
+
+.claro-diagnostic-form .button {
   width: 100%;
 }
 
@@ -14250,6 +14287,14 @@ p.redesign-package-price {
     width: 100%;
   }
 
+  /* Mobile: rótulos longos quebram em vez de estourar o botão/container. */
+  .button,
+  .btn {
+    white-space: normal;
+    line-height: 1.35;
+    text-align: center;
+  }
+
   .hero_buttons,
   .hero-cta,
   .home-cta-actions,
@@ -14763,7 +14808,7 @@ p.redesign-package-price {
 
   .claro-diagnostic-form .input,
   .claro-diagnostic-form .textarea,
-  .claro-diagnostic-form .btn {
+  .claro-diagnostic-form .button {
     min-width: 0;
     max-width: 100%;
   }
@@ -15417,14 +15462,6 @@ p.redesign-package-price {
     margin-bottom: 2.25rem;
   }
 
-  .local-benefits-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .landing-includes-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .landing-deliverables-layout {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -15437,6 +15474,18 @@ p.redesign-package-price {
   .landing-page-cta-light .cta-section-layout {
     align-items: start;
     gap: 1.75rem;
+  }
+}
+
+/* 641–900px: 2 colunas. Abaixo de 641px vale o 1fr do bloco ≤640px —
+   antes estas regras estavam dentro do bloco ≤900px e anulavam o 1fr. */
+@media (min-width: 641px) and (max-width: 900px) {
+  .local-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .landing-includes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
