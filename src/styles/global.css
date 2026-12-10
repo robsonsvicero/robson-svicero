@@ -9660,7 +9660,7 @@ p.meta {
 
 .blog-author-card {
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr);
+  grid-template-columns: 120px minmax(0, 1fr);
   gap: var(--space-5);
   align-items: center;
   margin-top: var(--space-12);
@@ -9671,7 +9671,7 @@ p.meta {
 }
 
 .blog-author-card>img {
-  width: 100px;
+  width: 120px;
   aspect-ratio: 1;
   border-radius: 50%;
   object-fit: cover;

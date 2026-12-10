@@ -1,6 +1,18 @@
 export const contentSnapshots = {
-  "generatedAt": "2026-12-09T21:09:46.055Z",
+  "generatedAt": "2026-12-10T13:46:28.034Z",
   "blogPosts": [
+    {
+      "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/quanto-custa-um-plano-mensal-de-seo-e-o-que-esta-incluso/image-2026-12-10T00-32-07-646Z.webp",
+      "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/quanto-custa-um-plano-mensal-de-seo-e-o-que-esta-incluso/thumbnail-2026-12-10T00-32-02-690Z.webp",
+      "slug": "quanto-custa-um-plano-mensal-de-seo-e-o-que-esta-incluso",
+      "path": "/blog/quanto-custa-um-plano-mensal-de-seo-e-o-que-esta-incluso",
+      "title": "Quanto custa um plano mensal de SEO e o que está incluso?",
+      "excerpt": "Saiba quanto custa um plano mensal de SEO, o que cada faixa de preço inclui, quando aparecem resultados e como comparar propostas.",
+      "category": "Websites Estratégicos",
+      "publishedAt": "2026-12-10T10:55:00+00:00",
+      "viewsCount": 2,
+      "readingTime": "11 minutos"
+    },
     {
       "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/seo-para-pequenas-empresas-por-onde-comecar-guia-pratico/image-2026-12-01T23-58-49-960Z.webp",
       "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/seo-para-pequenas-empresas-por-onde-comecar-guia-pratico/thumbnail-2026-12-01T23-58-44-924Z.webp",
@@ -8,7 +20,7 @@ export const contentSnapshots = {
       "path": "/blog/seo-para-pequenas-empresas-por-onde-comecar-guia-pratico",
       "title": "SEO para pequenas empresas: por onde começar? Guia prático",
       "excerpt": "Aprenda SEO para pequenas empresas com um passo a passo simples. Veja o que fazer sozinho e quando contratar um profissional.",
-      "category": "SEO",
+      "category": "Websites Estratégicos",
       "publishedAt": "2026-12-02T11:00:00+00:00",
       "viewsCount": 6,
       "readingTime": "9 minutos"
@@ -32,7 +44,7 @@ export const contentSnapshots = {
       "path": "/blog/landing-page-ou-site-profissional-qual-e-melhor-para-um-negocio-local",
       "title": "Landing page ou site profissional: qual é melhor para um negócio local?",
       "excerpt": "Entenda as diferenças entre landing page e site profissional e descubra qual estrutura atende melhor às necessidades do seu negócio local.",
-      "category": "Experiência Digital",
+      "category": "Websites Estratégicos",
       "publishedAt": "2026-11-06T15:16:00+00:00",
       "viewsCount": 17,
       "readingTime": "6 minutos"
@@ -46,7 +58,7 @@ export const contentSnapshots = {
       "excerpt": "Veja como o redesign do Menu Zona Norte elevou cliques, impressões e visibilidade no Google com UX Design, desenvolvimento web e SEO.",
       "category": "Websites Estratégicos",
       "publishedAt": "2026-11-04T16:05:00+00:00",
-      "viewsCount": 60,
+      "viewsCount": 62,
       "readingTime": "12 minutos"
     },
     {
@@ -68,7 +80,7 @@ export const contentSnapshots = {
       "path": "/blog/acessibilidade-em-ux-de-obrigacao-tecnica-a-estrategia-de-produto",
       "title": "Acessibilidade em UX: de obrigação técnica a estratégia de produto",
       "excerpt": "Acessibilidade em UX vai além de cumprir requisitos: contraste, teclado, linguagem e estrutura podem melhorar a experiência e ampliar o alcance do produto.",
-      "category": "UX Insights",
+      "category": "Experiência Digital",
       "publishedAt": "2026-10-01T23:54:00+00:00",
       "viewsCount": 12,
       "readingTime": "7 minutos"
@@ -164,7 +176,7 @@ export const contentSnapshots = {
       "path": "/blog/o-que-e-seo-e-por-que-ele-e-importante-para-pequenas-empresas",
       "title": "O que é SEO e por que ele é importante para pequenas empresas?",
       "excerpt": "Entenda o que é SEO e por que ele é importante para pequenas empresas que querem aumentar a visibilidade e atrair clientes pelo Google.",
-      "category": "Experiência Digital",
+      "category": "Websites Estratégicos",
       "publishedAt": "2026-08-18T16:52:00+00:00",
       "viewsCount": 7,
       "readingTime": "9 minutos"
@@ -228,18 +240,6 @@ export const contentSnapshots = {
       "publishedAt": "2026-07-29T03:00:00+00:00",
       "viewsCount": 22,
       "readingTime": "8 minutos"
-    },
-    {
-      "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/seu-concorrente-nao-e-melhor-ele-apenas-comunica-melhor-o-valor-que-entrega/image-2026-07-27T14-31-03-962Z.webp",
-      "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/seu-concorrente-nao-e-melhor-ele-apenas-comunica-melhor-o-valor-que-entrega/thumbnail-2026-07-27T14-30-59-397Z.webp",
-      "slug": "seu-concorrente-nao-e-melhor-ele-apenas-comunica-melhor-o-valor-que-entrega",
-      "path": "/blog/seu-concorrente-nao-e-melhor-ele-apenas-comunica-melhor-o-valor-que-entrega",
-      "title": "Seu concorrente não é melhor. Ele apenas comunica melhor o valor que entrega.",
-      "excerpt": "Entenda como a percepção de valor influencia a decisão de compra e descubra como comunicar melhor os benefícios da sua empresa para se destacar da concorrência.",
-      "category": "Branding & Identidade Visual",
-      "publishedAt": "2026-07-28T12:00:00+00:00",
-      "viewsCount": 20,
-      "readingTime": "7 minutos"
     }
   ],
   "projects": [
@@ -296,7 +296,7 @@ export const contentSnapshots = {
       "title": "MAEZTRO Gestão",
       "badge": "Aplicativo, Produto Digital",
       "niche": "Gestão para professores de música",
-      "clientName": "GestFros Soluções Digitais",
+      "clientName": "GestFors Soluções Digitais",
       "metaDescription": "Case MAEZTRO Gestão: estrategia, design e desenvolvimento orientados a resultado.",
       "publishedAt": "2026-09-14T00:00:00+00:00",
       "displayOrder": 4,
