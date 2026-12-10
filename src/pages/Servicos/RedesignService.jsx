@@ -316,7 +316,7 @@ export default function RedesignService() {
                   target="_blank"
                   rel="noreferrer noopener"
                 >
-                  Vamos conversar sobre meu site
+                  Conversar sobre meu site
                 </Button>
                 <Button as={Link} to="#metodo-claro" variant="secondary">
                   Entenda como funciona

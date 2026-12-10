@@ -250,9 +250,9 @@ export default function About() {
               variant="primary"
               target="_blank"
               rel="noreferrer noopener"
-              title="Vamos conversar sobre seu negócio"
+              title="Vamos conversar"
             >
-              Vamos conversar sobre seu negócio
+              Vamos conversar
             </Button>
             <Button href={routes.services} variant="secondary" title="Conheça as soluções">
               Conheça as soluções

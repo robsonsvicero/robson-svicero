@@ -104,7 +104,7 @@ export default function ClaroDiagnosticForm() {
           </div>
 
           <Button as="button" variant="dark" type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "Enviando..." : "Solicitar diagnóstico C.L.A.R.O."}
+            {isSubmitting ? "Enviando..." : "Solicitar diagnóstico"}
           </Button>
 
           <p className="claro-diagnostic-privacy">
