@@ -240,6 +240,17 @@ app.get("/health", (_req, res) => {
   res.status(200).json({ ok: true, status: "healthy" });
 });
 
+// "/blog" sem barra final: o express.static redireciona diretórios com um
+// 301 cujo corpo é só "Redirecting to /blog/" — em produção esse
+// redirecionamento fica travado nessa tela em branco em vez de completar.
+// Servir a listagem pré-renderizada diretamente evita o redirecionamento;
+// se o arquivo não existir (build sem o blog gerado), cai para o SPA.
+app.get("/blog", (_req, res) => {
+  res.sendFile(path.join(distPath, "blog", "index.html"), (err) => {
+    if (err) res.sendFile(path.join(distPath, "index.html"));
+  });
+});
+
 app.use(
   express.static(distPath, {
     index: "index.html",
