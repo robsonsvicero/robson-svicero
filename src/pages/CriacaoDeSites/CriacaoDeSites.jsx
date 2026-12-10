@@ -315,7 +315,7 @@ export default function CriacaoDeSites() {
               </p>
               <div className="hero_buttons">
                 <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener">
-                  Vamos conversar sobre meu projeto
+                  Conversar sobre o projeto
                 </Button>
                 <Button href="#formatos-de-sites" variant="secondary">
                   Conheça os formatos de sites
@@ -454,7 +454,7 @@ export default function CriacaoDeSites() {
                         </Button>
                       ) : (
                         <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener" variant={format.featured ? "primary" : "secondary"}>
-                          Conversar sobre este formato
+                          Conversar sobre o formato
                         </Button>
                       )}
                     </div>
@@ -469,7 +469,7 @@ export default function CriacaoDeSites() {
             </p>
             <div style={{ textAlign: "center" }}>
               <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener">
-                Quero descobrir qual site preciso
+                Descobrir qual site preciso
               </Button>
             </div>
           </div>

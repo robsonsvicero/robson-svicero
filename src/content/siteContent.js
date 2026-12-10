@@ -53,7 +53,7 @@ export const headerContent = {
     { label: "Blog", to: routes.blog },
   ],
   cta: {
-    label: "Conversar com Robson ",
+    label: "Conversar com Robson",
     href: contactLinks.whatsapp,
     phone: "(11) 96493-2007",
   },
@@ -68,7 +68,7 @@ export const heroContent = {
     desktop: "/assets/images/hero-robson-consultancy.png",
   },
   primaryCta: {
-    label: "Vamos conversar sobre seu negócio",
+    label: "Vamos conversar",
     href: contactLinks.whatsapp,
   },
   secondaryCta: {

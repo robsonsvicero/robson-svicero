@@ -200,7 +200,7 @@ export default function AutomationService() {
               </p>
               <div className="hero-cta">
                 <Button href={whatsappLink("Olá! Quero conversar sobre automação com IA para o WhatsApp da minha empresa.")} target="_blank" rel="noreferrer noopener">
-                  Quero organizar meu atendimento
+                  Organizar meu atendimento
                 </Button>
                 <Button href="#como-funciona" variant="secondary">
                   Entenda como funciona

@@ -572,7 +572,7 @@ export default function Planos() {
                   <p className="eyebrow">Redesign e SEO</p>
                   <h3>Quando o objetivo é evoluir além da manutenção</h3>
                   <p>Para ajustes de arquitetura, redesign, novas integrações, estratégia de conteúdo ou crescimento orgânico, definimos um escopo separado e o investimento antes da execução.</p>
-                  <Button href={getPlanWhatsAppUrl("Redesign ou SEO")} target="_blank" rel="noreferrer noopener">Solicitar diagnóstico de evolução</Button>
+                  <Button href={getPlanWhatsAppUrl("Redesign ou SEO")} target="_blank" rel="noreferrer noopener">Solicitar diagnóstico</Button>
                 </Card>
               </div>
             </ScrollReveal>

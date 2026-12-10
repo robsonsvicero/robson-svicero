@@ -36,7 +36,7 @@ export default function HomeNarrative() {
           <p>O site apresenta. A automação recebe, orienta e organiza o contato.</p>
           <p>Quando essas soluções trabalham juntas, seu negócio oferece uma experiência mais clara desde a descoberta até o atendimento.</p>
           <p className="home-connection-note">E não é necessário contratar tudo de uma vez. Podemos começar pelo que sua empresa realmente precisa.</p>
-          <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener" className="home-connection-cta">Melhorar a experiência dos clientes</Button>
+          <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener" className="home-connection-cta">Melhorar a experiência</Button>
         </div>
         <div className="home-connection-visual" aria-label="Jornada do cliente: descoberta, informação e atendimento">
           <div className="home-journey-step"><span>01</span><strong>Descoberta</strong><small>Seu cliente encontra sua empresa</small></div>

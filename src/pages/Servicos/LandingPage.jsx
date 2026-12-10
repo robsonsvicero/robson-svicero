@@ -268,7 +268,7 @@ export default function LandingPage() {
               </p>
               <div className="hero-cta">
                 <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener">
-                  Vamos conversar sobre sua landing page
+                  Conversar sobre a landing page
                 </Button>
                 <Button as={Link} to={routes.siteCreation} variant="secondary">
                   Conheça a criação de sites
@@ -458,7 +458,7 @@ export default function LandingPage() {
             </p>
             <div className="hero-cta">
               <Button href={contactLinks.whatsapp} target="_blank" rel="noreferrer noopener">
-                Vamos conversar sobre seu projeto
+                Conversar sobre o projeto
               </Button>
               <Button as={Link} to={routes.siteCreation} variant="secondary">
                 Conheça a criação de sites

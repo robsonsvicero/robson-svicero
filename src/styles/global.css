@@ -146,6 +146,17 @@
   --text-body: 1.0625rem;
   --text-body-lg: 1.15rem;
   --text-body-sm: 0.9rem;
+  /* Escala de texto — estes tokens eram usados em ~115 regras, mas não
+     existiam: as declarações eram descartadas e o texto caía no fallback
+     do navegador (16px). Definidos aqui, todas passam a valer. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --leading-body: 1.6;
   --page-h1-size: var(--heading-h1-size);
   --page-h2-size: var(--heading-h2-size);
   --heading-3-size: var(--heading-h3-size);
@@ -381,7 +392,7 @@ h4 em {
   justify-content: center;
   gap: 0.6rem;
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: var(--text-base);
   font-weight: 500;
   line-height: 1;
   padding: 0.875rem 1.4rem 0.8rem;
@@ -537,7 +548,7 @@ h4 em {
 }
 
 .button--sm {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   padding: 0.55rem 1rem 0.5rem;
   border-radius: var(--radius-sm, 6px);
   gap: 0.45rem;
@@ -550,7 +561,7 @@ h4 em {
 }
 
 .button--lg {
-  font-size: 1.125rem;
+  font-size: var(--text-lg);
   padding: 1.05rem 1.85rem 1rem;
   border-radius: var(--radius-md, 10px);
   gap: 0.75rem;
@@ -976,7 +987,7 @@ h4 em {
 }
 
 .navbar_popover-copy span {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--ink-500);
 }
 
@@ -1455,20 +1466,16 @@ h4 em {
 .services_card-title,
 .icon-card_title,
 .services-card h3 {
-  font-family: var(--font-heading);
-  font-size: 1.45rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1.3;
-  color: var(--dark-900);
+  /* Tamanho/entrelinha/ tracking vêm do h3 canônico (bloco !important no
+     fim do arquivo): a definição anterior (1.45rem/1.3) nunca chegava a valer. */
   margin: 0;
 }
 
 .services_card-summary,
 .icon-card_text,
 .services-card p {
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   color: var(--ink-700);
   margin: 0;
 }
@@ -1478,7 +1485,7 @@ h4 em {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--accent-600);
@@ -1564,7 +1571,7 @@ h4 em {
 }
 
 .case-card-badge {
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1575,17 +1582,15 @@ h4 em {
 }
 
 .case-card-content h3 {
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: var(--dark-900);
+  /* Tamanho vinha do h3 canônico (bloco !important no fim do arquivo):
+     1.25rem aqui nunca chegava a valer. */
   margin: 0 0 0.5rem;
 }
 
 .case-card-content p {
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   color: var(--ink-700);
-  line-height: 1.55;
+  line-height: var(--leading-body);
   margin: 0;
 }
 
@@ -1595,7 +1600,7 @@ h4 em {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
 }
 
 .case-card-footer span {
@@ -2030,6 +2035,8 @@ button {
 }
 
 p {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   text-wrap: pretty;
 }
 
@@ -2154,35 +2161,29 @@ h6 {
   font-weight: var(--heading-font-weight);
 }
 
+/* .lead já é definido no bloco canônico de ledes (1.15rem/1.6, cor ink-700);
+   esta segunda definição reduzia o tamanho para 14–16px e clareava a cor,
+   criando a diferença de corpo de texto entre páginas. Mantido só o limite
+   de largura, que não existe no bloco canônico. */
 .lead {
-  font-size: clamp(14px, 1.25vw, 16px);
-  line-height: 1.6;
-  font-weight: 400;
-  color: var(--muted);
   max-width: 58ch;
-  margin: 0;
 }
 
 .page-description {
-  font-size: 14px;
+  font-size: var(--text-sm);
   line-height: 1.5;
-  color: var(--ink-500);
+  color: var(--text-muted);
   font-weight: 400;
 }
 
-.eyebrow {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  letter-spacing: 0.025em;
-  text-transform: uppercase;
-  color: var(--accent-hover);
-  margin: 0 0 var(--space-5);
-}
+/* .eyebrow já é definido no bloco canônico (0.8125rem/600/.18em, com traço).
+   Esta segunda definição (14px/500/0.025em, sem traço) vinha depois no arquivo
+   e vencia — removida para o eyebrow ser o mesmo em todas as páginas. */
 
 .meta {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: var(--text-xs);
+  line-height: 1.5;
   font-weight: 400;
   color: var(--muted);
 }
@@ -3657,7 +3658,7 @@ h6 {
   margin: 0;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 800;
   line-height: 1.35;
   text-transform: uppercase;
@@ -3684,10 +3685,8 @@ h6 {
 .blog-card-title {
   margin: 0;
   color: var(--fg);
-  font-family: var(--font-heading);
-  font-size: var(--heading-3-compact-size);
-  font-weight: 600;
-  line-height: 1.28;
+  /* Tamanho/entrelinha vêm do h2 canônico (bloco !important no fim do arquivo):
+     o tamanho de h3 compacto aqui nunca chegava a valer (o título é um h2). */
 }
 
 .blog-card-meta {
@@ -7366,7 +7365,7 @@ body:has(.hero-editorial) .whatsapp-float-wrapper {
 .claro-diagnostic-form-copy>p {
   margin: 0;
   color: var(--fg-2);
-  line-height: 1.65;
+  line-height: var(--leading-body);
 }
 
 .claro-diagnostic-note {
@@ -10941,9 +10940,9 @@ p.meta {
 }
 
 .solution-trajectory-desc {
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   color: var(--ink-700);
-  line-height: 1.55;
+  line-height: var(--leading-body);
   margin-bottom: 1.5rem;
 }
 
@@ -10960,9 +10959,9 @@ p.meta {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--ink-700);
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .solution-trajectory-list li svg {
@@ -14287,13 +14286,10 @@ p.redesign-package-price {
     width: 100%;
   }
 
-  /* Mobile: rótulos longos quebram em vez de estourar o botão/container. */
-  .button,
-  .btn {
-    white-space: normal;
-    line-height: 1.35;
-    text-align: center;
-  }
+  /* Mobile: os rótulos foram encurtados para caber em uma linha a ~360px,
+     então o white-space: nowrap do .button volta a valer — rótulo de botão
+     não quebra no meio. (A regra anterior, white-space: normal, existia
+     porque os rótulos longos estouravam o container.) */
 
   .hero_buttons,
   .hero-cta,
@@ -15667,8 +15663,8 @@ p.redesign-package-price {
   color: var(--accent-600);
 }
 .home-solution-card .eyebrow { margin: 0 0 .5rem; }
-.home-solution-card h3 { margin: 0; font-size: clamp(1.5rem, 2.5vw, 2rem); }
-.home-solution-description { margin: 1rem 0; color: var(--ink-700); line-height: 1.7; }
+.home-solution-card h3 { margin: 0; /* Tamanho vem do h3 canônico (bloco !important no fim do arquivo). */ }
+.home-solution-description { margin: 1rem 0; color: var(--ink-700); font-size: var(--text-body); line-height: var(--leading-body); }
 .home-solution-card ul { display: grid; gap: .65rem; margin: .5rem 0 1.75rem; padding: 0; list-style: none; }
 .home-solution-card li { position: relative; padding-left: 1.5rem; color: var(--ink-700); }
 .home-solution-card li::before {
@@ -15689,7 +15685,7 @@ p.redesign-package-price {
 .home-context-intro h2, .home-connection-copy h2, .home-about-copy h2 {
   font-size: var(--page-h2-size); line-height: 1.12; text-wrap: balance;
 }
-.home-context-copy { display: grid; gap: 1rem; color: var(--ink-700); font-size: 1.05rem; line-height: 1.75; }
+.home-context-copy { display: grid; gap: 1rem; color: var(--ink-700); font-size: var(--text-body); line-height: var(--leading-body); }
 .home-context-copy p, .home-connection-copy p, .home-about-copy p { margin: 0; }
 .home-context-emphasis { color: var(--dark-900); font-weight: 700; }
 .home-connection-section {
@@ -15701,7 +15697,7 @@ p.redesign-package-price {
 }
 .home-connection-copy { display: grid; gap: 1.1rem; }
 .home-connection-copy h2 { color: #fff; margin: 0; }
-.home-connection-copy > p:not(.eyebrow) { color: rgba(255,255,255,.78); line-height: 1.7; }
+.home-connection-copy > p:not(.eyebrow) { color: rgba(255,255,255,.78); line-height: var(--leading-body); }
 .home-connection-copy .eyebrow { color: var(--accent-300); margin: 0; }
 .home-connection-note { font-weight: 600; }
 .home-connection-visual {
@@ -15710,31 +15706,31 @@ p.redesign-package-price {
   background: rgba(255,255,255,.045);
 }
 .home-journey-step { display: grid; width: 100%; gap: .3rem; padding: 1.1rem 1.25rem; border: 1px solid rgba(255,255,255,.14); border-radius: .85rem; background: rgba(255,255,255,.06); }
-.home-journey-step span { color: var(--accent-300); font-size: .75rem; font-weight: 700; letter-spacing: .12em; }
-.home-journey-step strong { color: #fff; font-size: 1.15rem; }
-.home-journey-step small { color: rgba(255,255,255,.68); font-size: .9rem; }
+.home-journey-step span { color: var(--accent-300); font-size: var(--text-xs); font-weight: 700; letter-spacing: .12em; }
+.home-journey-step strong { color: #fff; font-size: var(--text-body-lg); }
+.home-journey-step small { color: rgba(255,255,255,.68); font-size: var(--text-body-sm); }
 .home-journey-arrow { padding: .35rem 0; color: var(--accent-300); font-size: 1.4rem; }
 .home-process-section { background: var(--bg-base); }
 .home-process-layout { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); column-gap: clamp(2rem, 6vw, 5rem); align-items: start; }
 .home-process-layout > .section-header { grid-row: span 2; }
-.home-process-intro { color: var(--ink-700); line-height: 1.7; }
+.home-process-intro { color: var(--ink-700); font-size: var(--text-body); line-height: var(--leading-body); }
 .home-process-intro p { margin: 0 0 .8rem; }
 .home-process-list { display: grid; gap: 0; margin: 1.5rem 0 0; padding: 0; list-style: none; }
 .home-process-list li { display: grid; grid-template-columns: 3rem minmax(0,1fr); gap: 1rem; padding: 1.25rem 0; border-top: 1px solid var(--border-subtle); }
 .home-process-number { color: var(--accent-600); font-weight: 800; letter-spacing: .08em; }
-.home-process-list h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
-.home-process-list p { margin: 0; color: var(--ink-700); line-height: 1.6; }
+.home-process-list h3 { margin: 0 0 .35rem; /* Tamanho vem do h3 canônico (bloco !important no fim do arquivo). */ }
+.home-process-list p { margin: 0; color: var(--ink-700); line-height: var(--leading-body); }
 .home-about-section { background: var(--bg-elevated); }
 .home-about-layout { display: grid; grid-template-columns: minmax(260px, .75fr) minmax(0, 1.25fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .home-about-image { overflow: hidden; border-radius: var(--radius-lg); background: var(--bg-base); }
 .home-about-image img { display: block; width: 100%; height: 100%; max-height: 540px; object-fit: cover; object-position: center top; }
-.home-about-copy { display: grid; gap: 1rem; color: var(--ink-700); line-height: 1.7; }
+.home-about-copy { display: grid; gap: 1rem; color: var(--ink-700); font-size: var(--text-body); line-height: var(--leading-body); }
 .home-about-copy h2 { color: var(--dark-900); margin: 0; }
 .home-about-copy .eyebrow { margin: 0; }
 .home-about-link { margin-top: .5rem; }
 .home-testimonials-section .section-header { max-width: 48rem; }
 .home-testimonials-section .testimonials-proof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.home-cta-note { margin: 0; color: color-mix(in oklab, var(--fg), transparent 30%); line-height: 1.65; }
+.home-cta-note { margin: 0; color: color-mix(in oklab, var(--fg), transparent 30%); line-height: var(--leading-body); }
 
 /* Canonical heading roles: adjust the tokens above to change titles site-wide. */
 #root :is(h1, .h1),
@@ -15791,8 +15787,6 @@ p.redesign-package-price {
   .home-connection-cta {
     width: 100%;
     min-height: 44px;
-    white-space: normal;
-    line-height: 1.35;
   }
 }
 @media (max-width: 600px) {
