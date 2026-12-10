@@ -55,7 +55,7 @@ export default function ClaroDiagnosticForm() {
           <h2 id="diagnostico-claro-title">Solicite o diagnóstico do seu site.</h2>
           <p>
             Estas informações formam o ponto de partida da análise. Preencha os
-            dados ao lado para que eu possa entender o contexto e o objetivo do
+            dados a seguir para que eu possa entender o contexto e o objetivo do
             seu projeto.
           </p>
           <div className="claro-diagnostic-note">
