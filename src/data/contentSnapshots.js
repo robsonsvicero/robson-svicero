@@ -1,5 +1,5 @@
 export const contentSnapshots = {
-  "generatedAt": "2026-12-10T13:46:28.034Z",
+  "generatedAt": "2026-12-10T16:52:31.877Z",
   "blogPosts": [
     {
       "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/posts/quanto-custa-um-plano-mensal-de-seo-e-o-que-esta-incluso/image-2026-12-10T00-32-07-646Z.webp",
@@ -130,7 +130,7 @@ export const contentSnapshots = {
       "excerpt": "Sua empresa tem boas avaliações no Google, mas não as aproveita no site? Veja como integrar reputação, Google e presença digital para gerar confiança.",
       "category": "Raio X",
       "publishedAt": "2026-09-17T20:56:00+00:00",
-      "viewsCount": 26,
+      "viewsCount": 27,
       "readingTime": "8 minutos"
     },
     {
