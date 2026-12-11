@@ -1,6 +1,6 @@
 import express from "express";
 import { readFile } from "node:fs/promises";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { exec } from "node:child_process";
 import { promisify } from "node:util";
@@ -240,15 +240,27 @@ app.get("/health", (_req, res) => {
   res.status(200).json({ ok: true, status: "healthy" });
 });
 
-// "/blog" sem barra final: o express.static redireciona diretórios com um
-// 301 cujo corpo é só "Redirecting to /blog/" — em produção esse
-// redirecionamento fica travado nessa tela em branco em vez de completar.
-// Servir a listagem pré-renderizada diretamente evita o redirecionamento;
-// se o arquivo não existir (build sem o blog gerado), cai para o SPA.
-app.get("/blog", (_req, res) => {
-  res.sendFile(path.join(distPath, "blog", "index.html"), (err) => {
-    if (err) res.sendFile(path.join(distPath, "index.html"));
-  });
+// Páginas pré-renderizadas sem barra final: o express.static redireciona
+// diretórios com um 301 cujo corpo é só "Redirecting to /sobre/" — em
+// produção esse redirecionamento fica travado nessa tela em branco em vez
+// de completar (aconteceu com /blog e com /sobre). Servir o index.html
+// pré-renderizado diretamente evita o redirecionamento e preserva o HTML
+// com meta/OG de cada página; se o arquivo não existir, a requisição segue
+// para o express.static e para o fallback da SPA. Não usar `redirect: false`
+// no express.static: nesse caso a requisição cairia na SPA e perderia o
+// HTML pré-renderizado.
+app.use((req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+
+  const pathname = req.path;
+  if (pathname === "/" || pathname.endsWith("/")) return next();
+  if (/\.[a-zA-Z0-9]+$/.test(pathname)) return next();
+
+  const candidate = path.resolve(distPath, `.${pathname}`, "index.html");
+  if (!candidate.startsWith(distPath + path.sep)) return next();
+  if (!existsSync(candidate)) return next();
+
+  return res.sendFile(candidate);
 });
 
 app.use(
