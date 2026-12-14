@@ -5,6 +5,7 @@ import SEO from "../../components/seo/SEO.jsx";
 import Button from "../../components/ui/Button/Button.jsx";
 import Card from "../../components/ui/Card/Card.jsx";
 import Faq from "../../sections/Faq/Faq.jsx";
+import BinhoDemo from "../../components/BinhoDemo/BinhoDemo.jsx";
 import CTA from "../../components/CTA/CTA.jsx";
 import {
   MessageCircle,
@@ -406,6 +407,30 @@ export default function AutomationService() {
                 <p>Se precisar de capacidade extra, o adicional é alinhado e contratado antecipadamente, sem cobrança surpresa.</p>
               </Card>
             </div>
+          </div>
+        </ScrollReveal>
+
+        <ScrollReveal as="section" className="section landing-includes-section" id="demonstracao" aria-labelledby="automation-demo-title">
+          <div className="container binho-demo-layout">
+            <div className="binho-demo-copy">
+              <SectionHeader
+                label="Demonstração"
+                title="Teste aqui como funciona"
+                id="automation-demo-title"
+                align="left"
+                style={{ marginBottom: 0 }}
+              />
+              <p>
+                Este é o Binho, o atendente virtual do Robson. Converse com ele como seus clientes conversariam com a automação do seu negócio: veja o menu, peça o diagnóstico gratuito e sinta como a qualificação organiza o primeiro contato.
+              </p>
+              <p className="binho-demo-aviso">
+                É uma demonstração com roteiro, aqui mesmo na página: nenhum dado é coletado ou enviado. Na automação de verdade, a conversa acontece no WhatsApp do seu negócio, com inteligência artificial nas perguntas livres e passagem para uma pessoa quando precisa.
+              </p>
+              <Button href={whatsappLink("Olá! Testei a demonstração do Binho no site e quero conversar sobre automação para o meu negócio.")} target="_blank" rel="noreferrer noopener" variant="whatsapp">
+                Falar com o Robson no WhatsApp
+              </Button>
+            </div>
+            <BinhoDemo />
           </div>
         </ScrollReveal>
 

@@ -8,6 +8,7 @@ export const routes = {
   landingPageService: "/servicos/landing-page",
   redesignService: "/servicos/redesign",
   automationService: "/servicos/automacao-ia",
+  automationDemo: "/servicos/automacao-ia#demonstracao",
   cases: "/cases",
   blog: "/blog",
   contact: "/contato",
