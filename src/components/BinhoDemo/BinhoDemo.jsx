@@ -103,7 +103,7 @@ export default function BinhoDemo() {
   return (
     <div className="binho-demo">
       <div className="binho-demo-cabecalho">
-        <span className="binho-demo-avatar" aria-hidden="true">🦊</span>
+        <img className="binho-demo-avatar" src="/assets/images/binho-avatar.svg" alt="" width="40" height="40" />
         <div className="binho-demo-identidade">
           <strong>Binho</strong>
           <span>Atendente virtual do Robson Svicero</span>
