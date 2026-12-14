@@ -34,7 +34,7 @@ export default function Services() {
       </div>
       <ScrollReveal>
         <div className="home-binho-callout">
-          <span className="home-binho-callout-icone" aria-hidden="true">🦊</span>
+          <img className="home-binho-callout-icone" src="/assets/images/binho-avatar.svg" alt="" width="56" height="56" loading="lazy" />
           <div className="home-binho-callout-texto">
             <h3>Conheça o Binho, meu atendente virtual</h3>
             <p>Em vez de só ler sobre automação, converse com uma: teste a demonstração e veja como seus clientes seriam atendidos.</p>

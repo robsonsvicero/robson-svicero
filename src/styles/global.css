@@ -15829,14 +15829,11 @@ p.redesign-package-price {
   color: #fff;
 }
 .binho-demo-avatar {
-  display: grid;
-  place-items: center;
   width: 2.5rem;
   height: 2.5rem;
   flex: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, .12);
-  font-size: 1.25rem;
+  object-fit: cover;
 }
 .binho-demo-identidade { display: grid; line-height: 1.25; min-width: 0; }
 .binho-demo-identidade strong { font-family: var(--font-heading); }
@@ -15991,14 +15988,11 @@ p.redesign-package-price {
   background: var(--accent-50);
 }
 .home-binho-callout-icone {
-  display: grid;
-  place-items: center;
   width: 3.5rem;
   height: 3.5rem;
   flex: none;
-  border-radius: 1rem;
-  background: #fff;
-  font-size: 1.6rem;
+  border-radius: 50%;
+  object-fit: cover;
 }
 .home-binho-callout-texto { display: grid; gap: .3rem; margin-right: auto; }
 .home-binho-callout-texto h3 { margin: 0; }
