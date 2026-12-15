@@ -427,7 +427,7 @@ export default function AutomationService() {
                 É uma demonstração aqui mesmo na página: o menu e a qualificação seguem um roteiro, e as perguntas livres são respondidas pela inteligência artificial do Binho, com um limite por conversa. Não envie dados pessoais ou sensíveis — nada aqui é guardado. Na automação de verdade, a conversa acontece no WhatsApp do seu negócio, com passagem para uma pessoa quando precisa.
               </p>
               <Button href={whatsappLink("Olá! Testei a demonstração do Binho no site e quero conversar sobre automação para o meu negócio.")} target="_blank" rel="noreferrer noopener" variant="whatsapp">
-                Falar com o Robson no WhatsApp
+                Falar no WhatsApp
               </Button>
             </div>
             <BinhoDemo />
@@ -453,12 +453,12 @@ export default function AutomationService() {
           lead: "Conte como sua empresa recebe mensagens hoje e vamos entender onde uma automação inteligente pode ajudar.",
           bandClass: "landing-page-cta-light",
           primaryAction: {
-            label: "Quero conversar sobre automação no WhatsApp",
+            label: "Conversar sobre automação",
             href: whatsappLink("Olá! Quero conversar sobre automação com IA para o WhatsApp da minha empresa."),
             newTab: true,
           },
           secondaryAction: {
-            label: "Conheça as soluções para sites",
+            label: "Ver soluções para sites",
             to: routes.siteCreation,
           },
         }} />
