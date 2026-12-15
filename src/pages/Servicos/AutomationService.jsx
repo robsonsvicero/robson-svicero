@@ -424,7 +424,7 @@ export default function AutomationService() {
                 Este é o Binho, o atendente virtual do Robson. Converse com ele como seus clientes conversariam com a automação do seu negócio: veja o menu, peça o diagnóstico gratuito e sinta como a qualificação organiza o primeiro contato.
               </p>
               <p className="binho-demo-aviso">
-                É uma demonstração com roteiro, aqui mesmo na página: nenhum dado é coletado ou enviado. Na automação de verdade, a conversa acontece no WhatsApp do seu negócio, com inteligência artificial nas perguntas livres e passagem para uma pessoa quando precisa.
+                É uma demonstração aqui mesmo na página: o menu e a qualificação seguem um roteiro, e as perguntas livres são respondidas pela inteligência artificial do Binho, com um limite por conversa. Não envie dados pessoais ou sensíveis — nada aqui é guardado. Na automação de verdade, a conversa acontece no WhatsApp do seu negócio, com passagem para uma pessoa quando precisa.
               </p>
               <Button href={whatsappLink("Olá! Testei a demonstração do Binho no site e quero conversar sobre automação para o meu negócio.")} target="_blank" rel="noreferrer noopener" variant="whatsapp">
                 Falar com o Robson no WhatsApp

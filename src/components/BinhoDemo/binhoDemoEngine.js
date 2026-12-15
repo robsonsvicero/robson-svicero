@@ -1,18 +1,14 @@
 /**
  * Engine da demonstração do Binho no site.
  *
- * Hoje ela roda 100% no navegador, com o mesmo roteiro por regras da
- * automação real no WhatsApp (menu 1–5, respostas prontas, preço sem
- * valores, humano, qualificação Q1–Q5 com memória e escapes). Não chama
- * nenhuma API e não consome cota de IA — o texto livre fora do roteiro
- * recebe uma resposta honesta de demonstração, sem fingir inteligência
- * artificial.
- *
- * Quando houver VPS 24/7, a troca é localizada: substituir `responderDemo`
- * por uma chamada ao endpoint do n8n (via ponte no servidor do site, com
- * tetos de cota por sessão/dia e chave separada), mantendo a mesma
- * interface — mensagem + estado entram, resposta + novo estado saem.
- * A janela (BinhoDemo.jsx) não precisa mudar.
+ * O roteiro por regras da automação real no WhatsApp (menu 1–5,
+ * respostas prontas, preço sem valores, humano, qualificação Q1–Q5 com
+ * memória e escapes) roda 100% no navegador, sem custo. Só o texto
+ * livre fora do roteiro sai daqui marcado com `precisaIA: true`: a
+ * janela chama a rota /api/binho-demo do servidor do site, que responde
+ * com a IA e o prompt fechado do Binho, com tetos de cota por
+ * sessão/IP/dia. Se a rota falhar ou o teto bater, vale a resposta
+ * honesta de demonstração que esta engine já devolve.
  *
  * Textos: mesmos da automação real (voz do Binho, Robson em terceira
  * pessoa), com duas adaptações para a janela do site:
@@ -88,9 +84,12 @@ Para falar com ele de verdade, use o botão de WhatsApp ao lado desta conversa �
 
   semConfirmacao: `Sem problema! Digite *menu* para ver as opções ou me diga como posso ajudar.`,
 
-  // Texto livre fora do roteiro: honesto sobre ser demonstração por
-  // regras, sem fingir IA. Na automação real, quem responde é a IA.
-  textoLivre: `Boa pergunta! Nesta demonstração eu sigo um roteiro, então não consigo responder perguntas livres — na automação de verdade, é a inteligência artificial que cuida dessa parte, com as regras do negócio.
+  // Texto livre fora do roteiro: quem responde é a IA, via servidor.
+  // Este texto é o reserva honesto para quando a IA está indisponível
+  // ou o teto de perguntas livres da demonstração foi atingido.
+  textoLivre: `Boa pergunta! Nesta demonstração, as perguntas livres têm um limite — e o meu por aqui já foi atingido ou a IA está descansando agora.
+
+Na automação de verdade, é a inteligência artificial que cuida dessa parte, com as regras do negócio, sem esse teto de demonstração.
 
 Aqui você pode testar o menu e a qualificação. ${MENU_OPCOES}
 
@@ -204,7 +203,9 @@ export function responderDemo(estado, textoOriginal) {
   if (limpo === "cancelar") return irParaMenu(RESPOSTAS.cancelado);
   if (TERMOS_PRECO.some((t) => limpo.includes(t))) return irParaMenu(RESPOSTAS.preco);
 
-  return irParaMenu(RESPOSTAS.textoLivre);
+  // Fora do roteiro: a janela tenta a IA no servidor; `resposta` é o
+  // reserva honesto se ela não responder.
+  return { ...irParaMenu(RESPOSTAS.textoLivre), precisaIA: true };
 }
 
 /** Botões rápidos coerentes com a etapa atual da conversa. */
