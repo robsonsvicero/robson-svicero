@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Section from "../../components/ui/Section/Section.jsx";
 import ScrollReveal from "../../components/ScrollReveal.jsx";
 import SectionHeader from "../../components/ui/SectionHeader/SectionHeader.jsx";
+import Button from "../../components/ui/Button/Button.jsx";
 import { routes } from "../../content/siteContent.js";
 
 const solutions = [
@@ -31,6 +32,16 @@ export default function Services() {
           );
         })}
       </div>
+      <ScrollReveal>
+        <div className="home-binho-callout">
+          <img className="home-binho-callout-icone" src="/assets/images/binho-acenando.svg" alt="" width="72" height="72" loading="lazy" />
+          <div className="home-binho-callout-texto">
+            <h3>Conheça o Binho, meu atendente virtual</h3>
+            <p>Em vez de só ler sobre automação, converse com uma: teste a demonstração e veja como seus clientes seriam atendidos.</p>
+          </div>
+          <Button to={routes.automationDemo}>Testar a demonstração</Button>
+        </div>
+      </ScrollReveal>
     </Section>
   );
 }

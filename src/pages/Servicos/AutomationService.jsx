@@ -5,6 +5,7 @@ import SEO from "../../components/seo/SEO.jsx";
 import Button from "../../components/ui/Button/Button.jsx";
 import Card from "../../components/ui/Card/Card.jsx";
 import Faq from "../../sections/Faq/Faq.jsx";
+import BinhoDemo from "../../components/BinhoDemo/BinhoDemo.jsx";
 import CTA from "../../components/CTA/CTA.jsx";
 import {
   MessageCircle,
@@ -409,6 +410,30 @@ export default function AutomationService() {
           </div>
         </ScrollReveal>
 
+        <ScrollReveal as="section" className="section landing-includes-section" id="demonstracao" aria-labelledby="automation-demo-title">
+          <div className="container binho-demo-layout">
+            <div className="binho-demo-copy">
+              <SectionHeader
+                label="Demonstração"
+                title="Teste aqui como funciona"
+                id="automation-demo-title"
+                align="left"
+                style={{ marginBottom: 0 }}
+              />
+              <p>
+                Este é o Binho, o atendente virtual do Robson. Converse com ele como seus clientes conversariam com a automação do seu negócio: veja o menu, peça o diagnóstico gratuito e sinta como a qualificação organiza o primeiro contato.
+              </p>
+              <p className="binho-demo-aviso">
+                É uma demonstração aqui mesmo na página: o menu e a qualificação seguem um roteiro, e as perguntas livres são respondidas pela inteligência artificial do Binho, com um limite por conversa. Não envie dados pessoais ou sensíveis — nada aqui é guardado. Na automação de verdade, a conversa acontece no WhatsApp do seu negócio, com passagem para uma pessoa quando precisa.
+              </p>
+              <Button href={whatsappLink("Olá! Testei a demonstração do Binho no site e quero conversar sobre automação para o meu negócio.")} target="_blank" rel="noreferrer noopener" variant="whatsapp">
+                Falar no WhatsApp
+              </Button>
+            </div>
+            <BinhoDemo />
+          </div>
+        </ScrollReveal>
+
         <ScrollReveal>
           <Faq
             content={{
@@ -428,12 +453,12 @@ export default function AutomationService() {
           lead: "Conte como sua empresa recebe mensagens hoje e vamos entender onde uma automação inteligente pode ajudar.",
           bandClass: "landing-page-cta-light",
           primaryAction: {
-            label: "Quero conversar sobre automação no WhatsApp",
+            label: "Conversar sobre automação",
             href: whatsappLink("Olá! Quero conversar sobre automação com IA para o WhatsApp da minha empresa."),
             newTab: true,
           },
           secondaryAction: {
-            label: "Conheça as soluções para sites",
+            label: "Ver soluções para sites",
             to: routes.siteCreation,
           },
         }} />
