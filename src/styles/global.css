@@ -15828,11 +15828,17 @@ p.redesign-package-price {
 }
 .binho-demo-cabecalho {
   display: flex;
-  align-items: center;
-  gap: .75rem;
+  flex-direction: column;
+  gap: .45rem;
   padding: .85rem 1rem;
   background: var(--dark-900);
   color: #fff;
+}
+.binho-demo-cabecalho-linha {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-width: 0;
 }
 .binho-demo-avatar {
   width: 2.5rem;
@@ -15845,7 +15851,7 @@ p.redesign-package-price {
 .binho-demo-identidade strong { font-family: var(--font-heading); }
 .binho-demo-identidade span { font-size: .8rem; color: rgba(255, 255, 255, .75); }
 .binho-demo-selo {
-  margin-left: auto;
+  align-self: flex-end;
   flex: none;
   padding: .2rem .55rem;
   border: 1px solid rgba(255, 255, 255, .35);
