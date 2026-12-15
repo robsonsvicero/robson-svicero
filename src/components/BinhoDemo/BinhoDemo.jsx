@@ -140,21 +140,23 @@ export default function BinhoDemo() {
   return (
     <div className="binho-demo">
       <div className="binho-demo-cabecalho">
-        <img className="binho-demo-avatar" src="/assets/images/binho-avatar.svg" alt="" width="40" height="40" />
-        <div className="binho-demo-identidade">
-          <strong>Binho</strong>
-          <span>Atendente virtual do Robson Svicero</span>
-        </div>
         <span className="binho-demo-selo">Demonstração</span>
-        <button
+        <div className="binho-demo-cabecalho-linha">
+          <img className="binho-demo-avatar" src="/assets/images/binho-avatar.svg" alt="" width="40" height="40" />
+          <div className="binho-demo-identidade">
+            <strong>Binho</strong>
+            <span>Atendente virtual do Robson</span>
+          </div>
+          <button
           type="button"
           className="binho-demo-recomecar"
           onClick={recomeçar}
           aria-label="Recomeçar a demonstração"
           title="Recomeçar a demonstração"
         >
-          <RotateCcw size={16} aria-hidden="true" />
-        </button>
+            <RotateCcw size={16} aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       <div

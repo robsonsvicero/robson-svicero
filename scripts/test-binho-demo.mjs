@@ -70,13 +70,15 @@ async function postar(url, corpo, headers = {}) {
     chamadas += 1;
     const corpo = JSON.parse(opcoes.body);
     assert.equal(corpo.model, "openai/gpt-oss-120b");
-    assert.ok(corpo.max_tokens <= 220);
+    assert.equal(corpo.max_completion_tokens, 500);
+    assert.equal(corpo.reasoning_effort, "low");
+    assert.equal(corpo.include_reasoning, false);
     assert.match(corpo.messages[0].content, /Você é o Binho/);
     return {
       ok: true,
       status: 200,
       json: async () => ({
-        choices: [{ message: { content: "Atendo sim! Digite *3* para o diagnóstico gratuito." } }],
+        choices: [{ finish_reason: "stop", message: { content: "Atendo sim! Digite *3* para o diagnóstico gratuito." } }],
       }),
     };
   };
@@ -142,6 +144,61 @@ async function postar(url, corpo, headers = {}) {
   });
   const r = await postar(url, { sessao: "sessao-falha-1", texto: "oi?" });
   assert.equal(r.status, 502);
+  assert.equal(r.dados.motivo, "indisponivel");
+  servidor.close();
+}
+
+// Resposta truncada (finish_reason length): repete com mais orçamento e
+// entrega a resposta completa; se truncar de novo, cai no indisponível
+// honesto em vez de entregar frase cortada.
+{
+  let chamadas = 0;
+  const fetchMock = async (_url, opcoes) => {
+    chamadas += 1;
+    const corpo = JSON.parse(opcoes.body);
+    if (chamadas === 1) {
+      assert.equal(corpo.max_completion_tokens, 500);
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          choices: [{ finish_reason: "length", message: { content: "Com um site bem estruturado e a automação certa," } }],
+        }),
+      };
+    }
+    assert.equal(corpo.max_completion_tokens, 900, "repetição usa orçamento maior");
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({
+        choices: [{ finish_reason: "stop", message: { content: "Atendo sim, clínica de fisioterapia é bem o perfil. Digite *3* para o diagnóstico gratuito." } }],
+      }),
+    };
+  };
+  const { servidor, url } = await subirServidor({
+    env: { GROQ_API_KEY: "chave-de-teste" },
+    fetchImpl: fetchMock,
+  });
+  const r = await postar(url, { sessao: "sessao-trunc-1", texto: "vocês atendem clínica de fisioterapia?" });
+  assert.equal(r.status, 200);
+  assert.match(r.dados.resposta, /diagnóstico gratuito\.$/);
+  assert.equal(chamadas, 2, "truncou uma vez, repetiu uma vez");
+  servidor.close();
+}
+{
+  const fetchMock = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({
+      choices: [{ finish_reason: "length", message: { content: "frase cortada no meio," } }],
+    }),
+  });
+  const { servidor, url } = await subirServidor({
+    env: { GROQ_API_KEY: "chave-de-teste" },
+    fetchImpl: fetchMock,
+  });
+  const r = await postar(url, { sessao: "sessao-trunc-2", texto: "pergunta longa?" });
+  assert.equal(r.status, 502, "truncamento repetido não entrega frase cortada");
   assert.equal(r.dados.motivo, "indisponivel");
   servidor.close();
 }
