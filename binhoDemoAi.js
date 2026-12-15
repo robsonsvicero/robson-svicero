@@ -11,7 +11,8 @@
  * - 5 perguntas livres por sessão da janela;
  * - 15 perguntas livres por IP por dia;
  * - teto diário global configurável (BINHO_DEMO_LIMITE_DIA, padrão 100);
- * - pergunta de no máximo 300 caracteres e resposta com max_tokens baixo.
+ * - pergunta de no máximo 300 caracteres e resposta curta (prompt limita
+ *   a 3 frases; o orçamento de tokens cobre raciocínio + resposta).
  * Ao bater qualquer teto, ou sem GROQ_API_KEY configurada, a rota
  * responde de forma graciosa e a janela volta ao roteiro por regras.
  *
@@ -25,7 +26,14 @@ export const LIMITE_DIA_PADRAO = 100;
 export const TAMANHO_MAXIMO_PERGUNTA = 300;
 
 const MODELO_PADRAO = "openai/gpt-oss-120b";
-const MAX_TOKENS_RESPOSTA = 220;
+// O gpt-oss-120b é modelo de raciocínio: os tokens de raciocínio saem do
+// mesmo orçamento da resposta visível. Com 220 e esforço padrão (medium),
+// a resposta truncava no meio da frase (visto ao vivo em 15/12/2026).
+// Correção: reasoning_effort "low" (suportado pelo modelo na Groq) e
+// orçamento de 500 — folga para raciocínio curto + até 3 frases. Custo
+// segue limitado pelas travas acima: no pior caso, 100 perguntas/dia.
+const MAX_TOKENS_RESPOSTA = 500;
+const MAX_TOKENS_REPETICAO = 900; // só se a 1ª resposta truncar (finish_reason length)
 const TIMEOUT_MS = 10000;
 
 // Prompt fechado do Binho (mesmo da automação real no WhatsApp),
@@ -55,7 +63,7 @@ Regras que você nunca quebra:
 
 Como responder:
 - Em português brasileiro, tom acolhedor e direto, como uma conversa de WhatsApp.
-- Curto: no máximo 3 parágrafos breves. Uma ideia por parágrafo.
+- Curto: no máximo 3 frases curtas no total. Sempre termine a última frase por completo — nunca pare no meio de uma frase. Se o assunto for grande, resuma em vez de alongar.
 - Negrito do WhatsApp usa um asterisco só, assim: *texto*. Não use títulos, tabelas nem listas longas.
 - Responda à pergunta que a pessoa fez antes de convidar para o próximo passo. Não empurre o diagnóstico em toda resposta se ela só fez uma dúvida simples.
 - Termine, quando fizer sentido, com exatamente um próximo passo, escolhido por você conforme o assunto: digitar 3 (diagnóstico gratuito), digitar menu (voltar às opções) ou usar o botão de WhatsApp ao lado da conversa (falar com o Robson). Nunca liste duas opções no fim da resposta — um convite só, o mais relevante para o que a pessoa perguntou.`;
@@ -146,12 +154,11 @@ export function criarHandlerBinhoDemo({ env = process.env, fetchImpl = fetch, si
     porIp.set(ip, usadasIp + 1);
     totalDia += 1;
 
-    try {
+    async function chamarGroq(maxTokens) {
       const controlador = new AbortController();
       const temporizador = setTimeout(() => controlador.abort(), TIMEOUT_MS);
-      let respostaGroq;
       try {
-        respostaGroq = await fetchImpl("https://api.groq.com/openai/v1/chat/completions", {
+        const respostaGroq = await fetchImpl("https://api.groq.com/openai/v1/chat/completions", {
           method: "POST",
           headers: {
             Authorization: `Bearer ${chave}`,
@@ -160,7 +167,9 @@ export function criarHandlerBinhoDemo({ env = process.env, fetchImpl = fetch, si
           body: JSON.stringify({
             model: String(env.GROQ_MODEL || MODELO_PADRAO),
             temperature: 0.3,
-            max_tokens: MAX_TOKENS_RESPOSTA,
+            max_completion_tokens: maxTokens,
+            reasoning_effort: "low",
+            include_reasoning: false,
             messages: [
               { role: "system", content: PROMPT_SISTEMA },
               { role: "user", content: texto },
@@ -168,15 +177,24 @@ export function criarHandlerBinhoDemo({ env = process.env, fetchImpl = fetch, si
           }),
           signal: controlador.signal,
         });
+        if (!respostaGroq.ok) throw new Error(`Groq respondeu ${respostaGroq.status}`);
+        const dados = await respostaGroq.json();
+        return {
+          textoResposta: String(dados?.choices?.[0]?.message?.content || "").trim(),
+          truncou: dados?.choices?.[0]?.finish_reason === "length",
+        };
       } finally {
         clearTimeout(temporizador);
       }
+    }
 
-      if (!respostaGroq.ok) throw new Error(`Groq respondeu ${respostaGroq.status}`);
-
-      const dados = await respostaGroq.json();
-      const resposta = String(dados?.choices?.[0]?.message?.content || "").trim();
-      if (!resposta) throw new Error("Groq respondeu sem texto");
+    try {
+      let { textoResposta: resposta, truncou } = await chamarGroq(MAX_TOKENS_RESPOSTA);
+      if (truncou) {
+        // Nunca entregar frase cortada: repete uma vez com mais orçamento.
+        ({ textoResposta: resposta, truncou } = await chamarGroq(MAX_TOKENS_REPETICAO));
+      }
+      if (truncou || !resposta) throw new Error("Groq respondeu truncado ou sem texto");
 
       return res.status(200).json({
         ok: true,
