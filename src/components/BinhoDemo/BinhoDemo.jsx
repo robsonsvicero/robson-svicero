@@ -10,17 +10,45 @@ import {
 /**
  * Janela de conversa emulada do Binho (demonstração).
  *
- * A conversa roda no navegador pela engine de regras
- * (binhoDemoEngine.js) — sem API, sem cota de IA e sem coletar dado
- * nenhum: o estado vive só neste componente e some ao sair da página.
- * Quando houver VPS, a engine local é trocada pelo endpoint do n8n
- * mantendo a mesma interface; esta janela não muda.
+ * Menu, respostas prontas e qualificação rodam no navegador pela engine
+ * de regras (binhoDemoEngine.js), sem custo. Só a pergunta livre fora do
+ * roteiro vai ao servidor do site (/api/binho-demo), que responde com a
+ * IA e o prompt fechado do Binho, com tetos de cota. Se a rota falhar ou
+ * o teto bater, vale a resposta honesta da engine. O estado da conversa
+ * vive só neste componente e some ao sair da página.
  */
 
 // Teto de mensagens por sessão, coerente com a especificação da janela
 // pública: ao atingir, a demonstração encerra com convite ao WhatsApp.
 const LIMITE_MENSAGENS = 30;
 const TAMANHO_MAXIMO = 300;
+// Mesmo teto do servidor: perguntas livres com IA por sessão.
+const LIMITE_PERGUNTAS_IA = 5;
+
+function novoIdSessao() {
+  if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+  return `sessao-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
+async function perguntarIA(sessao, texto) {
+  const controlador = new AbortController();
+  const temporizador = window.setTimeout(() => controlador.abort(), 15000);
+  try {
+    const respostaHttp = await fetch("/api/binho-demo", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sessao, texto }),
+      signal: controlador.signal,
+    });
+    if (!respostaHttp.ok) return null;
+    const dados = await respostaHttp.json();
+    return dados?.ok && dados.resposta ? String(dados.resposta) : null;
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(temporizador);
+  }
+}
 
 const MENSAGEM_LIMITE =
   "Nossa conversa de demonstração chegou ao limite por aqui. 🙂 Para continuar de verdade — e com o Robson do outro lado — use o botão de WhatsApp ao lado da conversa. Ou recomece a demonstração pelo botão acima da janela.";
@@ -53,6 +81,9 @@ export default function BinhoDemo() {
   const [rascunho, setRascunho] = useState("");
   const [digitando, setDigitando] = useState(false);
   const [enviadas, setEnviadas] = useState(0);
+  const [perguntasIA, setPerguntasIA] = useState(0);
+  const sessaoRef = useRef(null);
+  if (!sessaoRef.current) sessaoRef.current = novoIdSessao();
   const logRef = useRef(null);
   const timeoutRef = useRef(null);
 
@@ -75,11 +106,17 @@ export default function BinhoDemo() {
     setRascunho("");
     setDigitando(true);
 
-    const { resposta, estado: novoEstado } = responderDemo(estado, texto);
-    const textoFinal = total >= LIMITE_MENSAGENS ? MENSAGEM_LIMITE : resposta;
+    const { resposta, estado: novoEstado, precisaIA } = responderDemo(estado, texto);
+    const usarIA = precisaIA && perguntasIA < LIMITE_PERGUNTAS_IA;
+    if (usarIA) setPerguntasIA(perguntasIA + 1);
 
     // Pausa curta para a conversa respirar como numa conversa real.
-    timeoutRef.current = window.setTimeout(() => {
+    // Na pergunta livre, a pausa é o tempo da IA responder no servidor;
+    // se ela não responder, entra a resposta honesta da engine.
+    timeoutRef.current = window.setTimeout(async () => {
+      const respostaIA = usarIA ? await perguntarIA(sessaoRef.current, texto) : null;
+      const textoFinal =
+        total >= LIMITE_MENSAGENS ? MENSAGEM_LIMITE : respostaIA || resposta;
       setEstado(novoEstado);
       setMensagens((atuais) => [...atuais, novaMensagem("binho", textoFinal)]);
       setDigitando(false);

@@ -6,6 +6,7 @@ import { exec } from "node:child_process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 import { createClient } from "@supabase/supabase-js";
+import { criarHandlerBinhoDemo } from "./binhoDemoAi.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -145,7 +146,10 @@ function createArticleHtml(indexHtml, post) {
 }
 
 app.disable("x-powered-by");
-app.use(express.json());
+// Atrás do proxy da Hostinger: req.ip precisa refletir o visitante para
+// o limite por IP da demonstração do Binho funcionar.
+app.set("trust proxy", 1);
+app.use(express.json({ limit: "2kb" }));
 
 app.post("/api/rebuild", async (req, res) => {
   const providedSecret = String(req.headers["x-rebuild-secret"] || "");
@@ -183,6 +187,14 @@ app.post("/api/rebuild", async (req, res) => {
     });
   }
 });
+
+// IA de texto livre da demonstração do Binho: a janela resolve o roteiro
+// no navegador e só a pergunta livre chega aqui. Sem GROQ_API_KEY no
+// ambiente, a rota responde indisponível e a janela segue só com regras.
+app.post(
+  "/api/binho-demo",
+  criarHandlerBinhoDemo({ env: process.env, siteUrl }),
+);
 
 // Entrega metadados atuais do Supabase para crawlers de compartilhamento,
 // sem depender de regenerar os HTMLs estáticos a cada novo artigo.
