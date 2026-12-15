@@ -13980,7 +13980,13 @@ p.redesign-package-price {
   }
 
   .cta-section-layout {
-    grid-template-columns: 1fr;
+    /* minmax(0, 1fr) pelo mesmo motivo da demonstração: botão nowrap
+       longo não pode alargar a coluna além da tela. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cta-section-copy {
+    min-width: 0;
   }
 
   .home-cta-layout {
@@ -15999,8 +16005,13 @@ p.redesign-package-price {
 .home-binho-callout-texto p { margin: 0; color: var(--ink-700); line-height: var(--leading-body, 1.6); }
 .home-binho-callout .button { flex: none; }
 @media (max-width: 900px) {
-  .binho-demo-layout { grid-template-columns: 1fr; }
-  .binho-demo-copy { justify-items: center; text-align: center; }
+  /* minmax(0, 1fr): sem isso, o botão com white-space: nowrap impõe a
+     largura mínima da coluna e o título/texto da demonstração estouram
+     a tela no mobile. */
+  .binho-demo-layout { grid-template-columns: minmax(0, 1fr); }
+  .binho-demo-copy { justify-items: center; text-align: center; min-width: 0; width: 100%; }
+  .binho-demo-copy > * { max-width: 100%; }
+  .binho-demo { min-width: 0; }
 }
 @media (max-width: 640px) {
   .binho-demo-log { height: 340px; padding: .85rem; }
