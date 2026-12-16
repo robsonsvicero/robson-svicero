@@ -6,6 +6,7 @@ import Button from "../../components/ui/Button/Button.jsx";
 import Card from "../../components/ui/Card/Card.jsx";
 import Faq from "../../sections/Faq/Faq.jsx";
 import BinhoDemo from "../../components/BinhoDemo/BinhoDemo.jsx";
+import AvaliacaoDemo from "../../components/AvaliacaoDemo/AvaliacaoDemo.jsx";
 import CTA from "../../components/CTA/CTA.jsx";
 import {
   MessageCircle,
@@ -431,6 +432,33 @@ export default function AutomationService() {
               </Button>
             </div>
             <BinhoDemo />
+          </div>
+        </ScrollReveal>
+
+        <ScrollReveal as="section" className="section landing-includes-section" id="avaliacao-google" aria-labelledby="automation-review-title">
+          <div className="container binho-demo-layout">
+            <div className="binho-demo-copy">
+              <SectionHeader
+                label="Depois do atendimento"
+                title="O pedido de avaliação também pode ser automático"
+                id="automation-review-title"
+                align="left"
+                style={{ marginBottom: 0 }}
+              />
+              <p>
+                Atendimento concluído, a automação envia uma mensagem no WhatsApp com o link direto para avaliar no Google — e, na mesma conversa, um caminho aberto para o cliente responder se algo não saiu como esperado.
+              </p>
+              <p>
+                O convite é o mesmo para todo cliente, sem filtro por nota. O pedido fica registrado para não repetir para o mesmo telefone, e quem não responde recebe um único lembrete alguns dias depois.
+              </p>
+              <p className="binho-demo-aviso">
+                Teste a simulação ao lado: nada é enviado, nada é guardado e o botão de avaliação não pede uma avaliação de verdade. Na automação real, a mensagem chega no WhatsApp do cliente, com o link do perfil do seu negócio.
+              </p>
+              <Button href={whatsappLink("Olá! Quero uma análise gratuita do meu atendimento e entender a automação de pedido de avaliação no Google.")} target="_blank" rel="noreferrer noopener" variant="whatsapp">
+                Analisar meu atendimento
+              </Button>
+            </div>
+            <AvaliacaoDemo />
           </div>
         </ScrollReveal>
 
