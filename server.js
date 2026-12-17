@@ -81,7 +81,8 @@ loadDotEnvFiles();
 
 const supabaseUrl = process.env.VITE_SUPABASE_URL;
 const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY;
-const siteUrl = (process.env.VITE_SITE_URL || "https://robsonsvicero.com.br").replace(/\/$/, "");
+const rawSiteUrl = (process.env.VITE_SITE_URL || "").trim().replace(/\/+$/, "");
+const siteUrl = rawSiteUrl.startsWith("http") ? rawSiteUrl : "https://robsonsvicero.com.br";
 const supabase =
   supabaseUrl && supabaseAnonKey
     ? createClient(supabaseUrl, supabaseAnonKey)
@@ -266,7 +267,30 @@ const legacyRedirects = new Map([
   ],
   ["/cases/powerbrain", "/cases/powerbrain-site-institucional"],
   ["/cases/case-reposicionar", "/cases/case-reposicionar-clinica-odontologica"],
+  // Case da marca aposentada Svicero Studio (decisão de 17/12/2026):
+  // sai da vitrine e do sitemap, URL conhecida aponta para a listagem.
+  ["/cases/svicero-studio", "/cases"],
 ]);
+
+// Em produção (17/12/2026) o header Location dos redirects do Node chega
+// vazio ao visitante, embora o corpo traga o destino certo: algo entre o
+// Node e o CDN da Hostinger apaga o header. O corpo HTML com meta refresh
+// e link canônico garante que navegador e buscador completem o caminho
+// mesmo se o Location for apagado de novo.
+function sendPermanentRedirect(res, destinationUrl) {
+  const safeUrl = escapeHtml(destinationUrl);
+  res
+    .status(301)
+    .set("Location", destinationUrl)
+    .type("html")
+    .send(
+      `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8" />` +
+        `<title>Redirecionando…</title>` +
+        `<link rel="canonical" href="${safeUrl}" />` +
+        `<meta http-equiv="refresh" content="0; url=${safeUrl}" />` +
+        `</head><body><p>Esta página mudou para <a href="${safeUrl}">${safeUrl}</a>.</p></body></html>`,
+    );
+}
 
 app.use((req, res, next) => {
   if (req.method !== "GET" && req.method !== "HEAD") return next();
@@ -276,7 +300,7 @@ app.use((req, res, next) => {
   if (destination) {
     const queryIndex = req.originalUrl.indexOf("?");
     const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : "";
-    return res.redirect(301, `${siteUrl}${destination}${query}`);
+    return sendPermanentRedirect(res, `${siteUrl}${destination}${query}`);
   }
 
   // Formato canônico sem barra final, igual ao sitemap e às canônicas:
@@ -289,7 +313,7 @@ app.use((req, res, next) => {
   ) {
     const queryIndex = req.originalUrl.indexOf("?");
     const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : "";
-    return res.redirect(301, `${siteUrl}${normalizedPath}${query}`);
+    return sendPermanentRedirect(res, `${siteUrl}${normalizedPath}${query}`);
   }
 
   return next();

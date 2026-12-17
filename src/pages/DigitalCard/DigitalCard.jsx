@@ -103,9 +103,9 @@ export default function DigitalCard() {
               height="800"
             />
             <h1 className="digital-card-title">Robson Svicero</h1>
-            <p className="digital-card-tagline">Desenvolvedor web | UX Designer</p>
+            <p className="digital-card-tagline">Especialista em presença digital</p>
             <p className="digital-card-copy">
-              Criação de site profissional para quem querem conquistar mais clientes.
+              Sites profissionais e automações inteligentes para pequenos negócios.
             </p>
 
             <div className="digital-card-links">

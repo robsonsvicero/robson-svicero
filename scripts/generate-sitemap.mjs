@@ -16,7 +16,7 @@ const STATIC_PAGES = [
   { path: "/cases", changefreq: "monthly", priority: "0.9" },
   { path: "/sobre", changefreq: "monthly", priority: "0.7" },
   { path: "/contato", changefreq: "monthly", priority: "0.7" },
-  { path: "/cartao", changefreq: "monthly", priority: "0.7" },
+  // /cartao é cartão de visitas digital (noindex): fora do sitemap.
   { path: "/privacidade", changefreq: "yearly", priority: "0.3" },
   { path: "/faq", changefreq: "monthly", priority: "0.6" },
 ];
@@ -300,7 +300,12 @@ async function run() {
   }
 
   posts = posts.filter((post) => post?.slug);
-  projects = projects.filter((project) => project?.slug);
+  // Case da marca aposentada Svicero Studio não volta ao sitemap,
+  // mesmo que o registro continue no Supabase como histórico.
+  const RETIRED_PROJECT_SLUGS = new Set(["svicero-studio"]);
+  projects = projects.filter(
+    (project) => project?.slug && !RETIRED_PROJECT_SLUGS.has(project.slug),
+  );
 
   const staticBlocks = buildStaticBlocks(siteOrigin, existingEntries);
   const projectBlocks = buildProjectBlocks(siteOrigin, projects, existingEntries);
