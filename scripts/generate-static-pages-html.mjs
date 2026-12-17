@@ -7,19 +7,81 @@ const DIST_PATH = path.join(PROJECT_ROOT, "dist");
 const INDEX_HTML_PATH = path.join(DIST_PATH, "index.html");
 const HOME_SCHEMA_PATH = path.join(PROJECT_ROOT, "src", "data", "home-schema.jsonld");
 
-const CANONICAL_PATHS = [
-  "/",
-  "/criacao-de-sites",
-  "/criacao-de-sites-sao-paulo",
-  "/servicos/landing-page",
-  "/servicos/redesign",
-  "/servicos/automacao-ia",
-  "/cases",
-  "/sobre",
-  "/contato",
-  "/cartao",
-  "/privacidade",
-  "/faq",
+// Título e descrição de cada rota no HTML inicial, iguais aos do
+// componente SEO da página. Sem isso, o HTML pré-renderizado herdava o
+// título da home e o Google via titles duplicados nas rotas
+// institucionais (leitura do Search Console em 17/12/2026).
+const CANONICAL_ROUTES = [
+  {
+    path: "/",
+    title: "Robson Svicero | Sites e Automações Inteligentes",
+    description:
+      "Criação de sites profissionais e automações inteligentes para pequenos negócios. Soluções digitais pensadas para melhorar sua presença e seu atendimento.",
+  },
+  {
+    path: "/criacao-de-sites",
+    title: "Criação de Sites Profissionais | Robson Svicero",
+    description:
+      "Criação de sites profissionais para pequenos negócios. Sites institucionais com blog, One Page e Landing Pages planejados para apresentar sua empresa.",
+  },
+  {
+    path: "/criacao-de-sites-sao-paulo",
+    title: "Criação de Sites em São Paulo | Robson Svicero",
+    description:
+      "Criação de sites profissionais em São Paulo para pequenos negócios. Sites institucionais com blog, One Page e Landing Pages planejados para apresentar sua empresa e gerar oportunidades.",
+  },
+  {
+    path: "/servicos/landing-page",
+    title: "Criação de Landing Page | Robson Svicero",
+    description:
+      "Criação de landing pages para campanhas, serviços e ofertas específicas. Páginas planejadas para apresentar sua proposta e facilitar o contato.",
+  },
+  {
+    path: "/servicos/redesign",
+    title: "Redesign de Sites Profissionais | Robson Svicero",
+    description:
+      "Redesign de sites para empresas que precisam atualizar sua presença digital, melhorar a experiência dos visitantes e facilitar o contato.",
+  },
+  {
+    path: "/servicos/automacao-ia",
+    title: "Automação com IA para WhatsApp | Robson Svicero",
+    description:
+      "Automação inteligente para WhatsApp: responda dúvidas, qualifique contatos e organize o atendimento da sua empresa com apoio da inteligência artificial.",
+  },
+  {
+    path: "/cases",
+    title: "Projetos de Criação de Sites em São Paulo",
+    description:
+      "Projetos de sites profissionais em São Paulo que mostram como estratégia, experiência e conteúdo ajudam pequenos negócios a apresentar melhor a empresa.",
+  },
+  {
+    path: "/sobre",
+    title: "Sobre Robson Svicero | Sites e Automações",
+    description:
+      "Conheça Robson Svicero, sua trajetória em design e desenvolvimento digital e a abordagem por trás de sites profissionais e automações inteligentes.",
+  },
+  {
+    path: "/contato",
+    title: "Contato | Robson Svicero",
+    description:
+      "Fale com Robson Svicero sobre sites profissionais e automações inteligentes para o seu negócio. Atendimento direto pelo WhatsApp ou pelo formulário.",
+  },
+  {
+    path: "/cartao",
+    title: "Cartão digital | Robson Svicero",
+    description: "Cartão digital de Robson Svicero com links para WhatsApp, site e Instagram.",
+  },
+  {
+    path: "/privacidade",
+    title: "Politica de Privacidade | Robson Svicero",
+    description: "Politica de Privacidade, uso de cookies e informacoes sobre LGPD no site de Robson Svicero.",
+  },
+  {
+    path: "/faq",
+    title: "Dúvidas frequentes sobre Criação de Sites",
+    description:
+      "Tire suas dúvidas sobre valores, prazos, processo, SEO, responsividade, painel administrativo e criação de sites profissionais.",
+  },
 ];
 
 const APP_INTERNAL_ROUTES = [
@@ -74,28 +136,129 @@ function setCanonicalAndOgUrl(html, canonicalUrl) {
   return next;
 }
 
+function escapeHtmlAttribute(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function setTitleAndDescription(html, { title, description }) {
+  let next = html;
+  const safeTitle = escapeHtmlAttribute(title);
+  const safeDescription = escapeHtmlAttribute(description);
+
+  if (title) {
+    next = next.replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`);
+    next = next.replace(
+      /<meta\s+property=["']og:title["'][^>]*>/i,
+      `<meta property="og:title" content="${safeTitle}" />`,
+    );
+    next = next.replace(
+      /<meta\s+name=["']twitter:title["'][^>]*>/i,
+      `<meta name="twitter:title" content="${safeTitle}" />`,
+    );
+  }
+
+  if (description) {
+    next = next.replace(
+      /<meta\s+name=["']description["'][^>]*>/i,
+      `<meta name="description" content="${safeDescription}" />`,
+    );
+    next = next.replace(
+      /<meta\s+property=["']og:description["'][^>]*>/i,
+      `<meta property="og:description" content="${safeDescription}" />`,
+    );
+    next = next.replace(
+      /<meta\s+name=["']twitter:description["'][^>]*>/i,
+      `<meta name="twitter:description" content="${safeDescription}" />`,
+    );
+  }
+
+  return next;
+}
+
 function setHomeStructuredData(html, structuredData) {
   const script = `<script id="home-structured-data" type="application/ld+json">${JSON.stringify(structuredData).replace(/</g, "\\u003c")}</script>`;
   return html.replace("</head>", `  ${script}\n</head>`);
 }
 
-async function loadSnapshotProjectPaths() {
+async function loadSnapshotProjects() {
   try {
     const snapshotUrl = `${pathToFileURL(path.join(PROJECT_ROOT, "src", "data", "contentSnapshots.js")).href}?v=${Date.now()}`;
     const mod = await import(snapshotUrl);
-    const projectPaths = (mod.contentSnapshots?.projects || [])
-      .map((project) => normalizePathname(project.path || `/cases/${project.slug || ""}`))
-      .filter((projectPath) => projectPath.startsWith("/cases/") && projectPath !== "/cases/");
-
-    return projectPaths;
+    return mod.contentSnapshots?.projects || [];
   } catch {
     return [];
   }
 }
 
-async function writeRouteHtml(indexHtml, pathname, siteUrl) {
+// O sitemap é gerado antes deste script no build e lista todos os cases
+// publicados no Supabase. Usar as URLs dele evita que um case novo no
+// sitemap fique sem HTML pré-renderizado e sirva a home com canônica da
+// home, como acontecia com três cases na leitura de 17/12/2026.
+async function loadSitemapCasePaths() {
+  try {
+    const sitemap = await readFile(path.join(PROJECT_ROOT, "public", "sitemap.xml"), "utf-8");
+    const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gi)]
+      .map((match) => {
+        try {
+          return normalizePathname(new URL(match[1]).pathname);
+        } catch {
+          return "";
+        }
+      })
+      .filter((pathname) => pathname.startsWith("/cases/") && pathname !== "/cases");
+    return [...new Set(paths)];
+  } catch {
+    return [];
+  }
+}
+
+function humanizeSlug(slug) {
+  return String(slug || "")
+    .split("-")
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+function buildCaseRoutes(snapshotProjects, sitemapCasePaths) {
+  const byPath = new Map();
+
+  for (const project of snapshotProjects) {
+    const pathname = normalizePathname(project.path || `/cases/${project.slug || ""}`);
+    if (!pathname.startsWith("/cases/") || pathname === "/cases") continue;
+    byPath.set(pathname, {
+      path: pathname,
+      title: project.seoTitle || `${project.title || humanizeSlug(project.slug)} | Robson Svicero`,
+      description:
+        project.seoDescription ||
+        project.metaDescription ||
+        project.description ||
+        "Projeto de site profissional conduzido por Robson Svicero.",
+    });
+  }
+
+  for (const pathname of sitemapCasePaths) {
+    if (byPath.has(pathname)) continue;
+    const slug = pathname.replace("/cases/", "");
+    byPath.set(pathname, {
+      path: pathname,
+      title: `${humanizeSlug(slug)} | Robson Svicero`,
+      description: "Projeto de site profissional conduzido por Robson Svicero.",
+    });
+  }
+
+  return [...byPath.values()];
+}
+
+async function writeRouteHtml(indexHtml, route, siteUrl) {
+  const pathname = normalizePathname(route.path);
   const canonicalUrl = toAbsoluteUrl(pathname, siteUrl);
   let routeHtml = setCanonicalAndOgUrl(indexHtml, canonicalUrl);
+  routeHtml = setTitleAndDescription(routeHtml, route);
   if (pathname === "/") {
     const homeSchema = JSON.parse(await readFile(HOME_SCHEMA_PATH, "utf-8"));
     routeHtml = setHomeStructuredData(routeHtml, homeSchema);
@@ -200,11 +363,15 @@ async function run() {
     return;
   }
 
-  const snapshotProjectPaths = await loadSnapshotProjectPaths();
-  const allPaths = [...new Set([...CANONICAL_PATHS, ...snapshotProjectPaths])].map(normalizePathname);
+  const [snapshotProjects, sitemapCasePaths] = await Promise.all([
+    loadSnapshotProjects(),
+    loadSitemapCasePaths(),
+  ]);
+  const caseRoutes = buildCaseRoutes(snapshotProjects, sitemapCasePaths);
+  const allRoutes = [...CANONICAL_ROUTES, ...caseRoutes];
 
-  for (const pathname of allPaths) {
-    await writeRouteHtml(indexHtml, pathname, siteUrl);
+  for (const route of allRoutes) {
+    await writeRouteHtml(indexHtml, route, siteUrl);
   }
 
   for (const appRoute of APP_INTERNAL_ROUTES) {
@@ -214,7 +381,7 @@ async function run() {
   await write404Html(indexHtml, siteUrl);
 
   console.log(
-    `[static-html] Gerado: ${allPaths.length} rotas canonicas, ${APP_INTERNAL_ROUTES.length} rotas de app (incluindo admin) e pagina 404 estilizada.`
+    `[static-html] Gerado: ${allRoutes.length} rotas canonicas, ${APP_INTERNAL_ROUTES.length} rotas de app (incluindo admin) e pagina 404 estilizada.`
   );
 }
 

@@ -252,6 +252,49 @@ app.get("/health", (_req, res) => {
   res.status(200).json({ ok: true, status: "healthy" });
 });
 
+// URLs legadas que o Search Console ainda conhece como 404 ou duplicadas
+// (leitura de 17/12/2026) apontam para a rota atual equivalente.
+const legacyRedirects = new Map([
+  ["/exclusao-de-dados", "/exclusao-dados"],
+  ["/servicos/ui-ux-design", "/criacao-de-sites"],
+  ["/servicos/ux-ui-design", "/criacao-de-sites"],
+  ["/servicos/landing-pages", "/servicos/landing-page"],
+  ["/criacao-de-sites/para-medicos", "/criacao-de-sites"],
+  [
+    "/cases/powerbrain-projeto-de-identidade-visual-website",
+    "/cases/powerbrain-site-institucional",
+  ],
+  ["/cases/powerbrain", "/cases/powerbrain-site-institucional"],
+  ["/cases/case-reposicionar", "/cases/case-reposicionar-clinica-odontologica"],
+]);
+
+app.use((req, res, next) => {
+  if (req.method !== "GET" && req.method !== "HEAD") return next();
+
+  const normalizedPath = req.path.replace(/\/+$/, "") || "/";
+  const destination = legacyRedirects.get(normalizedPath);
+  if (destination) {
+    const queryIndex = req.originalUrl.indexOf("?");
+    const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : "";
+    return res.redirect(301, `${destination}${query}`);
+  }
+
+  // Formato canônico sem barra final, igual ao sitemap e às canônicas:
+  // /sobre/ redireciona para /sobre em vez de servir o mesmo HTML em
+  // duas URLs. Arquivos com extensão e a raiz ficam fora da regra.
+  if (
+    req.path !== "/" &&
+    req.path.endsWith("/") &&
+    !/\.[a-zA-Z0-9]+\/$/.test(req.path)
+  ) {
+    const queryIndex = req.originalUrl.indexOf("?");
+    const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : "";
+    return res.redirect(301, `${normalizedPath}${query}`);
+  }
+
+  return next();
+});
+
 // Páginas pré-renderizadas sem barra final: o express.static redireciona
 // diretórios com um 301 cujo corpo é só "Redirecting to /sobre/" — em
 // produção esse redirecionamento fica travado nessa tela em branco em vez

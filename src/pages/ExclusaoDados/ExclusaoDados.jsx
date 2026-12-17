@@ -66,7 +66,7 @@ export default function DataDeletion() {
       <SEO
         title="Exclusão de Dados | Robson Svicero"
         description="Saiba como solicitar a exclusão dos seus dados pessoais coletados no site de Robson Svicero, em conformidade com a LGPD."
-        path="/exclusao-de-dados"
+        path="/exclusao-dados"
       />
 
       <Layout>
