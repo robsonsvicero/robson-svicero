@@ -276,7 +276,7 @@ app.use((req, res, next) => {
   if (destination) {
     const queryIndex = req.originalUrl.indexOf("?");
     const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : "";
-    return res.redirect(301, `${destination}${query}`);
+    return res.redirect(301, `${siteUrl}${destination}${query}`);
   }
 
   // Formato canônico sem barra final, igual ao sitemap e às canônicas:
@@ -289,7 +289,7 @@ app.use((req, res, next) => {
   ) {
     const queryIndex = req.originalUrl.indexOf("?");
     const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : "";
-    return res.redirect(301, `${normalizedPath}${query}`);
+    return res.redirect(301, `${siteUrl}${normalizedPath}${query}`);
   }
 
   return next();
