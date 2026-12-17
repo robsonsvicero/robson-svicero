@@ -142,10 +142,10 @@ async function generateBlogHtmls() {
   const blogDirPath = path.join(DIST_PATH, "blog");
   await mkdir(blogDirPath, { recursive: true });
   const blogHtml = createSocialHtml(indexHtml, {
-    title: "Blog sobre Criação de sites, UX, SEO e Landing Pages | Robson Svicero",
-    description: "Artigos sobre criação de sites, UX Design, SEO técnico, landing pages, interfaces digitais e estratégia para presença digital.",
+    title: "Blog sobre sites profissionais e automações | Robson Svicero",
+    description: "Artigos sobre sites profissionais, automações inteligentes e presença digital para pequenos negócios em São Paulo e no Brasil.",
     image: `${siteUrl}/assets/images/og-image.webp`,
-    url: `${siteUrl}/blog/`,
+    url: `${siteUrl}/blog`,
   });
   await writeFile(path.join(blogDirPath, "index.html"), blogHtml, "utf-8");
 
