@@ -111,7 +111,11 @@ async function fetchProjectSnapshots(supabase) {
 
   if (error) throw new Error(`Falha ao gerar snapshot de projetos: ${error.message}`);
 
-  return (data || []).map((row) => ({
+  // Case da marca aposentada Svicero Studio fica fora do snapshot/vitrine;
+  // o registro no Supabase permanece como histórico.
+  return (data || [])
+    .filter((row) => row.slug !== "svicero-studio")
+    .map((row) => ({
     image: sanitizeImageUrl(row.image),
     thumbnail: sanitizeImageUrl(row.thumbnail) || sanitizeImageUrl(row.image),
     slug: row.slug,

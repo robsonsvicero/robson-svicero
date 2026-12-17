@@ -35,7 +35,7 @@ function ProjectScrollCard({ project }) {
 export default function Projects() {
   const reducedMotion = useReducedMotion();
   const [sectionRef, isNearViewport] = useNearViewport();
-  const { items: projects } = useSupabaseList({
+  const { items: allProjects } = useSupabaseList({
     table: "projects",
     fallback: contentSnapshots.projects.slice(0, 3),
     mapper: mapProject,
@@ -46,6 +46,8 @@ export default function Projects() {
     cache: false,
     enabled: isNearViewport,
   });
+  // Case da marca aposentada Svicero Studio fora da vitrine (17/12/2026).
+  const projects = allProjects.filter((project) => project.slug !== "svicero-studio");
 
   useEffect(() => {
     if (projects.length === 0) return;

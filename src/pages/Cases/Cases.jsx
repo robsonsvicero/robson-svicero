@@ -15,7 +15,7 @@ import { stripHtml } from "../../utils/richText.js";
 
 export default function Cases() {
   const reducedMotion = useReducedMotion();
-  const { items: projects } = useSupabaseList({
+  const { items: allProjects } = useSupabaseList({
     table: "projects",
     fallback: contentSnapshots.projects,
     mapper: mapProject,
@@ -25,6 +25,8 @@ export default function Cases() {
     limit: 12,
     cache: false,
   });
+  // Case da marca aposentada Svicero Studio fora da vitrine (17/12/2026).
+  const projects = allProjects.filter((project) => project.slug !== "svicero-studio");
 
   useEffect(() => {
     if (projects.length === 0) return;

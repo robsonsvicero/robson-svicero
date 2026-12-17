@@ -70,6 +70,9 @@ const CANONICAL_ROUTES = [
     path: "/cartao",
     title: "Cartão digital | Robson Svicero",
     description: "Cartão digital de Robson Svicero com links para WhatsApp, site e Instagram.",
+    // Cartão de visitas digital: acessado por link compartilhado, fora
+    // do índice, igual ao robots que o componente já declara.
+    robots: "noindex, follow",
   },
   {
     path: "/privacidade",
@@ -228,6 +231,7 @@ function buildCaseRoutes(snapshotProjects, sitemapCasePaths) {
   const byPath = new Map();
 
   for (const project of snapshotProjects) {
+    if (project.slug === "svicero-studio") continue; // marca aposentada
     const pathname = normalizePathname(project.path || `/cases/${project.slug || ""}`);
     if (!pathname.startsWith("/cases/") || pathname === "/cases") continue;
     byPath.set(pathname, {
@@ -242,6 +246,7 @@ function buildCaseRoutes(snapshotProjects, sitemapCasePaths) {
   }
 
   for (const pathname of sitemapCasePaths) {
+    if (pathname === "/cases/svicero-studio") continue; // marca aposentada
     if (byPath.has(pathname)) continue;
     const slug = pathname.replace("/cases/", "");
     byPath.set(pathname, {
@@ -259,6 +264,13 @@ async function writeRouteHtml(indexHtml, route, siteUrl) {
   const canonicalUrl = toAbsoluteUrl(pathname, siteUrl);
   let routeHtml = setCanonicalAndOgUrl(indexHtml, canonicalUrl);
   routeHtml = setTitleAndDescription(routeHtml, route);
+  if (route.robots) {
+    if (/<meta\s+name=["']robots["'][^>]*>/i.test(routeHtml)) {
+      routeHtml = routeHtml.replace(/<meta\s+name=["']robots["'][^>]*>/i, `<meta name="robots" content="${route.robots}" />`);
+    } else {
+      routeHtml = routeHtml.replace("</head>", `  <meta name="robots" content="${route.robots}" />\n</head>`);
+    }
+  }
   if (pathname === "/") {
     const homeSchema = JSON.parse(await readFile(HOME_SCHEMA_PATH, "utf-8"));
     routeHtml = setHomeStructuredData(routeHtml, homeSchema);

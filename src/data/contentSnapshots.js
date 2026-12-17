@@ -304,21 +304,6 @@ export const contentSnapshots = {
       "alt": "Maeztro Gestão"
     },
     {
-      "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/landing-page-estudio-de-estrategia-e-marca/image-2026-07-03T17-41-03-110Z.webp",
-      "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/landing-page-estudio-de-estrategia-e-marca/thumbnail-2026-08-04T02-10-12-232Z.webp",
-      "slug": "svicero-studio",
-      "path": "/cases/svicero-studio",
-      "title": "Svicero Studio",
-      "badge": "Branding, Landing Page",
-      "niche": "Estúdio digital",
-      "clientName": "Svicero Studio",
-      "metaDescription": "Case Svicero Studio: estrategia, design e desenvolvimento orientados a resultado.",
-      "publishedAt": "2026-06-02T00:00:00+00:00",
-      "displayOrder": 5,
-      "description": "Projeto Svicero Studio com foco em posicionamento digital e conversao.",
-      "alt": "Svicero Studio"
-    },
-    {
       "image": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/plataforma-digital-para-consultor-imobiliario/image-2026-08-04T02-11-16-709Z.webp",
       "thumbnail": "https://rddufuzsjzschmuyadma.supabase.co/storage/v1/object/public/site-media/projects/plataforma-digital-para-consultor-imobiliario/thumbnail-2026-08-04T02-11-07-164Z.webp",
       "slug": "andre-barbosa",
