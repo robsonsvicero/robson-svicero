@@ -103,9 +103,7 @@ RewriteRule ^cases/powerbrain/?$ /cases/powerbrain-site-institucional [R=301,L]
 RewriteRule ^cases/case-reposicionar/?$ /cases/case-reposicionar-clinica-odontologica [R=301,L]
 
 # Formato canônico sem barra final, igual ao sitemap e às canônicas.
-RewriteCond %{REQUEST_URI} !^/$
-RewriteCond %{REQUEST_URI} ^(.+)/$
-RewriteRule ^ %1 [R=301,L]
+RewriteRule ^(.+)/$ /$1 [R=301,L]
 
 # Rotas desconhecidas recebem o documento 404 com status HTTP real.
 # Não aplica regra de 404 para rotas gerenciadas dinamicamente pelo SPA.
