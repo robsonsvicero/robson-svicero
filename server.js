@@ -197,6 +197,56 @@ app.post(
   criarHandlerBinhoDemo({ env: process.env, siteUrl }),
 );
 
+// Link curto (/r/artigo) resolvido no servidor: o crawler do WhatsApp não
+// executa JavaScript, então o redirect no navegador entregava a prévia
+// genérica da home. Aqui a resposta já nasce com o OG do artigo de destino
+// e um meta refresh leva a pessoa para ele.
+app.get("/r/:slug", async (req, res, next) => {
+  if (!supabase) return next();
+
+  try {
+    const { data, error } = await supabase.rpc("resolve_short_link", {
+      p_slug: req.params.slug,
+    });
+    if (error) throw error;
+
+    const destination = Array.isArray(data)
+      ? data[0]?.destination_url
+      : data?.destination_url;
+    if (!destination) return next();
+
+    const destinationUrl = new URL(destination, `${siteUrl}/`);
+    const blogMatch = destinationUrl.pathname.match(/^\/blog\/([^/]+)\/?$/);
+    const indexHtml = await readFile(indexHtmlPath, "utf-8");
+    const refreshTag = `\n  <meta http-equiv="refresh" content="0; url=${escapeHtml(destinationUrl.href)}" />`;
+
+    res.set("Cache-Control", "no-store");
+
+    if (blogMatch) {
+      const { data: post } = await supabase
+        .from("blog_posts")
+        .select("slug, title, excerpt, seo_title, seo_description, image, thumbnail, canonical_url")
+        .eq("slug", decodeURIComponent(blogMatch[1]))
+        .maybeSingle();
+
+      if (post) {
+        const html = createArticleHtml(indexHtml, post).replace(
+          "</head>",
+          `${refreshTag}\n</head>`,
+        );
+        return res.type("html").send(html);
+      }
+    }
+
+    return res
+      .type("html")
+      .send(indexHtml.replace("</head>", `${refreshTag}\n</head>`));
+  } catch (error) {
+    console.error(`[short-link] Falha ao resolver ${req.params.slug}:`, error.message);
+    return next();
+  }
+});
+
 // Entrega metadados atuais do Supabase para crawlers de compartilhamento,
 // sem depender de regenerar os HTMLs estáticos a cada novo artigo.
 app.get("/blog/:slug", async (req, res, next) => {
